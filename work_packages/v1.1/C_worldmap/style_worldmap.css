@@ -1,0 +1,64 @@
+/* ============================================================
+   《雾灯图书馆》v1.1 C 包 —— 世界地图(手绘插画) + 地形微缩图 样式
+   延续金色描线 / 玻璃拟态 / Songti serif 语言
+   严格兼容 Android WebView 87：不使用 v1.1 契约 §4 公共约束中的禁用清单
+   （选择器与独立形变属性均未采用）；动画仅使用 opacity 与 stroke-dashoffset，
+   SVG 内形变一律走属性写法
+   ============================================================ */
+
+/* ---- 世界地图容器（叠加于既有 .worldmap-stage 基础样式之上） ---- */
+.worldmap-stage{
+  position:relative;
+  background:
+    radial-gradient(120% 90% at 30% 12%, rgba(30,48,78,0.5), rgba(7,14,26,0.9) 72%),
+    linear-gradient(180deg, #0a1526, #0a1a28);
+  border:1px solid rgba(232,191,114,0.4);
+  box-shadow:inset 0 0 0 3px rgba(232,191,114,0.1), 0 14px 40px rgba(0,0,0,0.55);
+}
+.worldmap-stage svg{display:block;width:100%;height:100%}
+
+/* 已发现节点：可点 + 悬停金环增亮（SVG 呈现属性可由 CSS 覆写，WebView 87 支持） */
+.worldmap-stage [data-zone-hit]{cursor:pointer}
+.worldmap-stage [data-zone-hit]:hover .wm-emblem-ring{stroke:#ffe9b4;stroke-width:2}
+.worldmap-stage [data-zone-hit]:hover .wm-zname{fill:#ffedbc}
+.worldmap-stage .wm-hit{cursor:inherit}
+
+/* 未发现雾罩：缓慢呼吸（仅透明度） */
+.worldmap-stage .wm-fog{animation:wmFogBreath 8s ease-in-out infinite alternate}
+.worldmap-stage .wm-fog-blur{animation:wmFogBreath 8s ease-in-out infinite alternate}
+@keyframes wmFogBreath{from{opacity:0.82}to{opacity:1}}
+
+/* 暗道 / 水路虚线流动（stroke-dashoffset 为 SVG 呈现属性，Chromium 87 可动画） */
+.wm-edge-secret{animation:wmDashFlow 3.4s linear infinite}
+@keyframes wmDashFlow{from{stroke-dashoffset:0}to{stroke-dashoffset:-22}}
+
+/* 当前位置灯火：光晕脉动 + 火苗摇曳（仅 opacity） */
+.wm-lamp-pulse,.worldmap-stage .wm-lamp{animation:wmLampPulse 2s ease-in-out infinite}
+@keyframes wmLampPulse{0%,100%{opacity:1}50%{opacity:0.5}}
+.wm-lamp-flame{animation:wmFlameFlick 2.6s ease-in-out infinite}
+@keyframes wmFlameFlick{0%,100%{opacity:1}38%{opacity:0.62}64%{opacity:0.9}}
+
+/* 灯塔灯火在雾中隐现 */
+.worldmap-stage .wm-bldg[data-bldg="highland_top"] circle{animation:wmBeaconBlink 4.2s ease-in-out infinite}
+@keyframes wmBeaconBlink{0%,100%{opacity:1}50%{opacity:0.35}}
+
+/* 地名 / 徽标文字微调 */
+.worldmap-stage .wm-zname{letter-spacing:0.08em}
+.worldmap-stage .wm-ztag{letter-spacing:0.14em}
+.worldmap-stage .wm-unknown{letter-spacing:0.22em;opacity:0.85}
+
+/* ---- 地形微缩图（复用 #minimap-dock 236x86 容器） ---- */
+.minimap-dock .mm-terrain-svg{display:block;width:100%;height:100%;pointer-events:none}
+.minimap-dock{border:1px solid rgba(232,191,114,0.36);background:transparent}
+
+/* 当前位置点脉动（仅 opacity） */
+.mm-pos-pulse{animation:mmPosPulse 1.6s ease-in-out infinite}
+@keyframes mmPosPulse{0%,100%{opacity:1}50%{opacity:0.45}}
+
+/* 当前路线轮廓微光呼吸 */
+.mm-route-cur-core{animation:mmRouteBreath 2.4s ease-in-out infinite alternate}
+@keyframes mmRouteBreath{from{opacity:1}to{opacity:0.72}}
+
+/* 走向暗层（隐藏路线点亮后）虚线流动 */
+.mm-route-hidden-core{animation:mmSecretFlow 3s linear infinite}
+@keyframes mmSecretFlow{from{stroke-dashoffset:0}to{stroke-dashoffset:-18}}
