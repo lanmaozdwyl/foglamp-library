@@ -361,7 +361,7 @@ button:disabled{opacity:0.46;cursor:default}
 .gear-item{width:100%;min-height:54px;padding:8px 12px;border-radius:7px;border:1px solid var(--line-soft);background:rgba(14,24,42,0.86);justify-content:space-between;text-align:left}
 
 /* 金色解锁横幅 & 《另一个伊甸》风格区域进入典雅横幅 */
-#unlock-banner{position:absolute;left:50%;top:96px;transform:translateX(-50%);padding:12px 28px;border-radius:8px;background:linear-gradient(105deg,rgba(66,46,16,0.96),rgba(26,38,58,0.96));border:1.5px solid #ffe49c;color:#fff2c6;font-family:var(--serif);font-size:17px;letter-spacing:0.08em;box-shadow:0 10px 30px rgba(0,0,0,0.6),0 0 24px rgba(244,205,124,0.42);opacity:0;pointer-events:none;transition:opacity .28s ease;z-index:45}
+#unlock-banner{position:absolute;left:50%;top:210px;transform:translateX(-50%);padding:12px 28px;border-radius:8px;background:linear-gradient(105deg,rgba(66,46,16,0.96),rgba(26,38,58,0.96));border:1.5px solid #ffe49c;color:#fff2c6;font-family:var(--serif);font-size:17px;letter-spacing:0.08em;box-shadow:0 10px 30px rgba(0,0,0,0.6),0 0 24px rgba(244,205,124,0.42);opacity:0;pointer-events:none;transition:opacity .28s ease;z-index:45}
 #unlock-banner.on{opacity:1}
 #area-banner{position:absolute;left:50%;top:116px;transform:translate3d(-50%,-10px,0);padding:12px 46px 13px;background:linear-gradient(90deg,transparent,rgba(8,16,30,0.88) 18%,rgba(12,22,40,0.92) 50%,rgba(8,16,30,0.88) 82%,transparent);border-top:1px solid rgba(244,205,124,0.55);border-bottom:1px solid rgba(244,205,124,0.38);text-align:center;opacity:0;pointer-events:none;transition:opacity .42s ease,transform .42s cubic-bezier(0.22,1,0.36,1);z-index:32}
 #area-banner.on{opacity:1;transform:translate3d(-50%,0,0)}
