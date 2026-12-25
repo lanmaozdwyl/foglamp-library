@@ -1,0 +1,295 @@
+{
+  "schema_version": "foglamp.combat.v3.additions.v1",
+  "note": "v1.1 工程 B4 新增：6 种新敌人 + 2 位区域 Boss + 4 支新编队 + 挑战关「雾潮回廊」8 波次表。敌人字段与 data/combat_bundle_v3.json 的 enemies/encounter_groups 同构，合并后使用；所有 id 均不与现有词表冲突。弱点词对接 D 包 word_enchantments 的英文词条库。",
+  "enemies": {
+    "mist_wick_moth": {
+      "id": "mist_wick_moth",
+      "name": "雾芯灯蛾",
+      "night": 4,
+      "kind": "road",
+      "position": "back",
+      "hp": 24,
+      "atk": 5,
+      "loop_from": 0,
+      "hint": "吞雾蓄光时双翅凝成雾壳护甲 3；俯冲会留下迷雾灼烧。雾壳怕风，破势后雾散即显形。",
+      "weakness_word": { "word": "mist", "zh": "雾", "hint": "对以「mist（雾）」词条淬炼的攻击格外脆弱：雾壳被吹散后当回合失去护甲。" },
+      "cycle": [
+        { "name": "垂翅引路", "hits": [5] },
+        { "name": "吞雾蓄光", "hits": [3], "armor": 3 },
+        { "name": "雾火俯冲", "hits": [8], "afflict": "fog_burn" }
+      ]
+    },
+    "tide_page_crab": {
+      "id": "tide_page_crab",
+      "name": "潮页蟹",
+      "night": 4,
+      "kind": "road",
+      "position": "front",
+      "hp": 30,
+      "atk": 6,
+      "loop_from": 0,
+      "hint": "缩壳抗潮时护甲高达 6，硬拼吃亏；等它弹射湿页后 再集火。",
+      "weakness_word": { "word": "tide", "zh": "潮", "hint": "以「tide（潮）」词条淬炼的攻击会顺着潮缝掀开蟹壳。" },
+      "cycle": [
+        { "name": "双钳剪页", "hits": [4, 4] },
+        { "name": "缩壳抗潮", "hits": [3], "armor": 6 },
+        { "name": "湿页弹射", "hits": [9], "apply_weak": 1 }
+      ]
+    },
+    "reed_paper_heron": {
+      "id": "reed_paper_heron",
+      "name": "苇纸鹭",
+      "night": 4,
+      "kind": "road",
+      "position": "front",
+      "hp": 32,
+      "atk": 7,
+      "loop_from": 0,
+      "hint": "振翅蓄势可打断（破势阈值 10）；打断后俯冲偏斜，伤害大减。",
+      "weakness_word": { "word": "reed", "zh": "苇", "hint": "以「reed（苇）」词条淬炼的攻击会缠住其纸羽，令振翅蓄势失败。" },
+      "cycle": [
+        { "name": "长喙啄灯", "hits": [7] },
+        { "name": "振翅蓄势", "hits": [], "break_at": 10 },
+        { "name": "俯冲啄击", "hits": [15], "broken": { "name": "偏斜", "hits": [5] } }
+      ]
+    },
+    "fog_lantern_wisp": {
+      "id": "fog_lantern_wisp",
+      "name": "雾灯游灵",
+      "night": 4,
+      "kind": "road",
+      "position": "back",
+      "hp": 26,
+      "atk": 5,
+      "loop_from": 0,
+      "hint": "后排施法单位：会给全队叠护甲并塞入迷雾灼烧，建议优先点杀。",
+      "weakness_word": { "word": "lamp", "zh": "灯", "hint": "以「lamp（灯）」词条淬炼的攻击可照散其聚雾，护甲归零。" },
+      "cycle": [
+        { "name": "幽光冲击", "hits": [7], "apply_weak": 1 },
+        { "name": "聚雾护灯", "hits": [], "ally_armor": 4 },
+        { "name": "引潮雾印", "hits": [5], "afflict": "fog_burn" }
+      ]
+    },
+    "rust_lamp_puppet": {
+      "id": "rust_lamp_puppet",
+      "name": "锈灯傀儡",
+      "night": 4,
+      "kind": "elite",
+      "position": "front",
+      "hp": 44,
+      "atk": 8,
+      "loop_from": 0,
+      "hint": "剪线破甲会先削去 4 点护盾并施加虚弱；锈钩横扫前摇长，防御牌可从容应对。",
+      "weakness_word": { "word": "rust", "zh": "锈", "hint": "以「rust（锈）」词条淬炼的攻击令锈线崩断，本回合其护甲失效。" },
+      "cycle": [
+        { "name": "双牵锈线", "hits": [5, 5] },
+        { "name": "剪线破甲", "hits": [8], "shred": 4, "apply_weak": 1 },
+        { "name": "锈钩横扫", "hits": [12] }
+      ]
+    },
+    "ink_tide_jelly": {
+      "id": "ink_tide_jelly",
+      "name": "墨潮水母",
+      "night": 4,
+      "kind": "road",
+      "position": "back",
+      "hp": 28,
+      "atk": 6,
+      "loop_from": 0,
+      "hint": "触须缠墨会墨封手牌（费用 +1）；浮膜护体时伤害减免明显，攒一波爆发再打。",
+      "weakness_word": { "word": "ink", "zh": "墨", "hint": "以「ink（墨）」词条淬炼的攻击与其体内墨潮共鸣，无视浮膜护甲。" },
+      "cycle": [
+        { "name": "触须缠墨", "hits": [5], "afflict": "ink_lock" },
+        { "name": "浮膜护体", "hits": [2], "armor": 4 },
+        { "name": "蓝墨喷涌", "hits": [8] }
+      ]
+    }
+  },
+  "bosses": {
+    "mist_tide_warden": {
+      "id": "mist_tide_warden",
+      "name": "灯塔巡夜人 · 雾潮合像",
+      "night": 4,
+      "kind": "boss",
+      "position": "front",
+      "hp": 160,
+      "atk": 10,
+      "loop_from": 0,
+      "hint": "区域 Boss（第四夜终幕）。举灯聚雾可打断（阈值 16）；半血后三灯同辉，合鸣双击与灭灯重压交替，注意留护盾与清灼烧。",
+      "weakness_word": { "word": "tide", "zh": "潮", "hint": "以「tide（潮）」词条淬炼的攻击可令雾潮退散一拍，聚雾蓄力被打断时额外破势。" },
+      "cycle": [
+        { "name": "潮汐横扫", "hits": [14] },
+        { "name": "举灯聚雾", "hits": [], "break_at": 16, "armor": 8 },
+        { "name": "合像重压", "hits": [24], "broken": { "name": "合像偏斜", "hits": [8] } }
+      ],
+      "second": [
+        { "name": "雾潮合鸣", "hits": [12, 12] },
+        { "name": "三灯聚雾", "hits": [], "break_at": 18, "armor": 10 },
+        { "name": "灭灯重压", "hits": [28], "afflict": "fog_burn", "broken": { "name": "灯影涣散", "hits": [9] } }
+      ]
+    },
+    "paper_tide_shadow": {
+      "id": "paper_tide_shadow",
+      "name": "桥洞水纸影",
+      "night": 4,
+      "kind": "boss",
+      "position": "front",
+      "hp": 120,
+      "atk": 9,
+      "loop_from": 0,
+      "hint": "区域 Boss（桥洞河滩）。沉纸蓄势可打断（阈值 14）；半血后墨水垂帘会墨封手牌，备好低费牌过牌。",
+      "weakness_word": { "word": "paper", "zh": "纸", "hint": "以「paper（纸）」词条淬炼的攻击能烘干其水纸之躯，破势阈值降低。" },
+      "cycle": [
+        { "name": "湿页甩击", "hits": [10] },
+        { "name": "沉纸蓄势", "hits": [], "break_at": 14 },
+        { "name": "水纸突刺", "hits": [20], "broken": { "name": "软陷", "hits": [6] } }
+      ],
+      "second": [
+        { "name": "潮涌双击", "hits": [12, 12] },
+        { "name": "墨水垂帘", "hits": [6], "armor": 7, "afflict": "ink_lock" },
+        { "name": "全潮拍岸", "hits": [17], "broken": { "name": "退潮", "hits": [7] } }
+      ]
+    }
+  },
+  "encounter_groups": {
+    "highland_moth_pair": {
+      "id": "highland_moth_pair",
+      "name": "双蛾引路",
+      "night": 4,
+      "kind": "road",
+      "hint": "两只雾芯灯蛾错拍吞吐雾光；吞雾蓄光时先破壳，再用全体横扫一次清场。",
+      "members": [
+        { "enemyId": "mist_wick_moth", "position": "back", "hp": 24, "startBeat": 0 },
+        { "enemyId": "mist_wick_moth", "position": "back", "hp": 24, "startBeat": 1 }
+      ]
+    },
+    "riverside_pest": {
+      "id": "riverside_pest",
+      "name": "滩涂侵扰",
+      "night": 4,
+      "kind": "road",
+      "hint": "苇纸鹭蓄势俯冲伤害很高，潮页蟹缩壳难啃；先打断鹭喙，再慢慢磨蟹壳。",
+      "members": [
+        { "enemyId": "reed_paper_heron", "position": "front", "hp": 32 },
+        { "enemyId": "tide_page_crab", "position": "back", "hp": 30 }
+      ]
+    },
+    "wharf_ambush": {
+      "id": "wharf_ambush",
+      "name": "码头雾夜伏击",
+      "night": 4,
+      "kind": "elite",
+      "hint": "1v3 完整编队：锈灯傀儡前排破甲，后排游灵叠甲、水母墨封。优先点杀游灵，再用全体横扫压血线。",
+      "members": [
+        { "enemyId": "rust_lamp_puppet", "position": "front", "hp": 44 },
+        { "enemyId": "fog_lantern_wisp", "position": "back", "hp": 26 },
+        { "enemyId": "ink_tide_jelly", "position": "back", "hp": 28 }
+      ]
+    },
+    "canal_patrol": {
+      "id": "canal_patrol",
+      "name": "水道巡卫",
+      "night": 4,
+      "kind": "elite",
+      "hint": "潮页蟹顶在前排抗潮，后排双施法轮流叠甲与墨封；带着「tide / ink」词条的牌组在这里如鱼得水。",
+      "members": [
+        { "enemyId": "tide_page_crab", "position": "front", "hp": 30 },
+        { "enemyId": "ink_tide_jelly", "position": "back", "hp": 28 },
+        { "enemyId": "fog_lantern_wisp", "position": "back", "hp": 26 }
+      ]
+    }
+  },
+  "trial_corridor_waves": {
+    "id": "trial_fog_tide_corridor",
+    "name": "雾潮回廊 · 八波试炼",
+    "map_id": "corridor_of_light",
+    "unlock_flag": "night4_clear",
+    "unlock_hint": "灯塔的灯重新长明之后，回廊石碑上会浮出潮汐般的刻度……",
+    "rules": "波次制战斗爬塔：每波之间不回满状态，仅回复 20% 生命与 1 点能量；第 4、8 波后各有一次营地抉择。全部波次敌人 id 与现有词表兼容。",
+    "waves": [
+      {
+        "wave": 1,
+        "name": "第一波 · 潮头初试",
+        "hint": "回廊的雾带着咸味。两只灯蛾引路，潮页蟹殿后——试炼刚刚开始。",
+        "members": [
+          { "enemyId": "mist_wick_moth", "position": "back", "hp": 24 },
+          { "enemyId": "mist_wick_moth", "position": "back", "hp": 24, "startBeat": 1 },
+          { "enemyId": "tide_page_crab", "position": "front", "hp": 30 }
+        ]
+      },
+      {
+        "wave": 2,
+        "name": "第二波 · 苇影双侵",
+        "hint": "苇纸鹭从水汽里俯冲而下，注意它的蓄势前摇。",
+        "members": [
+          { "enemyId": "reed_paper_heron", "position": "front", "hp": 32 },
+          { "enemyId": "tide_page_crab", "position": "back", "hp": 30 },
+          { "enemyId": "tide_page_crab", "position": "back", "hp": 30, "startBeat": 1 }
+        ]
+      },
+      {
+        "wave": 3,
+        "name": "第三波 · 雾灵合鸣",
+        "hint": "游灵的聚雾会互相加成——先点杀后排，别让护甲叠起来。",
+        "members": [
+          { "enemyId": "tide_page_crab", "position": "front", "hp": 30 },
+          { "enemyId": "fog_lantern_wisp", "position": "back", "hp": 26 },
+          { "enemyId": "mist_wick_moth", "position": "back", "hp": 24, "startBeat": 1 }
+        ]
+      },
+      {
+        "wave": 4,
+        "name": "第四波 · 锈灯启动",
+        "hint": "两具锈灯傀儡错拍剪线，护盾会被削——留一张防御牌过拍。",
+        "members": [
+          { "enemyId": "rust_lamp_puppet", "position": "front", "hp": 44 },
+          { "enemyId": "rust_lamp_puppet", "position": "back", "hp": 44, "startBeat": 1 }
+        ]
+      },
+      {
+        "wave": 5,
+        "name": "第五波 · 墨潮涨水",
+        "hint": "水母的墨封会让手牌变贵，多带低费牌或先用蓝墨对冲。",
+        "members": [
+          { "enemyId": "tide_page_crab", "position": "front", "hp": 30 },
+          { "enemyId": "ink_tide_jelly", "position": "back", "hp": 28 },
+          { "enemyId": "ink_tide_jelly", "position": "back", "hp": 28, "startBeat": 1 }
+        ]
+      },
+      {
+        "wave": 6,
+        "name": "第六波 · 巡卫再现",
+        "hint": "第一夜的纸影巡卫在此回响——举盾蓄力依旧可以打断。",
+        "members": [
+          { "enemyId": "paper_sentry", "position": "front", "hp": 38 },
+          { "enemyId": "ink_moth", "position": "back", "hp": 18 },
+          { "enemyId": "ink_moth", "position": "back", "hp": 18, "startBeat": 1 }
+        ]
+      },
+      {
+        "wave": 7,
+        "name": "第七波 · 钟兽回响",
+        "hint": "第二夜的钟声顺水传来——吞页蓄势时抢攻破势。",
+        "members": [
+          { "enemyId": "page_beast", "position": "front", "hp": 88 },
+          { "enemyId": "lamp_puppet", "position": "back", "hp": 48 },
+          { "enemyId": "lamp_puppet", "position": "back", "hp": 48, "startBeat": 1 }
+        ]
+      },
+      {
+        "wave": 8,
+        "name": "终波 · 雾潮合像",
+        "hint": "三灯同辉，雾潮合像。半血后它会熄灭你的灯——守住最后的火。",
+        "members": [
+          { "enemyId": "mist_tide_warden", "position": "front", "hp": 160 },
+          { "enemyId": "fog_lantern_wisp", "position": "back", "hp": 26 }
+        ]
+      }
+    ],
+    "clear_reward": {
+      "shards": 150,
+      "relic_hint": "首通掉落 v1.1 新遗物「潮汐灯芯」（数值由 C/B5 包定版）。",
+      "lore": "回廊尽头的长明灯不会熄了。石碑背面多了一行小字：潮退之后，第八码头见。"
+    }
+  }
+}
