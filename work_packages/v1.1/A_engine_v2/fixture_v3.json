@@ -1,0 +1,266 @@
+{
+  "schemaVersion": "foglamp.natural_map.v3",
+  "spawnPoints": {
+    "west_spawn": { "map": "fixture_corridor", "route": "main", "x": 120, "facing": 1 },
+    "high_spawn": { "map": "fixture_corridor", "route": "high", "x": 2200, "facing": -1 }
+  },
+  "zones": [
+    {
+      "id": "corridor",
+      "name": "旧书长廊",
+      "layerTag": "钟楼中层",
+      "accent": "#7be0d3",
+      "maps": [
+        {
+          "id": "fixture_corridor",
+          "zoneId": "corridor",
+          "name": "旧书长廊 · 三层试炼样张",
+          "sub": "鲸窗长廊 · 低地暗道 / 主道 / 高地",
+          "worldW": 2400,
+          "viewH": 720,
+          "music": "corridor",
+          "bgLayers": { "far": "corridor_walk", "mid": "corridor_deep", "near": null },
+          "parallax": { "far": 0.18, "mid": 0.42, "near": 0.78 },
+          "ambient": { "lamps": [[300, 300], [1240, 280], [2050, 310]], "particles": "dust" },
+          "groundRoutes": [
+            {
+              "id": "main",
+              "label": "主道",
+              "level": 1,
+              "hidden": false,
+              "yBase": 780,
+              "scale": 0.61,
+              "groundPoints": [[0, 780], [400, 780], [700, 760], [1000, 760], [1500, 780], [2000, 780], [2400, 780]],
+              "occluder": null
+            },
+            {
+              "id": "high",
+              "label": "高地",
+              "level": 2,
+              "hidden": false,
+              "yBase": 700,
+              "scale": 0.66,
+              "groundPoints": [[0, 700], [800, 690], [1500, 690], [1750, 560], [2400, 540]],
+              "occluder": null
+            },
+            {
+              "id": "low",
+              "label": "低地暗道",
+              "level": 0,
+              "hidden": true,
+              "yBase": 810,
+              "scale": 0.5,
+              "groundPoints": [[1100, 810], [1700, 790], [2100, 800], [2300, 810]],
+              "occluder": "low_veil_front"
+            }
+          ],
+          "exits": [
+            {
+              "id": "edge_left",
+              "kind": "edge",
+              "side": "left",
+              "route": "main",
+              "pos": [10, 780],
+              "triggerMargin": 36,
+              "anim": "walkoff",
+              "auto": true,
+              "requiresFlag": null,
+              "lockedHint": null,
+              "toMap": "street_west",
+              "toSpawn": "sw_left",
+              "toRoute": null
+            },
+            {
+              "id": "hatch_culvert",
+              "kind": "hatch",
+              "side": "right",
+              "route": "main",
+              "pos": [450, 776.67],
+              "triggerMargin": 30,
+              "anim": "enter",
+              "auto": true,
+              "requiresFlag": "night4_unlock",
+              "lockedHint": "暗渠铁闸扣着锁环，未有油灯钥匙……",
+              "toMap": "river_culvert",
+              "toSpawn": "rc_left",
+              "toRoute": null
+            },
+            {
+              "id": "stairs_up",
+              "kind": "stairs",
+              "side": "up",
+              "route": "main",
+              "pos": [700, 760],
+              "triggerMargin": 26,
+              "anim": "climb",
+              "auto": true,
+              "requiresFlag": null,
+              "lockedHint": null,
+              "toMap": null,
+              "toSpawn": null,
+              "toRoute": "high"
+            },
+            {
+              "id": "boat_dock",
+              "kind": "boat",
+              "side": "right",
+              "route": "main",
+              "pos": [1900, 780],
+              "triggerMargin": 30,
+              "anim": "row",
+              "auto": true,
+              "requiresFlag": null,
+              "lockedHint": null,
+              "toMap": "algae_canal",
+              "toSpawn": "ac_left",
+              "toRoute": null
+            },
+            {
+              "id": "door_vault",
+              "kind": "door",
+              "side": "right",
+              "route": "main",
+              "pos": [2100, 780],
+              "triggerMargin": 30,
+              "anim": "enter",
+              "auto": true,
+              "requiresFlag": null,
+              "lockedHint": null,
+              "toMap": "vault_gallery",
+              "toSpawn": "vg_left",
+              "toRoute": null
+            },
+            {
+              "id": "edge_right",
+              "kind": "edge",
+              "side": "right",
+              "route": "main",
+              "pos": [2390, 780],
+              "triggerMargin": 36,
+              "anim": "walkoff",
+              "auto": true,
+              "requiresFlag": null,
+              "lockedHint": null,
+              "toMap": "street_east",
+              "toSpawn": "se_left",
+              "toRoute": null
+            },
+            {
+              "id": "slope_down",
+              "kind": "slope",
+              "side": "down",
+              "route": "high",
+              "pos": [1600, 638],
+              "triggerMargin": 30,
+              "anim": "descend",
+              "auto": true,
+              "requiresFlag": null,
+              "lockedHint": null,
+              "toMap": null,
+              "toSpawn": null,
+              "toRoute": "main"
+            }
+          ],
+          "hiddenPaths": [
+            {
+              "id": "shelf_crack",
+              "name": "书架微光裂缝",
+              "cue": { "kind": "crack", "hint": "纸蛾停在书架缝边，微光从裂缝里漏出来……" },
+              "entry": { "route": "main", "x": 1310 },
+              "occluder": "shelf_front_layer",
+              "route": {
+                "id": "low",
+                "label": "低地暗道",
+                "level": 0,
+                "hidden": true,
+                "yBase": 810,
+                "scale": 0.5,
+                "groundPoints": [[1100, 810], [1700, 790], [2100, 800], [2300, 810]],
+                "occluder": "low_veil_front"
+              },
+              "exits": [
+                {
+                  "id": "crack_back",
+                  "kind": "stairs",
+                  "side": "up",
+                  "route": "low",
+                  "pos": [1140, 808.67],
+                  "triggerMargin": 26,
+                  "anim": "climb",
+                  "auto": true,
+                  "requiresFlag": null,
+                  "lockedHint": null,
+                  "toMap": null,
+                  "toSpawn": null,
+                  "toRoute": "main"
+                },
+                {
+                  "id": "ladder_back",
+                  "kind": "ladder",
+                  "side": "up",
+                  "route": "low",
+                  "pos": [2000, 797.5],
+                  "triggerMargin": 30,
+                  "anim": "climb",
+                  "auto": true,
+                  "requiresFlag": null,
+                  "lockedHint": null,
+                  "toMap": null,
+                  "toSpawn": null,
+                  "toRoute": "main"
+                }
+              ],
+              "reward": {
+                "type": "shards",
+                "ref": "shards_cache",
+                "amount": 120,
+                "nameZh": "夹层星页残卷",
+                "lore": "守灯人藏在夹层里的借书人名册，纸页间夹着一枚未寄出的航标。"
+              },
+              "flag": "secret_shelf_crack"
+            }
+          ],
+          "landmarks": [
+            { "id": "lm_bookstall_kid", "kind": "npc", "label": "旧书摊 · 捧书的孩子", "route": "main", "x": 268, "face": "kid" },
+            { "id": "lm_pendulum_clue", "kind": "clue", "label": "高地栏杆 · 钟摆刻痕", "route": "high", "x": 900, "face": "note" }
+          ],
+          "chests": [
+            { "id": "chest_dark_box", "label": "夹层暗匣", "route": "main", "x": 985, "reward": { "type": "enchant_item", "ref": "enchant_bookmark_rare" } }
+          ],
+          "encounters": [
+            {
+              "id": "patrol_hall_moth",
+              "name": "巡游墨蚀蛾",
+              "isFear": false,
+              "route": "main",
+              "range": [520, 640],
+              "startX": 560,
+              "speed": 44,
+              "chaseSpeed": 72,
+              "aggroRadius": 66,
+              "sightRange": 100,
+              "turnPauseSec": 1.0,
+              "enemyGroup": ["ink_moth", "ink_moth"],
+              "rewardTier": "normal"
+            },
+            {
+              "id": "patrol_fear_warden",
+              "name": "雾潮守灯傀儡",
+              "isFear": true,
+              "route": "main",
+              "range": [1750, 1900],
+              "startX": 1800,
+              "speed": 46,
+              "chaseSpeed": 86,
+              "aggroRadius": 88,
+              "sightRange": 175,
+              "turnPauseSec": 1.2,
+              "enemyGroup": ["fear_warden", "ink_moth"],
+              "rewardTier": "fear"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
