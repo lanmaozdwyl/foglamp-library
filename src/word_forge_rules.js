@@ -111,7 +111,21 @@
         boxSealsClaimed: isPlainObject(s.boxSealsClaimed) ? s.boxSealsClaimed : {},
         campSessionsUsed: isPlainObject(s.campSessionsUsed) ? s.campSessionsUsed : {},
         activeSmithing: isPlainObject(s.activeSmithing) ? s.activeSmithing : null,
-        bestiarySeen: isPlainObject(s.bestiarySeen) ? s.bestiarySeen : {},
+        // 旧档迁移：为历史图鉴记录补齐 UI 读取的 seen/defeated 镜像字段
+        bestiarySeen: (function (bs) {
+          if (!isPlainObject(bs)) return {};
+          var out = {};
+          for (var k in bs) {
+            if (!hasKey(bs, k) || !isPlainObject(bs[k])) continue;
+            var rec = bs[k];
+            rec.seenCount = isInt(rec.seenCount) ? rec.seenCount : 0;
+            rec.defeatedCount = isInt(rec.defeatedCount) ? rec.defeatedCount : 0;
+            rec.seen = rec.seenCount;
+            rec.defeated = rec.defeatedCount;
+            out[k] = rec;
+          }
+          return out;
+        })(s.bestiarySeen),
         stats: {
           totalEnchanted: isInt(stats.totalEnchanted) ? stats.totalEnchanted : 0,
           totalSmithedFree: isInt(stats.totalSmithedFree) ? stats.totalSmithedFree : 0,
@@ -768,7 +782,12 @@
       prev.seenCount = (isInt(prev.seenCount) ? prev.seenCount : 0) + 1;
       if (defeated) {
         prev.defeatedCount = (isInt(prev.defeatedCount) ? prev.defeatedCount : 0) + 1;
+      } else if (!isInt(prev.defeatedCount)) {
+        prev.defeatedCount = 0;
       }
+      // 图鉴 UI（app.js）读取 seen/defeated 简写字段，这里同步维护镜像，避免显示 undefined
+      prev.seen = prev.seenCount;
+      prev.defeated = prev.defeatedCount;
       prev.unlocked = true;
       st.bestiarySeen[enemyId] = prev;
       return { ok: true, state: st, record: cloneDeep(prev) };
