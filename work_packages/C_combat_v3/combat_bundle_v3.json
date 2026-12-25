@@ -1,0 +1,621 @@
+{
+  "schema_version": "foglamp.combat.v3",
+  "rules": {
+    "fighters": 1,
+    "party_reserve_slots": 2,
+    "base_hand_size": 4,
+    "max_hand_size": 7,
+    "turn_energy": 3,
+    "base_max_hp": 48,
+    "cloak_slots": 1,
+    "first_cloak_bonus": 3,
+    "borrow_limit": 1,
+    "ink_bonus": 4,
+    "keep_limit": 1,
+    "vc_cooldown": 2,
+    "oil_slots": 3,
+    "camp_choices": ["last_spark", "mirror_page"],
+    "pile_flow": "真·三堆洗牌（drawPile → hand → discardPile → exhaustPile，能力牌进入 activePowers）。抽牌堆耗尽时将弃牌堆用确定性种子 Fisher-Yates 洗牌回抽牌堆。"
+  },
+  "status_defs": {
+    "strength": { "name": "力量", "kind": "buff", "desc": "每次攻击的每一段伤害 +N。" },
+    "dexterity": { "name": "敏捷", "kind": "buff", "desc": "每次通过卡牌获得的格挡 +N。" },
+    "vigor": { "name": "活力", "kind": "buff", "desc": "下一张攻击牌首段伤害 +N，打出后清零。" },
+    "thorns": { "name": "荆棘", "kind": "buff", "desc": "受到敌方直接攻击时，对攻击者反击 N 点伤害。" },
+    "vulnerable": { "name": "易伤", "kind": "debuff", "desc": "受到攻击伤害提升 50%（×1.5），回合结束减 1 层。" },
+    "weak": { "name": "虚弱", "kind": "debuff", "desc": "造成的攻击伤害降低 25%（×0.75），回合结束减 1 层。" },
+    "doom": { "name": "终焉墨印", "kind": "debuff", "desc": "敌方回合结束时，若当前生命 ≤ 终焉墨印层数，无视护甲直接处决斩杀！" },
+    "ink": { "name": "墨痕", "kind": "buff", "desc": "本轮下一张攻击牌首段额外造成 每层 +4 点伤害，消耗后清零。" }
+  },
+  "affliction_defs": {
+    "ink_lock": {
+      "id": "ink_lock",
+      "name": "墨封",
+      "kind": "debuff",
+      "cost_delta": 1,
+      "desc": "受浓墨封锁：本张手牌本回合费用 +1，打出或弃置后解除。"
+    },
+    "fog_burn": {
+      "id": "fog_burn",
+      "name": "迷雾灼烧",
+      "kind": "debuff",
+      "end_turn_damage": 3,
+      "desc": "回合结束时若仍滞留手牌未打出，受到 3 点灼烧伤害（可被护盾吸收）。"
+    },
+    "lamp_lit": {
+      "id": "lamp_lit",
+      "name": "留灯照位",
+      "kind": "special",
+      "retain": true,
+      "end_turn_next_block": 10,
+      "desc": "前任守灯人照亮此牌：本回合不打出并留至回合末，保留该牌且下回合获 10 点护盾。"
+    }
+  },
+  "enchantment_defs": {
+    "swift": {
+      "id": "swift",
+      "name": "迅捷",
+      "badge": "疾",
+      "draw": 1,
+      "desc": "打出后额外抽 1 张牌。"
+    },
+    "piercing": {
+      "id": "piercing",
+      "name": "洞穿",
+      "badge": "穿",
+      "apply_vulnerable": 1,
+      "desc": "打出时对目标施加 1 层易伤（全体牌对所有敌人施加）。"
+    },
+    "hardened": {
+      "id": "hardened",
+      "name": "坚韧",
+      "badge": "坚",
+      "block": 4,
+      "desc": "打出时额外获得 +4 点护盾。"
+    },
+    "resonant": {
+      "id": "resonant",
+      "name": "共鸣",
+      "badge": "鸣",
+      "resonance": 12,
+      "desc": "打出时额外获得 +12% 雾灯共鸣充能。"
+    },
+    "gilded": {
+      "id": "gilded",
+      "name": "鎏金",
+      "badge": "金",
+      "kill_shards": 25,
+      "desc": "用此牌击杀敌人时，额外获得 +25 星页残卷。"
+    },
+    "corrupted": {
+      "id": "corrupted",
+      "name": "狂热",
+      "badge": "狂",
+      "damage_mult": 1.5,
+      "self_damage": 2,
+      "desc": "攻击伤害 +50%，但打出时自身损失 2 点生命。"
+    }
+  },
+  "roles": {
+    "lantern": {
+      "name": "提灯人",
+      "style": "守御反照",
+      "skill_id": "guard_then_attack",
+      "opener": "guard",
+      "weapon_style": "lantern_mace",
+      "hint": "先守再攻触发借光；善用护盾反击、照路破势与换阵护盾净弱。",
+      "deck": [
+        "reading_guard", "precise_strike", "shield_flash", "counter_note",
+        "light_path", "word_insight", "steady_guard", "precise_strike",
+        "bank_flame", "reading_guard", "word_insight", "counter_note"
+      ],
+      "valor_chant": {
+        "id": "vc_lantern_bastion",
+        "name": "提灯壁垒",
+        "block": 10,
+        "def_scale": 1,
+        "thorns": 2,
+        "cleanse_weak": true,
+        "cleanse_fog_burn": true,
+        "desc": "零费切入前排：获得 10(+防御) 点护盾、2 层荆棘，并清除自身虚弱与手牌迷雾灼烧。"
+      }
+    },
+    "painter": {
+      "name": "绘卷师",
+      "style": "落墨追击",
+      "skill_id": "ink_pursuit",
+      "opener": "precise_strike",
+      "weapon_style": "ink_slash",
+      "hint": "精准打击起手触发借光；叠易伤与终焉墨印（Doom）配合鲸尾全体横扫收割。",
+      "deck": [
+        "reading_guard", "precise_strike", "ink_mark", "blue_dip",
+        "twin_stroke", "word_insight", "counter_note", "precise_strike",
+        "whale_sweep", "reading_guard", "word_insight", "counter_note"
+      ],
+      "valor_chant": {
+        "id": "vc_painter_splash",
+        "name": "泼墨破阵",
+        "all_vulnerable": 2,
+        "all_doom": 10,
+        "gain_ink": 1,
+        "desc": "零费切入前排：对全体敌人施加 2 层易伤与 10 层终焉墨印，并自身获得 1 层墨痕。"
+      }
+    },
+    "clockmaker": {
+      "name": "时计师",
+      "style": "留牌控拍",
+      "skill_id": "kept_then_attack",
+      "opener": "kept",
+      "weapon_style": "clock_pierce",
+      "hint": "用观星与保留控拍，先出上轮留牌再攻触发借光；换阵可瞬间抽 2 牌并减费保留牌。",
+      "deck": [
+        "stop_hand", "precise_strike", "word_insight", "counter_note",
+        "echo_tick", "reading_guard", "precise_strike", "adjust_time",
+        "pendulum", "reading_guard", "word_insight", "counter_note"
+      ],
+      "valor_chant": {
+        "id": "vc_clock_tempo",
+        "name": "逆针加速",
+        "draw": 2,
+        "gain_vigor": 5,
+        "discount_retained": 1,
+        "desc": "零费切入前排：抽 2 张牌、获得 5 点活力（下张攻牌 +5 伤），手牌中保留/留牌本回合费用 -1。"
+      }
+    }
+  },
+  "oils": {
+    "oil_amber_spark": {
+      "id": "oil_amber_spark",
+      "name": "琥珀火油",
+      "rarity": "common",
+      "target": "self",
+      "energy_gain": 2,
+      "draw": 2,
+      "desc": "零费救场：立刻回复 2 点能量并抽 2 张牌。"
+    },
+    "oil_star_shield": {
+      "id": "oil_star_shield",
+      "name": "星屑护油",
+      "rarity": "common",
+      "target": "self",
+      "block": 14,
+      "def_scale": 1,
+      "cleanse_debuffs": true,
+      "desc": "零费固防：获得 14(+防御) 点护盾，并清除自身全部虚弱与易伤。"
+    },
+    "oil_doom_ink": {
+      "id": "oil_doom_ink",
+      "name": "终焉蓝油",
+      "rarity": "rare",
+      "target": "enemy",
+      "pierce_damage": 8,
+      "apply_doom": 18,
+      "apply_vulnerable": 2,
+      "desc": "零费处决触媒：对指定敌人造成 8 点无视护甲伤害，并施加 18 层终焉墨印与 2 层易伤。"
+    },
+    "oil_crimson_amber": {
+      "id": "oil_crimson_amber",
+      "name": "炽灯战油",
+      "rarity": "epic",
+      "target": "self",
+      "gain_strength": 3,
+      "gain_vigor": 6,
+      "heal": 10,
+      "desc": "零费强攻：本场力量 +3、下张攻牌活力 +6，并立刻回复 10 点生命。"
+    }
+  },
+  "ancient_blessings": [
+    {
+      "id": "blessing_endless_wick",
+      "name": "永燃灯芯",
+      "epithet": "古籍圣物 · 能源契约",
+      "effect_key": "endless_wick",
+      "turn_energy_delta": 1,
+      "max_hand_delta": -1,
+      "desc": "每回合最大能量 +1（3 → 4），但手牌上限 -1（仍不低于 4）。"
+    },
+    {
+      "id": "blessing_astral_quill",
+      "name": "星轨墨羽",
+      "epithet": "古籍圣物 · 终焉连携",
+      "effect_key": "astral_quill",
+      "start_strength": 2,
+      "start_ink": 1,
+      "every_3_attacks_doom": 8,
+      "desc": "每场开局获得 2 点力量与 1 层墨痕；每打出 3 张攻击牌，自动对存活首敌施加 8 层终焉墨印。"
+    },
+    {
+      "id": "blessing_pendulum_heart",
+      "name": "停摆钟心",
+      "epithet": "古籍圣物 · 时序掌控",
+      "effect_key": "pendulum_heart",
+      "turn_draw_delta": 1,
+      "universal_keep": true,
+      "desc": "每回合额外多抽 1 张牌；所有职业均可在回合末保留 1 张手牌（时计师留牌下回合额外费用 -1）。"
+    },
+    {
+      "id": "blessing_iron_binding",
+      "name": "铁脊装帧",
+      "epithet": "古籍圣物 · 不动如山",
+      "effect_key": "iron_binding",
+      "retain_block_cap": 10,
+      "start_thorns": 3,
+      "start_dexterity": 1,
+      "desc": "回合结束时保留最多 10 点未耗护盾至下回合；每场开局自带 3 层荆棘与 1 点敏捷。"
+    },
+    {
+      "id": "blessing_gilded_ledger",
+      "name": "鎏金公簿",
+      "epithet": "古籍圣物 · 洞察馈赠",
+      "effect_key": "gilded_ledger",
+      "trigger_heal": 4,
+      "trigger_resonance": 20,
+      "trigger_shards": 15,
+      "desc": "每次暴击或破势时，回复 4 点生命、额外 +20% 共鸣并获 +15 星页残卷。"
+    },
+    {
+      "id": "blessing_echo_lantern",
+      "name": "回响提灯",
+      "epithet": "古籍圣物 · 异界换阵",
+      "effect_key": "echo_lantern",
+      "vc_cooldown_override": 1,
+      "vc_extra_energy": 1,
+      "vc_extra_draw": 1,
+      "desc": "同伴换阵战吼（VC）冷却降至 1 回合，且每次换阵额外获得 1 点能量并抽 1 张牌。"
+    }
+  ],
+  "cards": [
+    {
+      "id": "precise_strike", "name": "精准打击", "rarity": "common", "source": "basic",
+      "type": "attack", "target": "enemy", "tags": ["attack"],
+      "cost": 1, "damage": 6, "hits": 1, "block": 0,
+      "description": "造成 6 点伤害（绘卷师借光起手）。",
+      "upgrade": { "name": "精准打击+", "damage": 9, "apply_vulnerable": 1, "description": "造成 9 点伤害并施加 1 层易伤。" }
+    },
+    {
+      "id": "word_insight", "name": "词义洞察", "rarity": "common", "source": "basic",
+      "type": "attack", "target": "enemy", "tags": ["attack"],
+      "cost": 1, "damage": 4, "hits": 1, "block": 0, "scry": 2,
+      "description": "造成 4 点伤害，观星 2（检视抽牌堆顶 2 张并决定是否弃置）。",
+      "upgrade": { "name": "词义洞察+", "damage": 6, "scry": 3, "draw": 1, "description": "造成 6 点伤害，观星 3 并抽 1 张牌。" }
+    },
+    {
+      "id": "reading_guard", "name": "静读护幕", "rarity": "common", "source": "basic",
+      "type": "skill", "target": "self", "tags": ["guard"],
+      "cost": 1, "damage": 0, "hits": 0, "block": 6,
+      "description": "获得 6 点格挡（提灯人借光起手）。",
+      "upgrade": { "name": "静读护幕+", "block": 9, "description": "获得 9 点格挡。" }
+    },
+    {
+      "id": "counter_note", "name": "反击批注", "rarity": "common", "source": "basic",
+      "type": "attack", "target": "enemy", "tags": ["attack", "guard"],
+      "cost": 1, "damage": 3, "hits": 1, "block": 3,
+      "description": "造成 3 点伤害，获得 3 点格挡。",
+      "upgrade": { "name": "反击批注+", "damage": 5, "block": 5, "gain_thorns": 1, "description": "造成 5 点伤害、获得 5 点格挡与 1 层荆棘。" }
+    },
+    {
+      "id": "last_spark", "name": "余火终章", "rarity": "rare", "source": "camp",
+      "type": "attack", "target": "enemy", "tags": ["attack"],
+      "cost": 1, "damage": 7, "hits": 1, "block": 0, "empty_energy_bonus": 5, "exhaust": true,
+      "description": "造成 7 点伤害。用尽能量时再加 5 点。消耗。",
+      "upgrade": { "name": "余火终章+", "damage": 10, "empty_energy_bonus": 7, "exhaust": true, "description": "造成 10 点伤害。用尽能量时再加 7 点。消耗。" }
+    },
+    {
+      "id": "mirror_page", "name": "镜页反照", "rarity": "rare", "source": "camp",
+      "type": "attack", "target": "enemy", "tags": ["attack"],
+      "cost": 1, "damage": 4, "hits": 1, "block": 0, "add_block_to_damage": true,
+      "description": "造成 4 点伤害，再加上当前全部格挡值。",
+      "upgrade": { "name": "镜页反照+", "damage": 7, "add_block_to_damage": true, "retain": true, "description": "保留。造成 7 点伤害，再加上当前全部格挡值。" }
+    },
+    {
+      "id": "steady_guard", "name": "稳灯护盾", "rarity": "common", "source": "lantern",
+      "type": "skill", "target": "self", "tags": ["guard"],
+      "cost": 1, "damage": 0, "hits": 0, "block": 8,
+      "description": "获得 8 点格挡。",
+      "upgrade": { "name": "稳灯护盾+", "block": 11, "retain": true, "description": "保留。获得 11 点格挡。" }
+    },
+    {
+      "id": "shield_flash", "name": "护盾反击", "rarity": "common", "source": "lantern",
+      "type": "attack", "target": "enemy", "tags": ["attack"],
+      "cost": 1, "damage": 3, "hits": 1, "block": 0, "add_block_to_damage": true,
+      "description": "造成 3 点 + 当前格挡值的伤害，不消耗格挡。",
+      "upgrade": { "name": "护盾反击+", "damage": 6, "add_block_to_damage": true, "description": "造成 6 点 + 当前格挡值的伤害，不消耗格挡。" }
+    },
+    {
+      "id": "light_path", "name": "照路破势", "rarity": "common", "source": "lantern",
+      "type": "attack", "target": "enemy", "tags": ["attack"],
+      "cost": 1, "damage": 5, "hits": 1, "block": 0, "break_extra": 6, "apply_weak": 1,
+      "description": "造成 5 点伤害、施加 1 层虚弱，蓄力时额外破势 6 点。",
+      "upgrade": { "name": "照路破势+", "damage": 8, "break_extra": 9, "apply_weak": 2, "description": "造成 8 点伤害、施加 2 层虚弱，蓄力时额外破势 9 点。" }
+    },
+    {
+      "id": "bank_flame", "name": "暖灯蓄能", "rarity": "common", "source": "lantern",
+      "type": "skill", "target": "self", "tags": ["guard"],
+      "cost": 1, "damage": 0, "hits": 0, "block": 4, "energy_gain": 1, "draw": 1,
+      "description": "获得 4 点格挡，返还 1 点能量并抽 1 张牌。",
+      "upgrade": { "name": "暖灯蓄能+", "block": 6, "energy_gain": 1, "draw": 1, "gain_vigor": 3, "description": "获得 6 点格挡、3 点活力，返还 1 点能量并抽 1 张牌。" }
+    },
+    {
+      "id": "ink_mark", "name": "落墨标记", "rarity": "common", "source": "painter",
+      "type": "attack", "target": "enemy", "tags": ["attack"],
+      "cost": 1, "damage": 4, "hits": 1, "block": 0, "mark": 1, "apply_doom": 8,
+      "description": "造成 4 点伤害、留下 1 层墨痕，并施加 8 层终焉墨印。",
+      "upgrade": { "name": "落墨标记+", "damage": 6, "mark": 1, "apply_doom": 13, "apply_vulnerable": 1, "description": "造成 6 点伤害、留下 1 层墨痕，施加 13 层终焉墨印与 1 层易伤。" }
+    },
+    {
+      "id": "twin_stroke", "name": "精准连击", "rarity": "common", "source": "painter",
+      "type": "attack", "target": "enemy", "tags": ["attack"],
+      "cost": 1, "damage": 3, "hits": 2, "block": 0,
+      "description": "连击两次，每次 3 点（吃双倍攻击与力量加成）。",
+      "upgrade": { "name": "精准连击+", "damage": 4, "hits": 2, "apply_doom": 4, "description": "连击两次，每次 4 点，并施加 4 层终焉墨印。" }
+    },
+    {
+      "id": "blue_dip", "name": "蘸蓝补页", "rarity": "common", "source": "painter",
+      "type": "attack", "target": "enemy", "tags": ["attack"],
+      "cost": 1, "damage": 4, "hits": 1, "block": 0, "ink_refund": 1, "draw": 1,
+      "description": "造成 4 点伤害并抽 1 张牌；消耗墨痕时返还 1 点能量。",
+      "upgrade": { "name": "蘸蓝补页+", "damage": 6, "ink_refund": 1, "draw": 2, "description": "造成 6 点伤害并抽 2 张牌；消耗墨痕时返还 1 点能量。" }
+    },
+    {
+      "id": "whale_sweep", "name": "鲸尾横扫", "rarity": "common", "source": "painter",
+      "type": "attack", "target": "all_enemies", "tags": ["attack", "aoe"],
+      "cost": 2, "damage": 11, "hits": 1, "block": 0, "empty_energy_bonus": 3,
+      "description": "全体横扫：对所有敌人造成 11 点伤害，用尽能量时再加 3 点。",
+      "upgrade": { "name": "鲸尾横扫+", "damage": 15, "empty_energy_bonus": 5, "apply_vulnerable": 1, "description": "全体横扫：对所有敌人造成 15 点伤害（用尽能量 +5）并施加 1 层易伤。" }
+    },
+    {
+      "id": "stop_hand", "name": "停针蓄拍", "rarity": "common", "source": "clockmaker",
+      "type": "skill", "target": "self", "tags": ["guard"],
+      "cost": 1, "damage": 0, "hits": 0, "block": 5, "kept_block": 6, "retain": true,
+      "description": "保留。获得 5 点格挡；若从上轮留存，额外 +6 点格挡。",
+      "upgrade": { "name": "停针蓄拍+", "block": 8, "kept_block": 8, "retain": true, "description": "保留。获得 8 点格挡；若从上轮留存，额外 +8 点格挡。" }
+    },
+    {
+      "id": "echo_tick", "name": "双拍回响", "rarity": "common", "source": "clockmaker",
+      "type": "attack", "target": "enemy", "tags": ["attack"],
+      "cost": 1, "damage": 5, "hits": 1, "block": 0, "echo_block": 4, "apply_doom": 6,
+      "description": "造成 5 点伤害与 6 层终焉墨印；本轮已出留牌或此牌为留牌时 +4 格挡。",
+      "upgrade": { "name": "双拍回响+", "damage": 8, "echo_block": 6, "apply_doom": 10, "description": "造成 8 点伤害与 10 层终焉墨印；触发留牌回响时 +6 格挡。" }
+    },
+    {
+      "id": "adjust_time", "name": "校时微调", "rarity": "common", "source": "clockmaker",
+      "type": "skill", "target": "self", "tags": ["guard"],
+      "cost": 0, "damage": 0, "hits": 0, "block": 2, "energy_gain": 1, "scry": 2, "draw": 1,
+      "description": "0 费。获得 2 格挡、1 能量，观星 2 并抽 1 张牌。",
+      "upgrade": { "name": "校时微调+", "block": 4, "energy_gain": 1, "scry": 3, "draw": 1, "description": "0 费。获得 4 格挡、1 能量，观星 3 并抽 1 张牌。" }
+    },
+    {
+      "id": "pendulum", "name": "钟摆重击", "rarity": "common", "source": "clockmaker",
+      "type": "attack", "target": "enemy", "tags": ["attack"],
+      "cost": 2, "damage": 11, "hits": 1, "block": 0, "kept_damage": 5, "retain": true,
+      "description": "保留。造成 11 点伤害；若从上轮留存，额外 +5 点伤害。",
+      "upgrade": { "name": "钟摆重击+", "damage": 15, "kept_damage": 7, "retain": true, "description": "保留。造成 15 点伤害；若从上轮留存，额外 +7 点伤害。" }
+    },
+    {
+      "id": "starlight_ward", "name": "星屑庇护", "rarity": "rare", "source": "gacha",
+      "type": "power", "target": "self", "tags": ["guard", "power"],
+      "cost": 1, "damage": 0, "hits": 0, "block": 6, "gain_dexterity": 2, "gain_thorns": 2,
+      "description": "【能力牌 · 精良】整场常驻：敏捷 +2、荆棘 +2，并立刻获得 6 点格挡。",
+      "upgrade": { "name": "星屑庇护+", "block": 9, "gain_dexterity": 3, "gain_thorns": 3, "description": "【能力牌 · 精良+】整场常驻：敏捷 +3、荆棘 +3，并立刻获得 9 点格挡。" }
+    },
+    {
+      "id": "quill_pierce", "name": "羽笔穿雾", "rarity": "rare", "source": "gacha",
+      "type": "attack", "target": "enemy", "tags": ["attack"],
+      "cost": 1, "damage": 8, "hits": 1, "block": 0, "break_extra": 4, "apply_vulnerable": 2,
+      "description": "【精良】造成 8 点伤害、施加 2 层易伤，对蓄力敌额外破势 4 点。",
+      "upgrade": { "name": "羽笔穿雾+", "damage": 11, "break_extra": 6, "apply_vulnerable": 3, "description": "【精良+】造成 11 点伤害、施加 3 层易伤，对蓄力敌额外破势 6 点。" }
+    },
+    {
+      "id": "ink_ripple", "name": "蓝墨涟漪", "rarity": "rare", "source": "gacha",
+      "type": "attack", "target": "all_enemies", "tags": ["attack", "guard", "aoe"],
+      "cost": 1, "damage": 5, "hits": 1, "block": 4, "mark": 1, "apply_doom": 6,
+      "description": "【精良】全体攻击 5 点并施加 6 层终焉墨印，自身获得 4 格挡与 1 层墨痕。",
+      "upgrade": { "name": "蓝墨涟漪+", "damage": 8, "block": 6, "mark": 1, "apply_doom": 10, "description": "【精良+】全体攻击 8 点并施加 10 层终焉墨印，自身获得 6 格挡与 1 层墨痕。" }
+    },
+    {
+      "id": "pocket_chime", "name": "怀表清鸣", "rarity": "rare", "source": "gacha",
+      "type": "skill", "target": "self", "tags": ["guard"],
+      "cost": 0, "damage": 0, "hits": 0, "block": 4, "energy_gain": 1, "draw": 1, "exhaust": true,
+      "description": "【精良】0 费。获得 4 格挡、回复 1 能量并抽 1 张牌。消耗。",
+      "upgrade": { "name": "怀表清鸣+", "block": 6, "energy_gain": 1, "draw": 2, "exhaust": false, "description": "【精良+】0 费。获得 6 格挡、回复 1 能量并抽 2 张牌（不再消耗）。" }
+    },
+    {
+      "id": "dawn_twin_lamp", "name": "破晓双灯", "rarity": "epic", "source": "gacha",
+      "type": "power", "target": "self", "tags": ["guard", "power"],
+      "cost": 1, "damage": 0, "hits": 0, "block": 7, "gain_strength": 2, "gain_dexterity": 1, "power_turn_block": 3,
+      "description": "【能力牌 · 史诗】整场常驻：力量 +2、敏捷 +1，每回合开始 +3 护盾，立刻获得 7 护盾。",
+      "upgrade": { "name": "破晓双灯+", "block": 10, "gain_strength": 3, "gain_dexterity": 2, "power_turn_block": 5, "description": "【能力牌 · 史诗+】整场常驻：力量 +3、敏捷 +2，每回合开始 +5 护盾，立刻获得 10 护盾。" }
+    },
+    {
+      "id": "ink_whale_surge", "name": "墨鲸吞潮", "rarity": "epic", "source": "gacha",
+      "type": "attack", "target": "all_enemies", "tags": ["attack", "aoe"],
+      "cost": 2, "damage": 6, "hits": 3, "block": 0,
+      "description": "【史诗】全体 3 连击，每段 6 点伤害，高额吃满力量与暴击收益。",
+      "upgrade": { "name": "墨鲸吞潮+", "damage": 8, "hits": 3, "apply_doom": 6, "description": "【史诗+】全体 3 连击，每段 8 点伤害并施加 6 层终焉墨印。" }
+    },
+    {
+      "id": "frozen_second", "name": "停摆刹那", "rarity": "epic", "source": "gacha",
+      "type": "skill", "target": "self", "tags": ["guard"],
+      "cost": 1, "damage": 0, "hits": 0, "block": 10, "kept_block": 6, "energy_gain": 1, "retain": true, "scry": 2,
+      "description": "【史诗】保留。获得 10 格挡（留存 +6）、返还 1 能量并观星 2。",
+      "upgrade": { "name": "停摆刹那+", "block": 13, "kept_block": 8, "energy_gain": 1, "retain": true, "scry": 3, "description": "【史诗+】保留。获得 13 格挡（留存 +8）、返还 1 能量并观星 3。" }
+    },
+    {
+      "id": "ember_rebuttal", "name": "余烬驳论", "rarity": "epic", "source": "gacha",
+      "type": "attack", "target": "enemy", "tags": ["attack"],
+      "cost": 1, "damage": 5, "hits": 1, "block": 0, "add_block_to_damage": true, "break_extra": 5, "apply_weak": 1,
+      "description": "【史诗】造成 5 + 当前全部格挡值伤害、额外 +5 破势并施加 1 层虚弱。",
+      "upgrade": { "name": "余烬驳论+", "damage": 8, "add_block_to_damage": true, "break_extra": 7, "apply_weak": 2, "description": "【史诗+】造成 8 + 当前全部格挡值伤害、额外 +7 破势并施加 2 层虚弱。" }
+    },
+    {
+      "id": "star_beacon", "name": "星海灯塔", "rarity": "legendary", "source": "gacha",
+      "type": "attack", "target": "all_enemies", "tags": ["attack", "guard", "aoe"],
+      "cost": 2, "damage": 14, "hits": 1, "block": 12, "break_extra": 8, "apply_vulnerable": 2,
+      "description": "【传说】全体造成 14 伤害、2 层易伤与 +8 破势，并获得 12 点格挡！",
+      "upgrade": { "name": "星海灯塔+", "damage": 18, "block": 16, "break_extra": 10, "apply_vulnerable": 3, "description": "【传说+】全体造成 18 伤害、3 层易伤与 +10 破势，并获得 16 点格挡！" }
+    },
+    {
+      "id": "eighth_pier_scroll", "name": "第八码头绘卷", "rarity": "legendary", "source": "gacha",
+      "type": "attack", "target": "enemy", "tags": ["attack"],
+      "cost": 1, "damage": 9, "hits": 2, "block": 0, "mark": 2, "apply_doom": 14,
+      "description": "【传说】1 费 2 连击各 9 伤，刻下 2 层墨痕并施加 14 层终焉墨印！",
+      "upgrade": { "name": "第八码头绘卷+", "damage": 12, "hits": 2, "mark": 2, "apply_doom": 22, "description": "【传说+】1 费 2 连击各 12 伤，刻下 2 层墨痕并施加 22 层终焉墨印！" }
+    },
+    {
+      "id": "rewind_watch", "name": "逆时怀表", "rarity": "legendary", "source": "gacha",
+      "type": "attack", "target": "enemy", "tags": ["attack", "guard"],
+      "cost": 0, "damage": 10, "hits": 1, "block": 8, "energy_gain": 1, "draw": 1, "exhaust": true,
+      "description": "【传说】0 费神牌！造成 10 伤、获 8 格挡、回复 1 能量并抽 1 牌。消耗。",
+      "upgrade": { "name": "逆时怀表+", "damage": 14, "block": 11, "energy_gain": 1, "draw": 2, "exhaust": true, "description": "【传说+】0 费神牌！造成 14 伤、获 11 格挡、回复 1 能量并抽 2 牌。消耗。" }
+    },
+    {
+      "id": "borrowed_dawn", "name": "千窗留灯", "rarity": "legendary", "source": "gacha",
+      "type": "attack", "target": "all_enemies", "tags": ["attack", "guard", "aoe"],
+      "cost": 2, "damage": 12, "hits": 1, "block": 10, "empty_energy_bonus": 10, "gain_vigor": 4,
+      "description": "【传说】全体造成 12 伤（用尽能量 +10）、获 10 格挡与 4 点活力！",
+      "upgrade": { "name": "千窗留灯+", "cost": 1, "damage": 15, "block": 14, "empty_energy_bonus": 12, "gain_vigor": 6, "description": "【传说+】降为 1 费！全体造成 15 伤（用尽能量 +12）、获 14 格挡与 6 点活力！" }
+    }
+  ],
+  "enemies": {
+    "ink_moth": {
+      "name": "长廊墨蚀蛾", "night": 1, "kind": "road", "position": "back", "hp": 18, "loop_from": 0,
+      "hint": "吞光时双翅合拢护甲 3；俯冲时会留下迷雾灼烧灾厄。",
+      "cycle": [
+        { "name": "振翅", "hits": [5] },
+        { "name": "吞光", "hits": [3], "armor": 3 },
+        { "name": "迷雾俯冲", "hits": [7], "afflict": "fog_burn" }
+      ]
+    },
+    "paper_sentry": {
+      "name": "纸影巡卫", "night": 1, "kind": "elite", "position": "front", "hp": 38, "loop_from": 1,
+      "hint": "前排盾卫。打断蓄力可破势，令下轮突刺偏斜。",
+      "cycle": [
+        { "name": "举盾横推", "hits": [6], "armor": 5 },
+        { "name": "收盾蓄力", "hits": [], "break_at": 10 },
+        { "name": "举盾突刺", "hits": [16], "armor": 5, "broken": { "name": "偏枪", "hits": [4] } }
+      ]
+    },
+    "ember_keeper": {
+      "name": "余烬守书者", "night": 1, "kind": "boss", "position": "front", "hp": 56, "loop_from": 0,
+      "hint": "蓄力打满 12 点可破势逼其护书；半血后挥锤更重并施加灼烧手牌。",
+      "cycle": [
+        { "name": "摆击", "hits": [10] },
+        { "name": "举锤蓄力", "hits": [], "break_at": 12, "afflict": "fog_burn" },
+        { "name": "重锤", "hits": [21], "broken": { "name": "护书弱击", "hits": [7], "armor": 2 } }
+      ],
+      "second": [
+        { "name": "余烬摆击", "hits": [13], "afflict": "fog_burn" },
+        { "name": "举锤蓄力", "hits": [], "break_at": 12 },
+        { "name": "炽炎重锤", "hits": [25], "broken": { "name": "护书弱击", "hits": [7], "armor": 2 } }
+      ]
+    },
+    "lamp_puppet": {
+      "name": "灯影傀儡", "night": 2, "kind": "road", "position": "front", "hp": 48, "loop_from": 0,
+      "hint": "剪线破甲会先削去 4 点格挡并施加虚弱；防御属性可减免破甲。",
+      "cycle": [
+        { "name": "双牵", "hits": [4, 4] },
+        { "name": "剪线破甲", "hits": [7], "shred": 4, "apply_weak": 1 },
+        { "name": "飞梭", "hits": [5, 5] }
+      ]
+    },
+    "page_beast": {
+      "name": "噬页钟兽", "night": 2, "kind": "boss", "position": "front", "hp": 88, "loop_from": 0,
+      "hint": "吞页蓄力时抢攻破势；护钟回防会施加墨封手牌，半血后可召唤护卫残页。",
+      "cycle": [
+        { "name": "吞页蓄力", "hits": [], "break_at": 12 },
+        { "name": "钟鸣", "hits": [21], "broken": { "name": "哑钟", "hits": [6] } },
+        { "name": "护钟回防", "hits": [6], "armor": 5, "afflict": "ink_lock" }
+      ],
+      "second": [
+        { "name": "吞页唤页", "hits": [], "break_at": 14, "summon": "escort_page" },
+        { "name": "双响钟鸣", "hits": [13, 13], "broken": { "name": "两声闷响", "hits": [4, 4] } },
+        { "name": "墨封护钟", "hits": [8], "armor": 7, "afflict": "ink_lock" }
+      ]
+    },
+    "former_keeper": {
+      "name": "上一任守灯人", "night": 3, "kind": "secret_boss", "position": "front", "hp": 72, "loop_from": 0,
+      "hint": "每逢第 3 回合照亮一张手牌（留灯灾厄）：不打出留到回合末，下轮获得 10 点护盾。",
+      "cycle": [
+        { "name": "旧灯引路", "hits": [9], "armor": 4 },
+        { "name": "移灯照位（下轮亮牌）", "hits": [7], "armor": 6, "telegraph_lamp": true },
+        { "name": "借来的灯 · 重叩", "hits": [14], "lit_slot": true }
+      ]
+    },
+    "escort_page": {
+      "name": "护卫残页", "night": 2, "kind": "minion", "position": "back", "hp": 16, "loop_from": 0,
+      "hint": "脆弱但烦人的后排纸页，会给友军加护甲并对你施加墨封。",
+      "cycle": [
+        { "name": "纸刃轻切", "hits": [4] },
+        { "name": "墨封干扰", "hits": [3], "afflict": "ink_lock" },
+        { "name": "叠页护主", "hits": [], "ally_armor": 4 }
+      ]
+    },
+    "fog_wisp": {
+      "name": "迷雾灯灵", "night": 2, "kind": "road", "position": "back", "hp": 22, "loop_from": 0,
+      "hint": "后排施法单位，会强化全敌力量并塞入迷雾灼烧，建议优先点杀或 AOE 清理。",
+      "cycle": [
+        { "name": "迷雾灼印", "hits": [4], "afflict": "fog_burn" },
+        { "name": "暗影鼓舞", "hits": [], "ally_strength": 1 },
+        { "name": "幽光冲击", "hits": [7], "apply_weak": 1 }
+      ]
+    }
+  },
+  "encounter_groups": {
+    "corridor_patrol": {
+      "id": "corridor_patrol",
+      "name": "长廊巡逻小队",
+      "night": 1,
+      "kind": "elite",
+      "hint": "前排纸影巡卫架盾承伤，后排墨蚀蛾持续骚扰；拖拽瞄准点杀或用全体横扫破阵。",
+      "members": [
+        { "enemyId": "paper_sentry", "position": "front", "hp": 32 },
+        { "enemyId": "ink_moth", "position": "back", "hp": 16 }
+      ]
+    },
+    "twin_puppets": {
+      "id": "twin_puppets",
+      "name": "双生灯影傀儡",
+      "night": 2,
+      "kind": "road",
+      "hint": "两具灯影傀儡错拍剪线破甲，优先集火击破其一或以全体横扫压低血线。",
+      "members": [
+        { "enemyId": "lamp_puppet", "position": "front", "hp": 34, "startBeat": 0 },
+        { "enemyId": "lamp_puppet", "position": "back", "hp": 34, "startBeat": 1 }
+      ]
+    },
+    "vault_ambush": {
+      "id": "vault_ambush",
+      "name": "暗室三影伏击",
+      "night": 2,
+      "kind": "elite",
+      "hint": "1v3 完整编队！后排迷雾灯灵会给全敌加力量，善用绘卷师换阵全体易伤 + AOE 瞬间清场。",
+      "members": [
+        { "enemyId": "paper_sentry", "position": "front", "hp": 30 },
+        { "enemyId": "ink_moth", "position": "back", "hp": 16 },
+        { "enemyId": "fog_wisp", "position": "back", "hp": 20 }
+      ]
+    },
+    "keeper_court": {
+      "id": "keeper_court",
+      "name": "守书者与护卫残页",
+      "night": 1,
+      "kind": "boss",
+      "hint": "余烬守书者率护卫残页镇守钟楼，先清残页避免墨封干扰。",
+      "members": [
+        { "enemyId": "ember_keeper", "position": "front" },
+        { "enemyId": "escort_page", "position": "back" }
+      ]
+    },
+    "clock_sanctum": {
+      "id": "clock_sanctum",
+      "name": "噬页钟兽 · 钟楼圣域",
+      "night": 2,
+      "kind": "boss",
+      "hint": "噬页钟兽配护卫残页，半血进入二阶段后还会再次召唤残页助战。",
+      "members": [
+        { "enemyId": "page_beast", "position": "front" },
+        { "enemyId": "escort_page", "position": "back" }
+      ]
+    }
+  }
+}

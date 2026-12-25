@@ -1,0 +1,280 @@
+{
+  "schema_version": "foglamp.progression.v2",
+  "stat_migration": {
+    "lumen": "atk",
+    "ward": "def",
+    "vitality": "vit",
+    "insight": "spd",
+    "fortune": "lck"
+  },
+  "stat_formulas": {
+    "base_max_hp": 48,
+    "hp_per_vit": 6,
+    "post_battle_heal_base": 8,
+    "post_battle_heal_per_vit": 3,
+    "camp_heal_base": 12,
+    "camp_heal_per_vit": 3,
+    "atk_per_hit": 1,
+    "ultimate_dmg_per_atk": 2,
+    "block_per_def": 1,
+    "ultimate_block_per_def": 1,
+    "shred_resist_per_2_def": 1,
+    "shred_resist_cap": 4,
+    "break_per_spd": 1,
+    "resonance_pct_per_spd": 3,
+    "spd_per_first_turn_draw": 5,
+    "first_turn_draw_cap": 2,
+    "crit_pct_per_lck": 3,
+    "crit_pct_cap": 55,
+    "base_crit_damage_pct": 150,
+    "borrow_dmg_per_lck": 1,
+    "shard_drop_pct_per_lck": 8
+  },
+  "stat_defs": [
+    {
+      "id": "atk",
+      "legacy_id": "lumen",
+      "name": "攻击",
+      "short": "ATK",
+      "en": "Attack",
+      "color": "#f6a96e",
+      "effect": "每 +1 点：攻击牌每段伤害 +1，雾灯照彻终结技伤害 +2"
+    },
+    {
+      "id": "def",
+      "legacy_id": "ward",
+      "name": "防御",
+      "short": "DEF",
+      "en": "Defense",
+      "color": "#7be0d3",
+      "effect": "每 +1 点：防御牌护盾 +1，终结技护盾 +1，每 2 点额外减免 1 点敌方破甲（上限 4）"
+    },
+    {
+      "id": "vit",
+      "legacy_id": "vitality",
+      "name": "体质",
+      "short": "VIT",
+      "en": "Vitality",
+      "color": "#8be09f",
+      "effect": "每 +1 点：最大生命值 +6（基础 48），战后与营地恢复 +3"
+    },
+    {
+      "id": "spd",
+      "legacy_id": "insight",
+      "name": "速度",
+      "short": "SPD",
+      "en": "Speed",
+      "color": "#8ac6ff",
+      "effect": "每 +1 点：破势削韧 +1、共鸣充能效率 +3%；每满 5 点首回合额外抽牌 +1（上限 +2）"
+    },
+    {
+      "id": "lck",
+      "legacy_id": "fortune",
+      "name": "暴击/幸运",
+      "short": "LCK",
+      "en": "Crit & Luck",
+      "color": "#ffdf82",
+      "effect": "每 +1 点：暴击率 +3%（上限 55%，暴伤 150%）、连携借光伤害 +1、星页残卷与稀有掉落 +8%"
+    }
+  ],
+  "character_chronicles": {
+    "lantern": {
+      "id": "lantern",
+      "name": "提灯人 · 凌霜",
+      "epithet": "雾夜的守路者",
+      "quote": "「灯油烧完之前，我不会让任何一扇等人的窗先熄掉。」",
+      "backstory": "三年前独自接下雾灯图书馆夜班钥匙的见习守灯人。她习惯在浓雾最重时提着旧黄铜灯走过青石街，记住每户人家窗台上的微光。她相信，只要有人肯先撑起一道安稳的护幕，迷路的故事就总能找回回家的路。",
+      "starting_stats": { "atk": 2, "def": 5, "vit": 4, "spd": 2, "lck": 2 },
+      "signature": "守御反照流 · 高防御高体质，擅护盾反伤、破势与净化虚弱，容错率最高。",
+      "valor_chant_summary": "【换阵战吼 · 提灯壁垒】零费获得护盾、清除自身虚弱与灼烧灾厄，并附带荆棘反伤。"
+    },
+    "painter": {
+      "id": "painter",
+      "name": "绘卷师 · 墨青",
+      "epithet": "补全残页的画手",
+      "quote": "「书页缺了结尾并不可怕——只要蓝墨还没干，鲸尾就能继续往前游。」",
+      "backstory": "旧城古籍修复师的弟子，随身背着一管永远沾着海蓝颜料的画笔。他总在失传的童话残页边偷偷补画半只小鲸，却在某天发现自己画下的笔触竟然能在雾夜里化作墨痕利刃，替说书人斩断吞噬书页的雾影。",
+      "starting_stats": { "atk": 5, "def": 2, "vit": 2, "spd": 4, "lck": 2 },
+      "signature": "落墨追击流 · 高攻击高速度，擅易伤增幅、全体横扫与终焉墨印（Doom）斩杀。",
+      "valor_chant_summary": "【换阵战吼 · 泼墨破阵】零费对全体敌人施加易伤与终焉墨印，并自身获得 1 层墨痕。"
+    },
+    "clockmaker": {
+      "id": "clockmaker",
+      "name": "时计师 · 溯针",
+      "epithet": "校对停摆之刻的人",
+      "quote": "「不是所有钟声都催人离开——有时把这一拍留到下一刻，刚好来得及。」",
+      "backstory": "曾为钟楼校准齿轮的年轻钟表匠，怀里那枚银链怀表总比街上的钟慢半拍。他能听见书页翻动间隐藏的节拍空隙，擅长观星滤牌、留牌增幅与高暴击控场，在看似绝境的拍点里逆转局势。",
+      "starting_stats": { "atk": 3, "def": 2, "vit": 2, "spd": 5, "lck": 3 },
+      "signature": "留牌控拍流 · 最高速度与暴击幸运，首回合天生多抽牌，擅观星滤牌与留牌爆发。",
+      "valor_chant_summary": "【换阵战吼 · 逆针加速】零费立刻抽 2 张牌、获得活力增伤，并使手中保留牌本回合费用 -1。"
+    }
+  },
+  "onboarding_handbook": [
+    {
+      "page": 1,
+      "badge": "前置知识 01 · 世界与规矩",
+      "title": "雾灯图书馆为什么在午夜开放？",
+      "scene": "hall_night",
+      "points": [
+        "【雾灯公簿】城里每户人家都会把最怕遗忘的心事与故事寄存在图书馆，由守灯人在公簿上代为签收。",
+        "【噬页钟兽】每逢迷雾封城，钟楼里的影怪便会循着公簿上的名字钻进街区，啃食与「回家」有关的书页。",
+        "【三夜旅程】你将从第一夜《今晚换我念》启程，走过旧书长廊、余烬桥头与街尾装订铺，亲手替整条街点亮留灯的窗。"
+      ]
+    },
+    {
+      "page": 2,
+      "badge": "前置知识 02 · 探索与操控",
+      "title": "像翻开绘本一样自由漫游",
+      "scene": "corridor_walk",
+      "points": [
+        "【类手柄虚拟摇杆】左下角推动摇杆即可向左右行走：轻推慢步、推远小跑，松手立刻原地停稳，绝不自行乱跑。",
+        "【自然箱庭与隐藏小径】留意书架微光裂缝与前后纵深小路，穿过暗道可绕开高危巡游强敌或发现稀有雾灯灵油。",
+        "【小队随行与换阵】两位同伴会随你一同穿行长街，在战斗中可随时触发零费「换阵战吼」切入前排扭转战局。"
+      ]
+    },
+    {
+      "page": 3,
+      "badge": "前置知识 03 · 尖塔构筑、通用五维与成长",
+      "title": "洗牌构筑 × 通用五维 × 实战英语",
+      "scene": "workshop_interior",
+      "points": [
+        "【真·三堆洗牌与精确斩杀预览】抽牌堆、弃牌堆与消耗堆实时流转；悬停或拖拽卡牌可精确预览多敌人扣血、破甲、破势与终焉墨印（Doom）斩杀预警。",
+        "【直观 RPG 五维】升级与掌握英文词条获得自由点数，投入攻击（ATK）、防御（DEF）、体质（VIT）、速度（SPD）与暴击/幸运（LCK），收益一目了然。",
+        "【锻造、附魔与灵油】营地精读英语可将卡牌升级为 + 强化版，真言附魔镶嵌 6 种词缀，配合 3 槽雾灯灵油与 Boss 圣物赐福打造专属流派。"
+      ]
+    }
+  ],
+  "equipment_catalog": [
+    {
+      "id": "cloak_short",
+      "slot": "cloak",
+      "name": "雾夜短外套",
+      "rarity": "common",
+      "stats": { "vit": 1 },
+      "cloak_bonus": 0,
+      "perk": "体质 +1（最大生命 +6）。守灯人默认外套，轻便防雨。",
+      "story": "衣襟还带着青石长街的夜露气息。",
+      "starter": true
+    },
+    {
+      "id": "cloak_starfold",
+      "slot": "cloak",
+      "name": "折星披风",
+      "rarity": "rare",
+      "stats": { "def": 2, "vit": 2 },
+      "cloak_bonus": 3,
+      "perk": "防御 +2、体质 +2；每场战斗触发连携借光 +3 伤害，长街与战斗可见披风外观。",
+      "story": "第一夜钟楼归来所得，背面缝着半颗折纸星。",
+      "starter": false
+    },
+    {
+      "id": "cloak_tide_legend",
+      "slot": "cloak",
+      "name": "星海引路袍",
+      "rarity": "legendary",
+      "stats": { "atk": 2, "def": 4, "vit": 4, "lck": 2 },
+      "cloak_bonus": 6,
+      "perk": "【传说特效】攻击 +2、防御 +4、体质 +4、暴击/幸运 +2；连携借光增幅至 +6，且每场开局自带 6 点护盾！",
+      "story": "以七盏灯的微光织成，即便在浓雾最深处也能照见归途。",
+      "starter": false,
+      "start_block": 6
+    },
+    {
+      "id": "tool_brass_lamp",
+      "slot": "tool",
+      "name": "旧黄铜提灯",
+      "rarity": "common",
+      "stats": { "atk": 1, "def": 1 },
+      "perk": "攻击 +1、防御 +1。稳定照明的入门执具。",
+      "story": "玻璃罩边缘有一道被雨滴磨圆的旧划痕。",
+      "starter": true
+    },
+    {
+      "id": "tool_azure_quill",
+      "slot": "tool",
+      "name": "蓝墨星羽笔",
+      "rarity": "rare",
+      "stats": { "atk": 3, "spd": 2, "lck": 1 },
+      "perk": "攻击 +3、速度 +2、暴击/幸运 +1。削韧、充能与暴击手感全面提升。",
+      "story": "蘸过旧书摊蓝皮书的最后一滴海蓝墨水。",
+      "starter": false
+    },
+    {
+      "id": "tool_clock_chrono",
+      "slot": "tool",
+      "name": "钟楼金芯怀表",
+      "rarity": "epic",
+      "stats": { "atk": 3, "spd": 4, "lck": 2 },
+      "perk": "【史诗特效】攻击 +3、速度 +4、暴击/幸运 +2；每场首回合额外获得 +1 点能量！",
+      "story": "取自钟盘背面的备用金齿轮，总比钟兽快上半拍。",
+      "starter": false,
+      "first_turn_energy": 1
+    },
+    {
+      "id": "mark_linen",
+      "slot": "bookmark",
+      "name": "麻布借书签",
+      "rarity": "common",
+      "stats": { "spd": 1 },
+      "perk": "速度 +1（破势削韧 +1、共鸣效率 +3%）。旧书摊免费夹送的小书签。",
+      "story": "旧书摊免费夹送的小书签。",
+      "starter": true
+    },
+    {
+      "id": "mark_seven_lamps",
+      "slot": "bookmark",
+      "name": "七灯穿孔书签",
+      "rarity": "epic",
+      "stats": { "def": 2, "spd": 3, "lck": 3 },
+      "perk": "【史诗特效】防御 +2、速度 +3、暴击/幸运 +3；英文书卷与复习每答对 1 题，额外多获 +25 星页残卷！",
+      "story": "书签上凿了七个针眼，对着灯看，纸上的小路就亮了。",
+      "starter": false,
+      "quiz_shard_bonus": 25
+    },
+    {
+      "id": "mark_doom_ribbon",
+      "slot": "bookmark",
+      "name": "终焉墨丝书签",
+      "rarity": "rare",
+      "stats": { "atk": 2, "lck": 2 },
+      "perk": "【精良特效】攻击 +2、暴击/幸运 +2；每次施加终焉墨印（Doom）时额外多叠 +3 层！",
+      "story": "用装订铺最细的深蓝丝线编成，系在书脊上像一道静默倒计时。",
+      "starter": false,
+      "doom_bonus": 3
+    },
+    {
+      "id": "relic_copper_fork",
+      "slot": "relic",
+      "name": "两短一长音叉",
+      "rarity": "rare",
+      "stats": { "def": 2, "lck": 2 },
+      "perk": "防御 +2、暴击/幸运 +2；轻敲回响两短一长，开局获得 4 点护盾。",
+      "story": "余烬工坊学徒留给夜归人的铜音叉。",
+      "starter": false,
+      "start_block": 4
+    },
+    {
+      "id": "relic_amber_compass",
+      "slot": "relic",
+      "name": "琥珀换阵罗盘",
+      "rarity": "epic",
+      "stats": { "vit": 2, "spd": 3, "lck": 2 },
+      "perk": "【史诗特效】体质 +2、速度 +3、暴击/幸运 +2；每场开局获得 1 瓶随机战术灵油（若腰带有空位）且首轮共鸣 +15%！",
+      "story": "指针永远指向三位守灯人之间最近的那一盏微光。",
+      "starter": false,
+      "start_resonance_bonus": 15
+    },
+    {
+      "id": "relic_blank_card",
+      "slot": "relic",
+      "name": "无名借书证",
+      "rarity": "legendary",
+      "stats": { "atk": 3, "def": 3, "vit": 3, "spd": 3, "lck": 3 },
+      "perk": "【传说特效】全五维属性 +3，每场开局自带 1 层墨痕与 5 点护盾！",
+      "story": "姓名栏永远空白，却能打开雾灯街上每一扇留灯的门。",
+      "starter": false,
+      "start_block": 5,
+      "start_ink": 1
+    }
+  ]
+}

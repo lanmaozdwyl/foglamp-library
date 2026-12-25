@@ -1,0 +1,15 @@
+# Local Android build outputs & APKs
+android_build/
+*.apk
+*.idsig
+*.keystore
+*.jks
+
+# Heavy local acceptance screenshots & reports (~230 MB)
+验收报告/
+
+# GitHub Pages staging, deps & OS metadata
+_site/
+node_modules/
+.DS_Store
+.env*

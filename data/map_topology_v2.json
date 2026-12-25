@@ -1,0 +1,1067 @@
+{
+  "schemaVersion": "foglamp.natural_map.v2",
+  "styleReference": "another_eden_2_5d_diorama",
+  "webviewTarget": "Android WebView 87",
+  "partyTrainDefaults": {
+    "offsets": [-78, -148],
+    "sampleStepPx": 4,
+    "maxHistoryPoints": 180,
+    "settleThresholdPx": 0.45,
+    "settleSpeedPx": 260
+  },
+  "zones": {
+    "hall": {
+      "zoneId": "hall",
+      "name": "夜班大厅与还书口",
+      "sub": "馆内玄关 · 序幕与藏书架",
+      "layerTag": "馆内玄关",
+      "worldW": 1774,
+      "worldH": 887,
+      "viewH": 648,
+      "music": "street",
+      "bg": "hall_night",
+      "bgAlt": "return_slot",
+      "thumb": "hall_night",
+      "lamps": [[290, 410], [888, 390], [1075, 420]],
+      "lanes": {
+        "main": {
+          "minX": 120,
+          "maxX": 1640,
+          "scale": 0.63,
+          "yOffset": 0,
+          "tint": "rgba(0,0,0,0)",
+          "zOrder": "front",
+          "groundPoints": [
+            [120, 785],
+            [380, 781],
+            [650, 777],
+            [888, 771],
+            [1130, 777],
+            [1400, 782],
+            [1640, 785]
+          ]
+        },
+        "back": {
+          "minX": 460,
+          "maxX": 1280,
+          "scale": 0.48,
+          "yOffset": -74,
+          "tint": "rgba(12,20,38,0.22)",
+          "zOrder": "back",
+          "groundPoints": [
+            [460, 712],
+            [888, 704],
+            [1280, 712]
+          ]
+        }
+      },
+      "edgeExits": [
+        {
+          "id": "hall_to_street_edge",
+          "side": "right",
+          "x": 1618,
+          "triggerMargin": 34,
+          "toZone": "street",
+          "toSubStage": "main",
+          "toLane": "main",
+          "toX": 148,
+          "toDir": 1,
+          "label": "推门步入 · 雾灯长街"
+        }
+      ],
+      "doorways": [],
+      "secretPaths": [],
+      "roamingEncounters": [],
+      "landmarks": [
+        { "id": "hall_compass", "x": 888, "label": "黄铜罗盘", "kind": "decor" },
+        { "id": "hall_return_slot", "x": 460, "label": "老馆员 · 还书口", "kind": "npc" },
+        { "id": "hall_vocab_shelf", "x": 1120, "label": "馆藏英文书架", "kind": "clue" }
+      ],
+      "chests": [],
+      "sealedBoxes": []
+    },
+    "street": {
+      "zoneId": "street",
+      "name": "雾灯钟楼长街",
+      "sub": "三夜主城 · 书摊 / 钟楼 / 工坊",
+      "layerTag": "雾灯主城",
+      "worldW": 1774,
+      "worldH": 887,
+      "viewH": 632,
+      "music": "street",
+      "bg": "night",
+      "bgDawn": "dawn",
+      "bgDay": "street_day",
+      "thumb": "night",
+      "lamps": [[333, 391], [877, 412], [1498, 450], [687, 420], [90, 405], [1587, 307]],
+      "lanes": {
+        "main": {
+          "minX": 96,
+          "maxX": 1680,
+          "scale": 0.61,
+          "yOffset": 0,
+          "tint": "rgba(0,0,0,0)",
+          "zOrder": "front",
+          "groundPoints": [
+            [96, 774],
+            [290, 770],
+            [540, 766],
+            [888, 756],
+            [1240, 764],
+            [1480, 769],
+            [1680, 773]
+          ]
+        },
+        "back": {
+          "minX": 230,
+          "maxX": 740,
+          "scale": 0.46,
+          "yOffset": -76,
+          "tint": "rgba(12,20,38,0.22)",
+          "zOrder": "back",
+          "groundPoints": [
+            [230, 706],
+            [385, 690],
+            [550, 678],
+            [740, 686]
+          ]
+        }
+      },
+      "edgeExits": [
+        {
+          "id": "street_to_hall_edge",
+          "side": "left",
+          "x": 116,
+          "triggerMargin": 34,
+          "toZone": "hall",
+          "toSubStage": "main",
+          "toLane": "main",
+          "toX": 1560,
+          "toDir": -1,
+          "label": "推门进入 · 夜班大厅"
+        },
+        {
+          "id": "street_to_bookbinder_edge",
+          "side": "right",
+          "x": 1660,
+          "triggerMargin": 34,
+          "toZone": "bookbinder",
+          "toSubStage": "main",
+          "toLane": "main",
+          "toX": 168,
+          "toDir": 1,
+          "label": "沿街尾步入 · 装订铺"
+        }
+      ],
+      "doorways": [
+        {
+          "id": "street_door_corridor",
+          "x": 888,
+          "lane": "main",
+          "toZone": "corridor",
+          "toSubStage": "main",
+          "toLane": "main",
+          "toX": 176,
+          "toDir": 1,
+          "landmark": "clocktower_arch",
+          "signpostStyle": "brass_arch",
+          "anchorMode": "ground_contact",
+          "floatingOrb": false,
+          "requiresFlag": "signed",
+          "lockedHint": "先前往左侧旧书摊签下续借条，钟楼门廊才会亮起。",
+          "label": "钟楼石阶 · 旧书长廊"
+        },
+        {
+          "id": "street_door_bridge",
+          "x": 1448,
+          "lane": "main",
+          "toZone": "bridge",
+          "toSubStage": "main",
+          "toLane": "main",
+          "toX": 178,
+          "toDir": 1,
+          "landmark": "ember_bridge_steps",
+          "signpostStyle": "stone_step",
+          "anchorMode": "ground_contact",
+          "floatingOrb": false,
+          "label": "河岸石阶 · 余烬桥头"
+        }
+      ],
+      "secretPaths": [
+        {
+          "id": "street_alley_terrace",
+          "title": "书摊后窄巷石阶",
+          "subStage": "main",
+          "entryX": 392,
+          "exitX": 706,
+          "fromLane": "main",
+          "toLane": "back",
+          "cue": "lantern_drip_steps",
+          "cueText": "蓝白摊布缝隙里透出窄巷石阶的暖灯反光，隐约通向二楼露台。",
+          "secretPointX": 548,
+          "rewardId": "oil_amber",
+          "rewardName": "琥珀灯油",
+          "rewardType": "oil",
+          "lore": "旧书摊后二楼露台的青铜灯盏旁，压着一瓶温热的「琥珀灯油」，火苗在雾夜里也不会晃。"
+        }
+      ],
+      "roamingEncounters": [],
+      "landmarks": [
+        { "id": "street_child", "x": 268, "label": "旧书摊 · 捧书的孩子", "kind": "npc" },
+        { "id": "street_vendor", "x": 498, "label": "旧书摊摊主", "kind": "npc" },
+        { "id": "street_lamplighter", "x": 1246, "label": "修灯匠 · 雾灯架", "kind": "npc" }
+      ],
+      "chests": [
+        { "id": "chest_street_terrace_oil", "x": 548, "lane": "back", "subStage": "main", "rewardId": "oil_amber", "label": "二楼露台秘匣 · 琥珀灯油" }
+      ],
+      "sealedBoxes": []
+    },
+    "corridor": {
+      "zoneId": "corridor",
+      "name": "旧书长廊",
+      "sub": "馆内长廊 · 鲸窗 / 还书车 / 笔迹 / 钟楼深处",
+      "layerTag": "钟楼中层",
+      "worldW": 1600,
+      "worldH": 900,
+      "viewH": 680,
+      "music": "corridor",
+      "bg": "corridor_walk",
+      "bgDeep": "corridor_deep",
+      "thumb": "corridor_walk",
+      "lamps": [[245, 410], [620, 250], [1090, 360], [1420, 260]],
+      "lanes": {
+        "main": {
+          "minX": 116,
+          "maxX": 1484,
+          "scale": 0.61,
+          "yOffset": 0,
+          "tint": "rgba(0,0,0,0)",
+          "zOrder": "front",
+          "groundPoints": [
+            [116, 796],
+            [350, 793],
+            [640, 789],
+            [950, 791],
+            [1215, 785],
+            [1484, 787]
+          ]
+        },
+        "back": {
+          "minX": 690,
+          "maxX": 1310,
+          "scale": 0.47,
+          "yOffset": -70,
+          "tint": "rgba(10,18,36,0.26)",
+          "zOrder": "back",
+          "groundPoints": [
+            [690, 722],
+            [860, 714],
+            [1060, 717],
+            [1310, 719]
+          ]
+        }
+      },
+      "subStages": {
+        "deep": {
+          "subStageId": "deep",
+          "name": "旧书长廊 · 深处",
+          "sub": "书架暗廊 · 纸影巡卫与钟楼顶阶",
+          "bg": "corridor_deep",
+          "lanes": {
+            "main": {
+              "minX": 116,
+              "maxX": 1484,
+              "scale": 0.61,
+              "yOffset": 0,
+              "tint": "rgba(0,0,0,0)",
+              "zOrder": "front",
+              "groundPoints": [
+                [116, 826],
+                [420, 821],
+                [720, 814],
+                [1000, 806],
+                [1240, 797],
+                [1484, 789]
+              ]
+            },
+            "back": {
+              "minX": 560,
+              "maxX": 1240,
+              "scale": 0.46,
+              "yOffset": -74,
+              "tint": "rgba(8,16,34,0.28)",
+              "zOrder": "back",
+              "groundPoints": [
+                [560, 746],
+                [780, 738],
+                [1010, 732],
+                [1240, 726]
+              ]
+            }
+          },
+          "edgeExits": [
+            {
+              "id": "corridor_deep_to_front_edge",
+              "side": "left",
+              "x": 136,
+              "triggerMargin": 34,
+              "toZone": "corridor",
+              "toSubStage": "main",
+              "toLane": "main",
+              "toX": 1420,
+              "toDir": -1,
+              "label": "折返 · 旧书长廊前段"
+            }
+          ],
+          "doorways": [
+            {
+              "id": "corridor_deep_boss_stair",
+              "x": 1415,
+              "lane": "main",
+              "toZone": "corridor",
+              "toSubStage": "deep",
+              "toLane": "main",
+              "toX": 1415,
+              "toDir": 1,
+              "actionType": "boss_gate",
+              "encounterId": "ember_keeper",
+              "landmark": "tower_spiral_stairs",
+              "signpostStyle": "brass_arch",
+              "anchorMode": "ground_contact",
+              "floatingOrb": false,
+              "label": "钟楼盘梯 · 余烬守书者"
+            }
+          ]
+        }
+      },
+      "edgeExits": [
+        {
+          "id": "corridor_to_street_edge",
+          "side": "left",
+          "x": 136,
+          "triggerMargin": 34,
+          "toZone": "street",
+          "toSubStage": "main",
+          "toLane": "main",
+          "toX": 888,
+          "toDir": -1,
+          "label": "步出石门 · 雾灯长街"
+        },
+        {
+          "id": "corridor_front_to_deep_edge",
+          "side": "right",
+          "x": 1464,
+          "triggerMargin": 34,
+          "toZone": "corridor",
+          "toSubStage": "deep",
+          "toLane": "main",
+          "toX": 176,
+          "toDir": 1,
+          "label": "深入 · 旧书长廊深处"
+        }
+      ],
+      "doorways": [
+        {
+          "id": "corridor_door_vault",
+          "x": 1215,
+          "lane": "main",
+          "toZone": "vault",
+          "toSubStage": "main",
+          "toLane": "main",
+          "toX": 204,
+          "toDir": 1,
+          "landmark": "cabinet_sail_door",
+          "signpostStyle": "sail_frame",
+          "anchorMode": "ground_contact",
+          "floatingOrb": false,
+          "requiresFlag": "cabinetAligned",
+          "lockedHint": "矮柜上的桅杆与墙上的船帆还错着半寸，试着从船尾一侧推齐。",
+          "label": "柜后蓝光门 · 隐藏书库"
+        }
+      ],
+      "secretPaths": [
+        {
+          "id": "corridor_shelf_gap",
+          "title": "书架微光裂缝（前段夹层）",
+          "subStage": "main",
+          "entryX": 780,
+          "exitX": 1245,
+          "fromLane": "main",
+          "toLane": "back",
+          "cue": "moth_crack",
+          "cueText": "两只微光纸蛾停在书架缝隙边缘轻扇翅膀，钻进去可见书脊后的夹层暗道。",
+          "secretPointX": 985,
+          "rewardId": "enchant_bookmark_rare",
+          "rewardName": "星纹附魔书签",
+          "rewardType": "enchant_item",
+          "lore": "书架夹层里静静躺着一枚稀有「星纹附魔书签」，纸缝间还留着能绕行前排巡逻强敌的旧暗廊。"
+        },
+        {
+          "id": "corridor_deep_shelf_bypass",
+          "title": "深处书架夹层暗道（绕避 FEAR）",
+          "subStage": "deep",
+          "entryX": 605,
+          "exitX": 1190,
+          "fromLane": "main",
+          "toLane": "back",
+          "cue": "moth_crack",
+          "cueText": "微光纸蛾正引向书架背后的暗廊，从后景潜行可无伤绕开前方巡游的 FEAR 强敌。",
+          "secretPointX": 910,
+          "rewardId": "shards_deep_cache",
+          "rewardName": "夹层星页残卷",
+          "rewardType": "shards",
+          "lore": "前排主道传来沉重的纸甲脚步声，书架背后的夹层却静得只剩烛火微响。"
+        }
+      ],
+      "roamingEncounters": [
+        {
+          "id": "patrol_corridor_moth",
+          "name": "巡游墨蚀蛾",
+          "isFear": false,
+          "subStage": "deep",
+          "lane": "main",
+          "sprite": "moth",
+          "patrol": [330, 540],
+          "startX": 430,
+          "startDir": 1,
+          "speed": 44,
+          "chaseSpeed": 72,
+          "aggroRadius": 66,
+          "sightRange": 118,
+          "turnPauseSec": 0.9,
+          "enemyGroup": ["ink_moth", "ink_moth"],
+          "rewardTier": "normal"
+        },
+        {
+          "id": "fear_corridor_warden",
+          "name": "FEAR · 沉钟巡卫",
+          "isFear": true,
+          "subStage": "deep",
+          "lane": "main",
+          "sprite": "paper_sentry",
+          "patrol": [760, 1110],
+          "startX": 940,
+          "startDir": -1,
+          "speed": 46,
+          "chaseSpeed": 82,
+          "aggroRadius": 88,
+          "sightRange": 165,
+          "turnPauseSec": 1.15,
+          "enemyGroup": ["paper_sentry", "ink_moth"],
+          "bypassHint": "可从深处书架微光裂缝切入后景暗廊无伤绕行，或待卡组成型后正面讨伐。",
+          "rewardTier": "fear_elite"
+        }
+      ],
+      "landmarks": [
+        { "id": "corridor_cart", "x": 635, "subStage": "main", "label": "双轨还书车", "kind": "npc" },
+        { "id": "clue_mother_note", "x": 1005, "subStage": "main", "label": "右架凹处 · 母亲笔迹", "kind": "clue" },
+        { "id": "corridor_camp", "x": 1205, "subStage": "deep", "label": "阅览桌营地", "kind": "npc" }
+      ],
+      "chests": [
+        { "id": "chest_corridor_enchant_bookmark", "x": 985, "lane": "back", "subStage": "main", "rewardId": "enchant_bookmark_rare", "label": "夹层暗匣 · 星纹附魔书签" }
+      ],
+      "sealedBoxes": [
+        { "id": "box_corridor_alcove_02", "x": 705, "lane": "main", "subStage": "deep", "tier": "L2", "label": "壁龛 · 英文封印箱（L2）" }
+      ]
+    },
+    "vault": {
+      "zoneId": "vault",
+      "name": "隐藏书库 · 纸码头",
+      "sub": "七盏灯往水里走 · 英文封印箱 #1",
+      "layerTag": "水镜密室",
+      "worldW": 1520,
+      "worldH": 855,
+      "viewH": 675,
+      "music": "reunion",
+      "bg": "hidden_vault_pier",
+      "thumb": "hidden_vault_pier",
+      "lamps": [[210, 430], [760, 460], [1280, 480]],
+      "lanes": {
+        "main": {
+          "minX": 136,
+          "maxX": 1384,
+          "scale": 0.63,
+          "yOffset": 0,
+          "tint": "rgba(0,0,0,0)",
+          "zOrder": "front",
+          "groundPoints": [
+            [136, 778],
+            [420, 772],
+            [760, 766],
+            [1090, 770],
+            [1384, 776]
+          ]
+        },
+        "back": {
+          "minX": 420,
+          "maxX": 1120,
+          "scale": 0.48,
+          "yOffset": -70,
+          "tint": "rgba(12,24,46,0.22)",
+          "zOrder": "back",
+          "groundPoints": [
+            [420, 702],
+            [760, 694],
+            [1120, 700]
+          ]
+        }
+      },
+      "edgeExits": [
+        {
+          "id": "vault_to_corridor_edge",
+          "side": "left",
+          "x": 156,
+          "triggerMargin": 34,
+          "toZone": "corridor",
+          "toSubStage": "main",
+          "toLane": "main",
+          "toX": 1215,
+          "toDir": -1,
+          "label": "穿过木门 · 返回旧书长廊"
+        }
+      ],
+      "doorways": [],
+      "secretPaths": [],
+      "roamingEncounters": [],
+      "landmarks": [
+        { "id": "vault_paper_pier", "x": 750, "label": "蓝色纸签 · 纸码头", "kind": "clue" }
+      ],
+      "chests": [],
+      "sealedBoxes": [
+        { "id": "box_hidden_vault_01", "x": 1320, "lane": "main", "subStage": "main", "tier": "L1", "label": "隐藏书库 · 英文封印箱（#1）" }
+      ]
+    },
+    "bridge": {
+      "zoneId": "bridge",
+      "name": "余烬桥头与工坊",
+      "sub": "第二夜 · 拱桥拾级 / 铜管敲门 / 河滩暗路",
+      "layerTag": "余烬拱桥",
+      "worldW": 1600,
+      "worldH": 900,
+      "viewH": 676,
+      "music": "corridor",
+      "bg": "bridge_night",
+      "bgIndoor": "workshop_interior",
+      "thumb": "bridge_night",
+      "lamps": [[480, 440], [1160, 460], [1420, 480]],
+      "lanes": {
+        "main": {
+          "minX": 116,
+          "maxX": 1484,
+          "scale": 0.63,
+          "yOffset": 0,
+          "tint": "rgba(0,0,0,0)",
+          "zOrder": "front",
+          "groundPoints": [
+            [116, 804],
+            [280, 798],
+            [460, 782],
+            [640, 768],
+            [800, 762],
+            [960, 768],
+            [1140, 782],
+            [1320, 796],
+            [1484, 802]
+          ]
+        },
+        "back": {
+          "minX": 360,
+          "maxX": 1220,
+          "scale": 0.46,
+          "yOffset": 34,
+          "tint": "rgba(10,18,34,0.28)",
+          "zOrder": "behind_bridge",
+          "groundPoints": [
+            [360, 826],
+            [580, 834],
+            [805, 838],
+            [1030, 834],
+            [1220, 824]
+          ]
+        }
+      },
+      "subStages": {
+        "indoor": {
+          "subStageId": "indoor",
+          "name": "余烬工坊内部",
+          "sub": "试衣灯圈 · 两碗热汤与三本公簿",
+          "bg": "workshop_interior",
+          "lanes": {
+            "main": {
+              "minX": 136,
+              "maxX": 1450,
+              "scale": 0.63,
+              "yOffset": 0,
+              "tint": "rgba(0,0,0,0)",
+              "zOrder": "front",
+              "groundPoints": [
+                [136, 796],
+                [520, 794],
+                [960, 792],
+                [1450, 795]
+              ]
+            },
+            "back": {
+              "minX": 420,
+              "maxX": 1180,
+              "scale": 0.48,
+              "yOffset": -64,
+              "tint": "rgba(14,20,36,0.20)",
+              "zOrder": "back",
+              "groundPoints": [
+                [420, 730],
+                [800, 728],
+                [1180, 730]
+              ]
+            }
+          },
+          "edgeExits": [
+            {
+              "id": "workshop_to_bridge_edge",
+              "side": "left",
+              "x": 156,
+              "triggerMargin": 34,
+              "toZone": "bridge",
+              "toSubStage": "main",
+              "toLane": "main",
+              "toX": 760,
+              "toDir": -1,
+              "label": "推门走出 · 余烬桥头"
+            }
+          ],
+          "doorways": []
+        }
+      },
+      "edgeExits": [
+        {
+          "id": "bridge_to_street_edge",
+          "side": "left",
+          "x": 136,
+          "triggerMargin": 34,
+          "toZone": "street",
+          "toSubStage": "main",
+          "toLane": "main",
+          "toX": 1448,
+          "toDir": -1,
+          "label": "沿石阶返回 · 雾灯长街"
+        },
+        {
+          "id": "bridge_to_bookbinder_edge",
+          "side": "right",
+          "x": 1464,
+          "triggerMargin": 34,
+          "toZone": "bookbinder",
+          "toSubStage": "main",
+          "toLane": "main",
+          "toX": 250,
+          "toDir": 1,
+          "label": "穿过河岸小道 · 街尾装订铺"
+        }
+      ],
+      "doorways": [
+        {
+          "id": "bridge_door_workshop",
+          "x": 760,
+          "lane": "main",
+          "toZone": "bridge",
+          "toSubStage": "indoor",
+          "toLane": "main",
+          "toX": 216,
+          "toDir": 1,
+          "landmark": "workshop_wooden_door",
+          "signpostStyle": "wooden_door",
+          "anchorMode": "ground_contact",
+          "floatingOrb": false,
+          "label": "工坊木门 · 余烬工坊内部"
+        },
+        {
+          "id": "bridge_tower_boss_arch",
+          "x": 1385,
+          "lane": "main",
+          "toZone": "bridge",
+          "toSubStage": "main",
+          "toLane": "main",
+          "toX": 1385,
+          "toDir": 1,
+          "actionType": "boss_gate",
+          "encounterId": "page_beast",
+          "landmark": "bridge_clock_stairs",
+          "signpostStyle": "brass_arch",
+          "anchorMode": "ground_contact",
+          "floatingOrb": false,
+          "label": "第二夜钟楼阶 · 噬页钟兽"
+        }
+      ],
+      "secretPaths": [
+        {
+          "id": "bridge_underpass_bank",
+          "title": "桥侧下行河滩桥洞暗路",
+          "subStage": "main",
+          "entryX": 390,
+          "exitX": 1190,
+          "fromLane": "main",
+          "toLane": "back",
+          "cue": "river_echo_steps",
+          "cueText": "西侧桥栏缺口垂着一截旧麻绳，水波照出通往河滩桥洞的湿润石阶。",
+          "secretPointX": 805,
+          "rewardId": "star_iron_note",
+          "rewardName": "锻造星铁与前任笔记",
+          "rewardType": "material_lore",
+          "lore": "河滩桥洞石龛里留着前任守灯人的锻造星铁与半页潮湿笔记：「别只盯着桥面，顺水往下走一步，雾里也有路。」"
+        }
+      ],
+      "roamingEncounters": [
+        {
+          "id": "patrol_bridge_puppet",
+          "name": "桥东灯影傀儡",
+          "isFear": false,
+          "subStage": "main",
+          "lane": "main",
+          "sprite": "lamp_puppet",
+          "patrol": [1030, 1210],
+          "startX": 1100,
+          "startDir": -1,
+          "speed": 46,
+          "chaseSpeed": 74,
+          "aggroRadius": 66,
+          "sightRange": 120,
+          "turnPauseSec": 0.9,
+          "enemyGroup": ["lamp_puppet"],
+          "rewardTier": "normal"
+        },
+        {
+          "id": "fear_bridge_sentinel",
+          "name": "FEAR · 余烬断桥傀儡",
+          "isFear": true,
+          "subStage": "main",
+          "lane": "main",
+          "sprite": "lamp_puppet",
+          "patrol": [600, 960],
+          "startX": 800,
+          "startDir": -1,
+          "speed": 44,
+          "chaseSpeed": 80,
+          "aggroRadius": 86,
+          "sightRange": 160,
+          "turnPauseSec": 1.2,
+          "enemyGroup": ["lamp_puppet", "paper_sentry"],
+          "bypassHint": "可顺西侧桥栏麻绳下至河滩桥洞暗路，从拱桥下方无伤穿过。",
+          "rewardTier": "fear_elite"
+        }
+      ],
+      "landmarks": [
+        { "id": "bridge_pipe_puzzle", "x": 480, "subStage": "main", "label": "桥头铜管门铃", "kind": "clue" },
+        { "id": "workshop_fitting", "x": 395, "subStage": "indoor", "label": "试衣灯圈", "kind": "npc" },
+        { "id": "workshop_apprentice", "x": 960, "subStage": "indoor", "label": "修灯匠学徒", "kind": "npc" },
+        { "id": "workshop_blotting", "x": 1320, "subStage": "indoor", "label": "三本夜班公簿", "kind": "clue" }
+      ],
+      "chests": [
+        { "id": "chest_bridge_underpass_iron", "x": 805, "lane": "back", "subStage": "main", "rewardId": "star_iron_note", "label": "桥洞石龛 · 锻造星铁与笔记" }
+      ],
+      "sealedBoxes": [
+        { "id": "box_bridge_atelier_03", "x": 1245, "lane": "main", "subStage": "main", "tier": "L3", "label": "桥头余烬箱 · 英文封印箱（L3）" }
+      ]
+    },
+    "bookbinder": {
+      "zoneId": "bookbinder",
+      "name": "街尾装订铺与钟盘背面",
+      "sub": "第三夜 · 织带暗梯 / 三根带子 / 钟盘暗路",
+      "layerTag": "街尾钟盘",
+      "worldW": 1600,
+      "worldH": 900,
+      "viewH": 676,
+      "music": "reunion",
+      "bg": "bookbinder_night3",
+      "bgBack": "clock_back_former",
+      "thumb": "bookbinder_night3",
+      "lamps": [[465, 445], [820, 510], [1390, 420]],
+      "lanes": {
+        "main": {
+          "minX": 116,
+          "maxX": 1484,
+          "scale": 0.63,
+          "yOffset": 0,
+          "tint": "rgba(0,0,0,0)",
+          "zOrder": "front",
+          "groundPoints": [
+            [116, 792],
+            [420, 788],
+            [740, 783],
+            [1090, 779],
+            [1484, 774]
+          ]
+        },
+        "back": {
+          "minX": 490,
+          "maxX": 1100,
+          "scale": 0.46,
+          "yOffset": -86,
+          "tint": "rgba(16,20,38,0.22)",
+          "zOrder": "back",
+          "groundPoints": [
+            [490, 718],
+            [660, 694],
+            [860, 680],
+            [1100, 682]
+          ]
+        }
+      },
+      "subStages": {
+        "clockBack": {
+          "subStageId": "clockBack",
+          "name": "钟盘背面 · 暗路",
+          "sub": "第三夜终章 · 齿轮暗廊与前任门槛",
+          "bg": "clock_back_former",
+          "lanes": {
+            "main": {
+              "minX": 116,
+              "maxX": 1484,
+              "scale": 0.63,
+              "yOffset": 0,
+              "tint": "rgba(0,0,0,0)",
+              "zOrder": "front",
+              "groundPoints": [
+                [116, 794],
+                [420, 784],
+                [780, 774],
+                [1140, 782],
+                [1484, 790]
+              ]
+            },
+            "back": {
+              "minX": 430,
+              "maxX": 1200,
+              "scale": 0.46,
+              "yOffset": -76,
+              "tint": "rgba(10,16,32,0.28)",
+              "zOrder": "back",
+              "groundPoints": [
+                [430, 714],
+                [780, 700],
+                [1200, 712]
+              ]
+            }
+          },
+          "edgeExits": [
+            {
+              "id": "clockback_to_bookbinder_edge",
+              "side": "left",
+              "x": 136,
+              "triggerMargin": 34,
+              "toZone": "bookbinder",
+              "toSubStage": "main",
+              "toLane": "main",
+              "toX": 1350,
+              "toDir": -1,
+              "label": "退回石拱 · 街尾装订铺"
+            }
+          ],
+          "doorways": []
+        }
+      },
+      "edgeExits": [
+        {
+          "id": "bookbinder_to_street_edge",
+          "side": "left",
+          "x": 136,
+          "triggerMargin": 34,
+          "toZone": "street",
+          "toSubStage": "main",
+          "toLane": "main",
+          "toX": 1615,
+          "toDir": -1,
+          "label": "沿街折返 · 雾灯长街"
+        }
+      ],
+      "doorways": [
+        {
+          "id": "bookbinder_side_lane_bridge",
+          "x": 250,
+          "lane": "main",
+          "toZone": "bridge",
+          "toSubStage": "main",
+          "toLane": "main",
+          "toX": 1412,
+          "toDir": -1,
+          "landmark": "river_side_arch",
+          "signpostStyle": "stone_step",
+          "anchorMode": "ground_contact",
+          "floatingOrb": false,
+          "label": "河岸石巷 · 余烬桥头"
+        },
+        {
+          "id": "bookbinder_door_clockback",
+          "x": 1360,
+          "lane": "main",
+          "toZone": "bookbinder",
+          "toSubStage": "clockBack",
+          "toLane": "main",
+          "toX": 182,
+          "toDir": 1,
+          "landmark": "clock_gear_arch",
+          "signpostStyle": "gear_arch",
+          "anchorMode": "ground_contact",
+          "floatingOrb": false,
+          "label": "钟楼后阶 · 巨型钟盘背面"
+        }
+      ],
+      "secretPaths": [
+        {
+          "id": "bookbinder_attic_ladder",
+          "title": "阁楼织带暗梯",
+          "subStage": "main",
+          "entryX": 525,
+          "exitX": 1060,
+          "fromLane": "main",
+          "toLane": "back",
+          "cue": "red_ribbon_ladder",
+          "cueText": "装订台旁垂着一根无人认领的红织带，顺着带尾往上摸，书柜侧藏着通往阁楼的暗梯。",
+          "secretPointX": 840,
+          "rewardId": "oil_fogbreaker",
+          "rewardName": "破雾火油",
+          "rewardType": "oil_lore",
+          "lore": "阁楼梁上挂着「破雾火油」，泛黄装订簿补充写着第三夜旧事：祖母当年量过三回手围，第三根带子原本就是为忘名者留的。"
+        },
+        {
+          "id": "clockback_gear_catwalk",
+          "title": "钟盘后景齿轮暗廊（绕避 FEAR）",
+          "subStage": "clockBack",
+          "entryX": 465,
+          "exitX": 1165,
+          "fromLane": "main",
+          "toLane": "back",
+          "cue": "gear_shadow_rung",
+          "cueText": "铜齿轮后方有半米宽的检修栈道，可借钟影潜行绕过正面巡游的 FEAR 强敌。",
+          "secretPointX": 815,
+          "rewardId": "shards_clock_cache",
+          "rewardName": "钟盘残页",
+          "rewardType": "shards",
+          "lore": "紧贴转动的铜齿背面穿行，风里夹着上一任守灯人修表时留下的松香。"
+        }
+      ],
+      "roamingEncounters": [
+        {
+          "id": "patrol_bookbinder_moth",
+          "name": "街尾纸屑蛾",
+          "isFear": false,
+          "subStage": "main",
+          "lane": "main",
+          "sprite": "moth",
+          "patrol": [770, 1020],
+          "startX": 880,
+          "startDir": 1,
+          "speed": 42,
+          "chaseSpeed": 68,
+          "aggroRadius": 64,
+          "sightRange": 115,
+          "turnPauseSec": 0.9,
+          "enemyGroup": ["ink_moth", "lamp_puppet"],
+          "rewardTier": "normal"
+        },
+        {
+          "id": "fear_clock_phantom",
+          "name": "FEAR · 逆钟残影",
+          "isFear": true,
+          "subStage": "clockBack",
+          "lane": "main",
+          "sprite": "paper_sentry",
+          "patrol": [580, 1020],
+          "startX": 800,
+          "startDir": -1,
+          "speed": 50,
+          "chaseSpeed": 86,
+          "aggroRadius": 90,
+          "sightRange": 175,
+          "turnPauseSec": 1.0,
+          "enemyGroup": ["page_beast", "lamp_puppet"],
+          "bypassHint": "可登上齿轮后方检修暗廊（back 层）绕避，或待构筑成型后正面迎战。",
+          "rewardTier": "fear_elite"
+        }
+      ],
+      "landmarks": [
+        { "id": "bookbinder_family", "x": 580, "subStage": "main", "label": "装订铺祖母与孙女", "kind": "npc" },
+        { "id": "clock_dust_cloth", "x": 640, "subStage": "clockBack", "label": "旧护布与针孔残页", "kind": "clue" },
+        { "id": "former_keeper_encounter", "x": 1365, "subStage": "clockBack", "label": "门槛前的铜灯 · 前任", "kind": "npc" }
+      ],
+      "chests": [
+        { "id": "chest_bookbinder_attic_oil", "x": 840, "lane": "back", "subStage": "main", "rewardId": "oil_fogbreaker", "label": "阁楼秘匣 · 破雾火油" }
+      ],
+      "sealedBoxes": []
+    }
+  },
+  "coreSecretPathIds": [
+    "street_alley_terrace",
+    "corridor_shelf_gap",
+    "bridge_underpass_bank",
+    "bookbinder_attic_ladder"
+  ],
+  "fearRoster": [
+    "fear_corridor_warden",
+    "fear_bridge_sentinel",
+    "fear_clock_phantom"
+  ],
+  "worldMapGraph": {
+    "viewBox": [0, 0, 1000, 520],
+    "title": "雾灯街区与钟楼 · 立体连通海图",
+    "nodes": [
+      {
+        "zoneId": "hall",
+        "x": 145,
+        "y": 356,
+        "tier": "ground",
+        "elevation": "馆内一层",
+        "accent": "#e9c476"
+      },
+      {
+        "zoneId": "street",
+        "x": 388,
+        "y": 344,
+        "tier": "ground",
+        "elevation": "雾灯主街",
+        "accent": "#ffd986"
+      },
+      {
+        "zoneId": "corridor",
+        "x": 456,
+        "y": 168,
+        "tier": "tower",
+        "elevation": "钟楼中上层",
+        "accent": "#7be0d3"
+      },
+      {
+        "zoneId": "vault",
+        "x": 742,
+        "y": 118,
+        "tier": "secret",
+        "elevation": "水镜暗室",
+        "accent": "#9fd8ff",
+        "isSecretZone": true
+      },
+      {
+        "zoneId": "bridge",
+        "x": 656,
+        "y": 334,
+        "tier": "ground",
+        "elevation": "河岸拱桥",
+        "accent": "#f4ad6e"
+      },
+      {
+        "zoneId": "bookbinder",
+        "x": 864,
+        "y": 292,
+        "tier": "upper_street",
+        "elevation": "街尾与钟盘",
+        "accent": "#d9a7ff"
+      }
+    ],
+    "edges": [
+      { "from": "hall", "to": "street", "kind": "main", "label": "夜班大门", "curve": [266, 352] },
+      { "from": "street", "to": "corridor", "kind": "vertical", "label": "钟楼石阶", "curve": [410, 250] },
+      { "from": "corridor", "to": "vault", "kind": "secret", "label": "矮柜暗门", "curve": [602, 126] },
+      { "from": "street", "to": "bridge", "kind": "main", "label": "河岸石阶", "curve": [524, 342] },
+      { "from": "bridge", "to": "bookbinder", "kind": "main", "label": "桥东小道", "curve": [762, 314] },
+      { "from": "street", "to": "bookbinder", "kind": "main", "label": "长街尾段", "curve": [640, 424] },
+      { "from": "corridor", "to": "bookbinder", "kind": "secret", "label": "钟盘暗路", "curve": [694, 214] }
+    ]
+  }
+}

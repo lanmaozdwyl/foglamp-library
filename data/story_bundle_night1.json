@@ -1,0 +1,1370 @@
+{
+  "schema_version": "foglamp.night1.v1",
+  "locale": "zh-CN",
+  "title": "今晚换我念",
+  "orientation": "landscape",
+  "frame": {
+    "aspect": [16,9],
+    "coordinates": "归一化画幅，左上为原点。站位为脚底，运镜为中心点和倍率。",
+    "portrait": "暂停演出和输入，回横屏后重置按键。"
+  },
+  "roles": ["lantern","painter","clockmaker"],
+  "names": {
+    "lantern": "提灯人",
+    "painter": "绘卷师",
+    "clockmaker": "时计师",
+    "keeper": "老馆员",
+    "child": "孩子",
+    "seller": "旧书摊摊主",
+    "lamplighter": "修灯匠",
+    "narrator": "旁白",
+    "pencil": "铅笔字"
+  },
+  "scenes": {
+    "chute": "门廊还书口",
+    "compass": "街心罗盘",
+    "lane": "钟楼长街",
+    "stall": "左侧旧书摊",
+    "lamp": "右街角灯架",
+    "porch": "钟楼门廊",
+    "workshop": "工坊檐下",
+    "cart": "还书车轨道",
+    "shelf": "右架凹处",
+    "window": "左窗",
+    "desk": "阅览桌旁",
+    "camp": "营地路牌",
+    "receipt": "收摊时的罗盘"
+  },
+  "context": {
+    "required": ["place","accepted","starter_id","fighter_id","clears","book","whale","note"],
+    "by_place": {
+      "street": [],
+      "corridor": ["north_seen","door_open"],
+      "camp": ["camp_guest"],
+      "receipt": ["won","home_guest"]
+    },
+    "source": "只读宿主已确认的第一夜快照。starter_id 是整卷签名人，未签为空。fighter_id 是本趟出战者，未签时为试选者。book、whale 只取历次已结算结果。cleared 等同 clears 大于零。",
+    "match": "按 scene_key、anchor 与明确交互取条目。when 各字段须全部命中，标量严格相等，数组表示任选其一。先定 stage，再同时匹配 NPC 和其变体。缺字段不匹配。choices 仅接一段对白，播放完即返回。",
+    "stage_rules": [
+      {
+        "stage": "unsigned",
+        "when": {"accepted":false,"cleared":false,"book":false,"whale":false},
+        "name": "开局未签"
+      },
+      {
+        "stage": "signed",
+        "when": {"accepted":true,"cleared":false,"book":false,"whale":false},
+        "name": "签名后未通关"
+      },
+      {
+        "stage": "waiting",
+        "when": {"accepted":true,"cleared":true,"book":false,"whale":false},
+        "name": "回街仍等车"
+      },
+      {
+        "stage": "book",
+        "when": {"accepted":true,"cleared":true,"book":true,"whale":false},
+        "name": "蓝皮书"
+      },
+      {
+        "stage": "whale",
+        "when": {"accepted":true,"cleared":true,"book":false,"whale":true},
+        "name": "纸鲸"
+      },
+      {
+        "stage": "both",
+        "when": {"accepted":true,"cleared":true,"book":true,"whale":true},
+        "name": "纸鲸书签"
+      }
+    ],
+    "host_only": "宿主负责签名、调查入册、营地和回街相遇、归档与所有物品。只在对应操作成功后展示。未签跳过停在选人，回看回到来处。",
+    "read_only": "依次只解析命中的对白。$signer 指 starter_id，$left、$right 用 prologue_flow.cast 换成另外两人。回街相遇读 home_guest，营地读 camp_guest，空串表示本次没有新相遇。"
+  },
+  "prologue_flow": {
+    "title": "中间那个位置",
+    "entry": "closing",
+    "terminals": ["street","return"],
+    "speeds": [1,2],
+    "controls": {"next":"继续","skip":"跳过演出","close":"返回","speed":"切换倍速"},
+    "skip": {"unsigned":"choose_signer","signed":"street","replay":"return"},
+    "pacing": "每句停顿和镜头时长为演出建议，倍速仅缩短演出。每镜最后一句只等 interactions，前句用 next。镜外选人和确认不可快进。回看用 replay，首次用 first。host 事件不显示为按钮。每次变更废弃上次输入。",
+    "cast": {
+      "lantern": {"$signer":"lantern","$left":"painter","$right":"clockmaker"},
+      "painter": {"$signer":"painter","$left":"clockmaker","$right":"lantern"},
+      "clockmaker": {"$signer":"clockmaker","$left":"lantern","$right":"painter"}
+    },
+    "gates": [
+      {
+        "id": "choose_signer",
+        "prompt": "谁来接这本书？先看看，再落笔。",
+        "interactions": [
+          {"action":"select_signer","label":"选定接书人","to":"review_signer","mode":"first","source":"player"}
+        ]
+      },
+      {
+        "id": "review_signer",
+        "prompt": "由{signer}签下整卷夜班单？签名确定后不能更改。往后每趟可以另选一人出战。",
+        "interactions": [
+          {
+            "action": "confirm",
+            "label": "确认由{signer}签名",
+            "to": "await_signature",
+            "mode": "first",
+            "source": "player"
+          },
+          {"action":"reselect","label":"再看看另外两人","to":"choose_signer","mode":"first","source":"player"}
+        ]
+      },
+      {
+        "id": "await_signature",
+        "prompt": "等公簿上的墨干。",
+        "interactions": [
+          {"action":"signature_ok","label":"已核对签名","to":"half_step","mode":"first","source":"host"},
+          {"action":"signature_failed","label":"未签成，重新确认","to":"review_signer","mode":"first","source":"host"}
+        ]
+      }
+    ]
+  },
+  "prologue_shots": [
+    {
+      "id": "closing",
+      "shot_no": 1,
+      "title": "关门落书",
+      "scene_key": "chute",
+      "camera": {
+        "move": "俯下，跟住书脊",
+        "from": [0.5,0.43,1],
+        "to": [0.52,0.64,1.38],
+        "duration_ms": 1850,
+        "focus": "窄木板落槽。右边的一角又抬了一下，书脊划开积水。"
+      },
+      "positions": [
+        {
+          "actor": "keeper",
+          "at": [0.34,0.71],
+          "to": [0.38,0.71],
+          "facing": "right",
+          "expression": "倦笑转为侧耳",
+          "action": "把闭馆木板横在还书口，抽回的手停在半空。"
+        }
+      ],
+      "lines": [
+        {
+          "id": "closing_l01",
+          "speaker": "keeper",
+          "expression": "轻松，尾音顿住",
+          "text": "都还齐了。咱们也该……",
+          "pause_ms": 1850,
+          "motion": "板后轻响两声。蓝皮书滑出，书背比封面短一截，最后一页只剩一排钉眼。",
+          "cue": {
+            "at_ms": [440,820],
+            "caption": "笃。笃。",
+            "visual": "木板轻颤两次，两粒灰先后落在蓝布面上。"
+          }
+        }
+      ],
+      "interactions": [
+        {"action":"catch_book","label":"接住书","to":"compass_book","mode":"any","source":"player"}
+      ]
+    },
+    {
+      "id": "compass_book",
+      "shot_no": 2,
+      "title": "三人接书定约",
+      "scene_key": "compass",
+      "camera": {
+        "move": "顺势下摇，沿三双手横移",
+        "from": [0.52,0.64,1.38],
+        "to": [0.5,0.56,1.09],
+        "duration_ms": 2380,
+        "focus": "蓝皮书落在罗盘正中。三只手先后托住三面，第四面朝向玩家。"
+      },
+      "positions": [
+        {
+          "actor": "lantern",
+          "at": [0.22,0.76],
+          "to": [0.31,0.73],
+          "facing": "right",
+          "expression": "凝神",
+          "action": "左手把灯压低，斜照书页。"
+        },
+        {
+          "actor": "painter",
+          "at": [0.47,0.58],
+          "to": [0.47,0.61],
+          "facing": "right",
+          "expression": "忍笑",
+          "action": "转过笔杆，蘸起书角的那点蓝。"
+        },
+        {
+          "actor": "clockmaker",
+          "at": [0.78,0.75],
+          "to": [0.68,0.73],
+          "facing": "left",
+          "expression": "屏息",
+          "action": "以表链压住书脊，食指落到页角。"
+        },
+        {
+          "actor": "keeper",
+          "at": [0.73,0.54],
+          "to": [0.72,0.55],
+          "facing": "left",
+          "expression": "郑重",
+          "action": "把夜班单摊到罗盘外沿，笔横放。"
+        }
+      ],
+      "lines": [
+        {
+          "id": "compass_book_l01",
+          "speaker": "lantern",
+          "expression": "专心",
+          "text": "别踩。灯低一点……瞧，一串小脚印。",
+          "pause_ms": 420,
+          "motion": "侧光照出盐粒大的鞋印，最小的一枚踩在第六座码头上。"
+        },
+        {
+          "id": "compass_book_l02",
+          "speaker": "painter",
+          "expression": "抿嘴笑",
+          "text": "借一点蓝。尾巴少半边，游起来得打转。",
+          "pause_ms": 480,
+          "motion": "沿断线补完半只鲸尾。尾尖把纸上的水拨开。"
+        },
+        {
+          "id": "compass_book_l03",
+          "speaker": "clockmaker",
+          "expression": "松一口气",
+          "text": "按住了。再慢一拍，这一角也要缩回去了。",
+          "pause_ms": 500,
+          "motion": "页角在指下抽动一下，怀表恢复滴答。"
+        },
+        {
+          "id": "compass_book_l04",
+          "speaker": "keeper",
+          "expression": "平静",
+          "text": "今晚谁接书？整卷夜班单，我只给那个人留了一行。",
+          "pause_ms": 650,
+          "motion": "把笔推到三双手中央，停在空白签名栏。"
+        }
+      ],
+      "interactions": [
+        {"action":"choose","label":"看夜班单","to":"choose_signer","mode":"first","source":"player"},
+        {"action":"remember","label":"看原来的签名","to":"half_step","mode":"replay","source":"player"}
+      ]
+    },
+    {
+      "id": "half_step",
+      "shot_no": 3,
+      "title": "同伴让路",
+      "scene_key": "lane",
+      "camera": {
+        "move": "一镜跟移，缓缓拉开",
+        "from": [0.5,0.56,1.09],
+        "to": [0.52,0.5,1],
+        "duration_ms": 2100,
+        "focus": "左侧蓝白篷的旧书摊，右侧还亮着的工坊，正前方是钟楼。街缝只够并肩过两人，全程不切。",
+        "walk_target": [0.5,0.66],
+        "walk_radius": 0.045
+      },
+      "positions": [
+        {
+          "actor": "$left",
+          "at": [0.44,0.68],
+          "to": [0.34,0.66],
+          "facing": "right",
+          "expression": "装作忙碌",
+          "action": "先走一步，抬高收摊的箱子，向左挪半步。"
+        },
+        {
+          "actor": "$right",
+          "at": [0.56,0.68],
+          "to": [0.66,0.66],
+          "facing": "left",
+          "expression": "会意",
+          "action": "把绳圈收进臂弯，向右挪半步。"
+        },
+        {
+          "actor": "$signer",
+          "at": [0.5,0.85],
+          "to": [0.5,0.66],
+          "facing": "left",
+          "expression": "怔一下，笑了",
+          "action": "把签过的单子夹在蓝皮书里。只在玩家操纵时走向干砖，松手即停。"
+        }
+      ],
+      "lines": [
+        {"id":"half_step_l01","speaker":"$left","expression":"低声","text":"你往那边一点。","pause_ms":280,"motion":"两位同伴各让半步，鞋尖都沾了一点水。"},
+        {
+          "id": "half_step_l02",
+          "speaker": "$right",
+          "expression": "忍住笑",
+          "text": "你的箱子也往那边一点。",
+          "pause_ms": 800,
+          "motion": "两道水印中间，刚好空出一块干燥的青石砖。两人都低头去系已经系好的绳子。"
+        }
+      ],
+      "interactions": [
+        {"action":"cross","label":"走过中间那块砖","to":"renewal","mode":"any","source":"walk"}
+      ]
+    },
+    {
+      "id": "renewal",
+      "shot_no": 4,
+      "title": "孩子递续借条",
+      "scene_key": "stall",
+      "camera": {
+        "move": "接住左侧的脚步，停在两只手之间",
+        "from": [0.52,0.5,1],
+        "to": [0.41,0.57,1.15],
+        "duration_ms": 1570,
+        "focus": "从小鞋的湿印抬到孩子的眼睛，左边留出书摊招牌。交还操纵时回到长街全景。"
+      },
+      "positions": [
+        {
+          "actor": "$signer",
+          "at": [0.5,0.66],
+          "to": [0.52,0.69],
+          "facing": "left",
+          "expression": "蹲下倾听",
+          "action": "把蓝皮书转向孩子，让他够到封面。"
+        },
+        {
+          "actor": "child",
+          "at": [0.12,0.73],
+          "to": [0.37,0.73],
+          "facing": "right",
+          "expression": "喘气，心虚，抬眼",
+          "action": "从书摊追上来，双手递条，拇指先盖住归还日期。"
+        },
+        {
+          "actor": "$left",
+          "at": [0.32,0.6],
+          "to": [0.23,0.57],
+          "facing": "left",
+          "expression": "含笑",
+          "action": "拎箱回左摊。"
+        },
+        {
+          "actor": "$right",
+          "at": [0.67,0.6],
+          "to": [0.79,0.57],
+          "facing": "right",
+          "expression": "回望",
+          "action": "绕到工坊檐下收绳。"
+        }
+      ],
+      "lines": [
+        {
+          "id": "renewal_l01",
+          "speaker": "child",
+          "expression": "气喘",
+          "text": "等一下！那本……我还没还呢。",
+          "pause_ms": 520,
+          "motion": "续借条压住封面。孩子看看自己的拇指，又往日期那边挪了一点。"
+        },
+        {
+          "id": "renewal_l02",
+          "speaker": "child",
+          "expression": "小声央求",
+          "text": "再借一晚行不行？我娘还没听过后半本。",
+          "pause_ms": 960,
+          "motion": "他终于抬头。书翻到第六座码头，最后一行字沿着书背滑进还书口。孩子伸手一捞，只捞到指尖一点蓝。书紧跟着滑了进去。"
+        }
+      ],
+      "interactions": [
+        {"action":"wander","label":"去长街看看","to":"street","mode":"first","source":"player"},
+        {"action":"finish_replay","label":"结束回看","to":"return","mode":"replay","source":"player"}
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "npc_seller",
+      "name": "旧书摊摊主",
+      "speaker": "seller",
+      "scene_key": "stall",
+      "anchor": "seller",
+      "trigger": "talk",
+      "when": {"place":"street"},
+      "optional": true,
+      "variants": [
+        {
+          "id": "npc_seller_unsigned",
+          "title": "最晚还的那一本",
+          "when": {"stage":"unsigned"},
+          "lines": [
+            {"id":"npc_seller_unsigned_l01","speaker":"seller","expression":"眯眼端详","text":"蓝布皮，白针脚。那孩子他娘拿旧围裙给包的。","pause_ms":360},
+            {"id":"npc_seller_unsigned_l02","speaker":"seller","expression":"纳闷","text":"昨儿她还来补过线。你看，线没断，末页倒不见了。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_seller_signed",
+          "title": "认准这块摊布",
+          "when": {"stage":"signed"},
+          "lines": [
+            {"id":"npc_seller_signed_l01","speaker":"seller","expression":"捏起布角","text":"书滑进还书口，底下有车兜着。瞧见我这蓝白条纹没有？","pause_ms":360},
+            {"id":"npc_seller_signed_l02","speaker":"seller","expression":"向街心示意","text":"把车送回来，书就能取。你得多走一段了。","pause_ms":360},
+            {"id":"npc_seller_signed_l03","speaker":"seller","expression":"放轻声音","text":"认准左轨的蓝白条纹，车只能推一回。拿不定主意，就先从窗下走。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_seller_waiting",
+          "title": "小半篮木花",
+          "when": {"stage":"waiting"},
+          "lines": [
+            {"id":"npc_seller_waiting_l01","speaker":"seller","expression":"低头扫地","text":"他把铅笔削好，等一会儿，又削一回。","pause_ms":360},
+            {"id":"npc_seller_waiting_l02","speaker":"seller","expression":"得意","text":"我拿支新铅笔，换了他这小半篮木花。明早生炉子有引火的了。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_seller_book",
+          "title": "给书留的座",
+          "when": {"stage":"book"},
+          "lines": [
+            {"id":"npc_seller_book_l01","speaker":"seller","expression":"压低嗓子","text":"车铃一响，他就来借我这张小凳子。","pause_ms":360},
+            {"id":"npc_seller_book_l02","speaker":"seller","expression":"轻轻搁下茶碗","text":"喏，书占一半。他坐另一半，腿够不着地，还得我在底下托着。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_seller_whale",
+          "title": "折痕",
+          "when": {"stage":"whale"},
+          "lines": [
+            {"id":"npc_seller_whale_l01","speaker":"seller","expression":"故作心疼","text":"近闸开了，书没来，我那叠包书纸倒薄了两指。","pause_ms":360},
+            {"id":"npc_seller_whale_l02","speaker":"seller","expression":"翻过纸角","text":"他每折坏一张，就摊平给海添一道浪。你看，没白费一张。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_seller_both",
+          "title": "最厚的一页",
+          "when": {"stage":"both"},
+          "lines": [
+            {"id":"npc_seller_both_l01","speaker":"seller","expression":"一本正经","text":"借书不许折角。他问我，夹条鲸总行吧？","pause_ms":360},
+            {"id":"npc_seller_both_l02","speaker":"seller","expression":"笑出声","text":"我把尺子借他量了。鲸尾收一收，刚好不露在书外头。","pause_ms":360}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "npc_lamplighter",
+      "name": "修灯匠",
+      "speaker": "lamplighter",
+      "scene_key": "lamp",
+      "anchor": "lamplighter",
+      "trigger": "talk",
+      "when": {"place":"street"},
+      "optional": true,
+      "variants": [
+        {
+          "id": "npc_lamplighter_unsigned",
+          "title": "门里那碗汤",
+          "when": {"stage":"unsigned"},
+          "lines": [
+            {"id":"npc_lamplighter_unsigned_l01","speaker":"lamplighter","expression":"吹凉手指","text":"我徒弟煮汤有个毛病，听见谁敲门都下葱。","pause_ms":360},
+            {"id":"npc_lamplighter_unsigned_l02","speaker":"lamplighter","expression":"摸摸鼻子","text":"有回我替隔壁修灯，到家喝了整碗葱花。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_lamplighter_signed",
+          "title": "约好的暗号",
+          "when": {"stage":"signed"},
+          "lines": [
+            {
+              "id": "npc_lamplighter_signed_l01",
+              "speaker": "lamplighter",
+              "expression": "敲敲灯罩",
+              "text": "后来他教我敲两短一长。短的两下，他拿碗。",
+              "pause_ms": 1540,
+              "motion": "指节在铜灯罩上点两下，指背轻轻拖过去。只作日常示范。",
+              "cue": {
+                "at_ms": [160,480,860],
+                "caption": "两短，一长。",
+                "visual": "两点短光，随后一道长光。"
+              }
+            },
+            {"id":"npc_lamplighter_signed_l02","speaker":"lamplighter","expression":"拖长尾音","text":"长的这一下嘛……留给他挑葱。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_lamplighter_waiting",
+          "title": "借个汤勺",
+          "when": {"stage":"waiting"},
+          "lines": [
+            {
+              "id": "npc_lamplighter_waiting_l01",
+              "speaker": "lamplighter",
+              "expression": "忍俊不禁",
+              "text": "今儿有人用铅笔敲我的梯子。两短一长，倒是分毫不差。",
+              "pause_ms": 360
+            },
+            {"id":"npc_lamplighter_waiting_l02","speaker":"lamplighter","expression":"摊手","text":"探头一看，小家伙来借汤勺，说要拿去当船。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_lamplighter_book",
+          "title": "轻些开门",
+          "when": {"stage":"book"},
+          "lines": [
+            {"id":"npc_lamplighter_book_l01","speaker":"lamplighter","expression":"用手套裹住扳手","text":"他在念书呢。今晚修灯，扳手也得穿袜子。","pause_ms":360},
+            {"id":"npc_lamplighter_book_l02","speaker":"lamplighter","expression":"轻笑","text":"待会儿还得敲两短一长，我徒弟光看灯可不知道我饿了。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_lamplighter_whale",
+          "title": "纸做的灯罩",
+          "when": {"stage":"whale"},
+          "lines": [
+            {"id":"npc_lamplighter_whale_l01","speaker":"lamplighter","expression":"把火苗拧小","text":"他把纸鲸捧过来，问我，夜里游回家，路上黑不黑？","pause_ms":360},
+            {
+              "id": "npc_lamplighter_whale_l02",
+              "speaker": "lamplighter",
+              "expression": "挤眼",
+              "text": "我就给它折了个灯罩。顶上扎个针眼，借街灯一点儿就够了。",
+              "pause_ms": 360
+            }
+          ]
+        },
+        {
+          "id": "npc_lamplighter_both",
+          "title": "谁来应门",
+          "when": {"stage":"both"},
+          "lines": [
+            {"id":"npc_lamplighter_both_l01","speaker":"lamplighter","expression":"比画节拍","text":"我那两短一长，卖书的会了，连摊上一条纸鲸也会了。","pause_ms":360},
+            {"id":"npc_lamplighter_both_l02","speaker":"lamplighter","expression":"侧耳笑","text":"你瞧他翻两张薄纸，再把鲸尾慢慢捋直……像不像？","pause_ms":360}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "npc_keeper",
+      "name": "老馆员",
+      "speaker": "keeper",
+      "scene_key": "porch",
+      "anchor": "keeper",
+      "trigger": "talk",
+      "when": {"place":"street"},
+      "optional": true,
+      "variants": [
+        {
+          "id": "npc_keeper_unsigned",
+          "title": "下班以前",
+          "when": {"stage":"unsigned"},
+          "lines": [
+            {"id":"npc_keeper_unsigned_l01","speaker":"keeper","expression":"捋平袖口","text":"人还了书，还得等最后一行字也回来，我才好闩门。","pause_ms":360},
+            {"id":"npc_keeper_unsigned_l02","speaker":"keeper","expression":"侧过耳朵","text":"有时候，字要多认一会儿路。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_keeper_signed",
+          "title": "公簿上那一行",
+          "when": {"stage":"signed"},
+          "lines": [
+            {"id":"npc_keeper_signed_l01","speaker":"keeper","expression":"指向墨迹","text":"各家把怕忘的事借放在馆里。一本公簿，一卷只由一个人签收。","pause_ms":360},
+            {"id":"npc_keeper_signed_l02","speaker":"keeper","expression":"温和","text":"谁上钟楼可以轮换。借书人来问，我总得知道该找谁。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_keeper_waiting",
+          "title": "空格",
+          "when": {"stage":"waiting"},
+          "lines": [
+            {"id":"npc_keeper_waiting_l01","speaker":"keeper","expression":"耐心","text":"办好一桩事，车还留在原处，也能交班。","pause_ms":360},
+            {"id":"npc_keeper_waiting_l02","speaker":"keeper","expression":"合起簿子","text":"我在车号那一格留了空。下回再去，两条路都还在。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_keeper_book",
+          "title": "第六页",
+          "when": {"stage":"book"},
+          "lines": [
+            {"id":"npc_keeper_book_l01","speaker":"keeper","expression":"拢起手听","text":"刚才书车回来，我数过。纸上只剩六座码头。","pause_ms":360},
+            {"id":"npc_keeper_book_l02","speaker":"keeper","expression":"悄声","text":"隔着这么厚的门，我都听见船又靠了一回岸。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_keeper_whale",
+          "title": "还书的日子",
+          "when": {"stage":"whale"},
+          "lines": [
+            {"id":"npc_keeper_whale_l01","speaker":"keeper","expression":"挪开镇纸","text":"那一趟车压了闸，书的归期就留了空。","pause_ms":360},
+            {"id":"npc_keeper_whale_l02","speaker":"keeper","expression":"认真端详","text":"倒有人把一小片海搁在还书口。我该把它夹在哪一册呢？","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_keeper_both",
+          "title": "书签也要续借吗",
+          "when": {"stage":"both"},
+          "lines": [
+            {"id":"npc_keeper_both_l01","speaker":"keeper","expression":"装糊涂","text":"连书带鲸都来续借。簿子上只有一行，怎么填？","pause_ms":360},
+            {"id":"npc_keeper_both_l02","speaker":"keeper","expression":"低头写字","text":"我写了，一本，另带一名乘客。","pause_ms":360}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "npc_lantern",
+      "name": "提灯人",
+      "speaker": "lantern",
+      "scene_key": "lane",
+      "anchor": "west_corner",
+      "trigger": "talk",
+      "when": {
+        "place": "street",
+        "fighter_id": ["painter","clockmaker"]
+      },
+      "optional": true,
+      "variants": [
+        {
+          "id": "npc_lantern_unsigned",
+          "title": "灯放低一点",
+          "when": {"stage":"unsigned"},
+          "lines": [
+            {"id":"npc_lantern_unsigned_l01","speaker":"lantern","expression":"俯下身","text":"你看，光贴着地走，连一粒盐都有长长的影子。","pause_ms":360},
+            {"id":"npc_lantern_unsigned_l02","speaker":"lantern","expression":"回望","text":"今儿这串小脚印怎么只进不出？","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_lantern_signed",
+          "title": "回头的路",
+          "when": {"stage":"signed"},
+          "lines": [
+            {"id":"npc_lantern_signed_l01","speaker":"lantern","expression":"抬灯","text":"钟楼在前头。回来的时候，认左边篷角这点黄。","pause_ms":360},
+            {"id":"npc_lantern_signed_l02","speaker":"lantern","expression":"低声","text":"夜里最难找的，总是走熟的那扇门。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_lantern_waiting",
+          "title": "灯芯还长",
+          "when": {"stage":"waiting"},
+          "lines": [
+            {"id":"npc_lantern_waiting_l01","speaker":"lantern","expression":"舒展眉头","text":"先歇歇。灯芯还长，够你慢慢想那辆车往哪儿推。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_lantern_book",
+          "title": "手指的小影子",
+          "when": {"stage":"book"},
+          "lines": [
+            {"id":"npc_lantern_book_l01","speaker":"lantern","expression":"压低灯口","text":"他指着字念，手指的影子跑在前头。我把灯挪到另一边了。","pause_ms":360},
+            {"id":"npc_lantern_book_l02","speaker":"lantern","expression":"笑","text":"现在是字领着影子走。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_lantern_whale",
+          "title": "影子落水",
+          "when": {"stage":"whale"},
+          "lines": [
+            {"id":"npc_lantern_whale_l01","speaker":"lantern","expression":"伸出空着的手","text":"借我一只手，给它挡挡风。","pause_ms":360},
+            {"id":"npc_lantern_whale_l02","speaker":"lantern","expression":"惊喜","text":"看，鲸没动，墙上那条倒游到屋顶去了。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_lantern_both",
+          "title": "替它守这一页",
+          "when": {"stage":"both"},
+          "lines": [
+            {"id":"npc_lantern_both_l01","speaker":"lantern","expression":"掌心遮光","text":"灯放在书脊这儿，鲸尾的影子就落在第六座码头。","pause_ms":360},
+            {"id":"npc_lantern_both_l02","speaker":"lantern","expression":"轻笑","text":"等他们念完，我再收灯。","pause_ms":360}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "npc_painter",
+      "name": "绘卷师",
+      "speaker": "painter",
+      "scene_key": "stall",
+      "anchor": "cloth_edge",
+      "trigger": "talk",
+      "when": {
+        "place": "street",
+        "fighter_id": ["lantern","clockmaker"]
+      },
+      "optional": true,
+      "variants": [
+        {
+          "id": "npc_painter_unsigned",
+          "title": "哪边是海",
+          "when": {"stage":"unsigned"},
+          "lines": [
+            {"id":"npc_painter_unsigned_l01","speaker":"painter","expression":"挑眉","text":"猜猜看，我先画的鲸，还是海？","pause_ms":360},
+            {"id":"npc_painter_unsigned_l02","speaker":"painter","expression":"露出袖口","text":"都不对。先打翻了一碟蓝。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_painter_signed",
+          "title": "画到纸外",
+          "when": {"stage":"signed"},
+          "lines": [
+            {"id":"npc_painter_signed_l01","speaker":"painter","expression":"抬笔","text":"那孩子问我，画到纸边，船还没靠岸怎么办。","pause_ms":360},
+            {"id":"npc_painter_signed_l02","speaker":"painter","expression":"笑","text":"我把第二张纸往底下塞了半寸。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_painter_waiting",
+          "title": "留白",
+          "when": {"stage":"waiting"},
+          "lines": [
+            {"id":"npc_painter_waiting_l01","speaker":"painter","expression":"抹去一滴墨","text":"我给他画了个海湾。船留给他，想哪天来都行。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_painter_book",
+          "title": "浪的声音",
+          "when": {"stage":"book"},
+          "lines": [
+            {"id":"npc_painter_book_l01","speaker":"painter","expression":"侧头听","text":"我画了半辈子浪，头一次知道，浪翻过来的声音跟翻书一样。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_painter_whale",
+          "title": "尾巴朝上",
+          "when": {"stage":"whale"},
+          "lines": [
+            {"id":"npc_painter_whale_l01","speaker":"painter","expression":"眼睛一亮","text":"你看他折的尾巴！我是画不出背面的，他一翻手就有。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_painter_both",
+          "title": "洇出去的一点蓝",
+          "when": {"stage":"both"},
+          "lines": [
+            {"id":"npc_painter_both_l01","speaker":"painter","expression":"摊开指尖","text":"他把纸鲸往湿墨上一按，才合起书。","pause_ms":360},
+            {"id":"npc_painter_both_l02","speaker":"painter","expression":"得意","text":"现在左边一条，右边也有一条。它俩隔着书缝说悄悄话。","pause_ms":360}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "npc_clockmaker",
+      "name": "时计师",
+      "speaker": "clockmaker",
+      "scene_key": "workshop",
+      "anchor": "awning",
+      "trigger": "talk",
+      "when": {
+        "place": "street",
+        "fighter_id": ["lantern","painter"]
+      },
+      "optional": true,
+      "variants": [
+        {
+          "id": "npc_clockmaker_unsigned",
+          "title": "慢一拍的钟",
+          "when": {"stage":"unsigned"},
+          "lines": [
+            {"id":"npc_clockmaker_unsigned_l01","speaker":"clockmaker","expression":"合上表盖","text":"每到闭馆，这座钟就慢一拍。","pause_ms":360},
+            {
+              "id": "npc_clockmaker_unsigned_l02",
+              "speaker": "clockmaker",
+              "expression": "一本正经",
+              "text": "我查过三回。是馆员按着钟摆，等最后一个孩子跑回来。",
+              "pause_ms": 360
+            }
+          ]
+        },
+        {
+          "id": "npc_clockmaker_signed",
+          "title": "别急着推",
+          "when": {"stage":"signed"},
+          "lines": [
+            {"id":"npc_clockmaker_signed_l01","speaker":"clockmaker","expression":"把表收起","text":"小闸踩上去才抬，脚一松就落。留辆车压住，它才肯歇。","pause_ms":360},
+            {"id":"npc_clockmaker_signed_l02","speaker":"clockmaker","expression":"点头","text":"别怕走慢了。今晚没人拿表催你。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_clockmaker_waiting",
+          "title": "谁在磨表针",
+          "when": {"stage":"waiting"},
+          "lines": [
+            {"id":"npc_clockmaker_waiting_l01","speaker":"clockmaker","expression":"侧耳","text":"我还当表针刮到了玻璃。听了半天，是摊上又在削铅笔。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_clockmaker_book",
+          "title": "第七次",
+          "when": {"stage":"book"},
+          "lines": [
+            {"id":"npc_clockmaker_book_l01","speaker":"clockmaker","expression":"狐疑","text":"他翻到第六页，就把书往前翻一点，再翻回来。","pause_ms":360},
+            {"id":"npc_clockmaker_book_l02","speaker":"clockmaker","expression":"合表","text":"我算错了。刚才那下也该算一次靠岸。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_clockmaker_whale",
+          "title": "一分半",
+          "when": {"stage":"whale"},
+          "lines": [
+            {"id":"npc_clockmaker_whale_l01","speaker":"clockmaker","expression":"郑重","text":"折一条鲸，要一分半。等它把头抬起来……","pause_ms":360},
+            {"id":"npc_clockmaker_whale_l02","speaker":"clockmaker","expression":"难得一笑","text":"哦，刚才那阵风只用了一眨眼。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_clockmaker_both",
+          "title": "钟慢了",
+          "when": {"stage":"both"},
+          "lines": [
+            {"id":"npc_clockmaker_both_l01","speaker":"clockmaker","expression":"装作没看见","text":"收摊铃该响了。他还没念到纸鲸夹的地方。","pause_ms":360},
+            {"id":"npc_clockmaker_both_l02","speaker":"clockmaker","expression":"手按钟摆","text":"你没瞧见我，对吧？","pause_ms":360}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "npc_child",
+      "name": "孩子",
+      "speaker": "child",
+      "scene_key": "stall",
+      "anchor": "child",
+      "trigger": "talk",
+      "when": {"place":"street"},
+      "optional": true,
+      "variants": [
+        {
+          "id": "npc_child_unsigned",
+          "title": "拇指下的日期",
+          "when": {"stage":"unsigned"},
+          "lines": [
+            {"id":"npc_child_unsigned_l01","speaker":"child","expression":"不肯撒手","text":"你先别看这个日子。再听一小段，好不好？","pause_ms":360},
+            {"id":"npc_child_unsigned_l02","speaker":"child","expression":"吸口气","text":"我念得比昨天快了。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "npc_child_signed",
+          "title": "今晚换我念",
+          "when": {"stage":"signed"},
+          "lines": [
+            {"id":"npc_child_signed_l01","speaker":"child","expression":"指着第六座码头","text":"她每次念到第七码头就睡着了。今晚我来念。","pause_ms":360},
+            {"id":"npc_child_signed_l02","speaker":"child","expression":"着急","text":"连书也滑下去了。你去钟楼的时候，能帮我看看还书车吗？","pause_ms":360},
+            {"id":"npc_child_signed_l03","speaker":"child","expression":"踮脚","text":"车道头上有蓝白条纹，跟我们摊布一样。","pause_ms":360}
+          ]
+        }
+      ]
+    }
+  ],
+  "world_events": [
+    {
+      "id": "cloth_knot",
+      "title": "还会响的蝴蝶结",
+      "scene_key": "stall",
+      "anchor": "clothes_pin",
+      "trigger": "inspect",
+      "when": {
+        "place": "street",
+        "stage": ["unsigned","signed","waiting"]
+      },
+      "optional": true,
+      "lines": [
+        {"id":"cloth_knot_l01","speaker":"narrator","expression":"好奇","text":"风把篷角吹了起来。夹子底下，一串小铃要掉了。","pause_ms":360},
+        {"id":"cloth_knot_l02","speaker":"seller","expression":"双手托着摊板","text":"搭把手？随你系，留个活扣就行。","pause_ms":360}
+      ],
+      "choices": [
+        {
+          "id": "knot_low",
+          "label": "系在孩子够得到的地方",
+          "lines": [
+            {"id":"knot_low_l01","speaker":"child","expression":"踮脚试了试","text":"叮！明早我也能开摊啦。","pause_ms":360},
+            {"id":"knot_low_l02","speaker":"seller","expression":"背过脸笑","text":"那我明早，可得晚起一会儿。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "knot_high",
+          "label": "系到篷顶避雨",
+          "lines": [
+            {"id":"knot_high_l01","speaker":"narrator","expression":"抬眼","text":"风把铃吹得直响，孩子跟着转了三圈。","pause_ms":360},
+            {"id":"knot_high_l02","speaker":"seller","expression":"仰头","text":"今儿倒请着个帮手了，风一来，就有人叫卖。","pause_ms":360}
+          ]
+        }
+      ],
+      "label": "系好小铃"
+    },
+    {
+      "id": "spare_flame",
+      "title": "少了一点的灯花",
+      "scene_key": "lamp",
+      "anchor": "glass",
+      "trigger": "inspect",
+      "when": {"place":"street"},
+      "optional": true,
+      "lines": [
+        {"id":"spare_flame_l01","speaker":"lamplighter","expression":"两手都是油","text":"替我看看，这儿的光漏到哪儿去了？","pause_ms":360},
+        {"id":"spare_flame_l02","speaker":"narrator","expression":"细看","text":"灯罩上缺了一小点银。檐下多了一颗星。","pause_ms":360}
+      ],
+      "choices": [
+        {
+          "id": "flame_point",
+          "label": "指给他看",
+          "lines": [
+            {"id":"flame_point_l01","speaker":"lamplighter","expression":"仰脸","text":"哎呀，刚好照到门牌。我徒弟就嫌那儿黑。","pause_ms":360},
+            {"id":"flame_point_l02","speaker":"narrator","expression":"安静","text":"他收起银纸，特地拿布擦净了那个小洞。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "flame_cup",
+          "label": "伸手去接",
+          "lines": [
+            {"id":"flame_cup_l01","speaker":"narrator","expression":"含笑","text":"星点落在掌心，随着呼吸忽明忽暗。","pause_ms":360},
+            {"id":"flame_cup_l02","speaker":"lamplighter","expression":"笑眯眯","text":"捧稳了，别烫着。走到屋檐外，它就自己回来了。","pause_ms":360}
+          ]
+        }
+      ],
+      "label": "看看灯花"
+    },
+    {
+      "id": "porch_wind",
+      "title": "最后一张借书卡",
+      "scene_key": "porch",
+      "anchor": "card_slot",
+      "trigger": "inspect",
+      "when": {"place":"street","accepted":true},
+      "optional": true,
+      "lines": [
+        {"id":"porch_wind_l01","speaker":"narrator","expression":"细听","text":"有张空白卡在抽屉里一下一下地弹。","pause_ms":360},
+        {"id":"porch_wind_l02","speaker":"keeper","expression":"按着抽屉","text":"总有穿堂风。你替我瞧瞧，哪边来的？","pause_ms":360}
+      ],
+      "choices": [
+        {
+          "id": "wind_out",
+          "label": "朝街上看",
+          "lines": [
+            {"id":"wind_out_l01","speaker":"narrator","expression":"停顿","text":"书摊刚翻过一页，这里就翻了一张。","pause_ms":360},
+            {"id":"wind_out_l02","speaker":"keeper","expression":"失笑","text":"原来还在同一本书里。那就让它翻吧。","pause_ms":360}
+          ]
+        },
+        {
+          "id": "wind_in",
+          "label": "把耳朵贴近卡槽",
+          "lines": [
+            {"id":"wind_in_l01","speaker":"narrator","expression":"闭眼","text":"纸边划过木头，沙沙，沙沙。中间夹了一声很轻的哈欠。","pause_ms":360},
+            {"id":"wind_in_l02","speaker":"keeper","expression":"把嗓音放轻","text":"借走的故事，也该困了。","pause_ms":360}
+          ]
+        }
+      ],
+      "label": "听听卡槽"
+    },
+    {
+      "id": "rail_marks",
+      "title": "一色的条纹",
+      "scene_key": "cart",
+      "anchor": "track",
+      "trigger": "inspect",
+      "when": {"place":"corridor"},
+      "optional": true,
+      "lines": [
+        {"id":"rail_marks_l01","speaker":"narrator","expression":"辨认","text":"蓝一道，白一道。摊布磨破的地方，轨道左头也缺了一小截蓝漆。","pause_ms":360},
+        {"id":"rail_marks_l02","speaker":"narrator","expression":"停下看","text":"左轨把书送回街上，右轨让车压住铜板。窗边和右架的步道一直通着。","pause_ms":360}
+      ],
+      "label": "辨认条纹"
+    },
+    {
+      "id": "seven_points",
+      "title": "窗上七点光",
+      "scene_key": "desk",
+      "anchor": "reflection",
+      "trigger": "inspect",
+      "when": {"place":"corridor","door_open":false},
+      "optional": true,
+      "lines": [
+        {"id":"seven_points_l01","speaker":"narrator","expression":"凝望","text":"桌面上有七个小光点，像一排靠岸的灯。","pause_ms":360},
+        {"id":"seven_points_l02","speaker":"narrator","expression":"屏息","text":"手挡住柜缝，七盏就都熄了。移开手，又一盏盏亮回来。","pause_ms":360}
+      ],
+      "label": "遮住光点"
+    },
+    {
+      "id": "paper_wake",
+      "title": "柜后的一阵风",
+      "scene_key": "desk",
+      "anchor": "reflection",
+      "trigger": "inspect",
+      "when": {"place":"corridor","door_open":true},
+      "optional": true,
+      "lines": [
+        {"id":"paper_wake_l01","speaker":"narrator","expression":"好奇","text":"门里的书页翻了一下，桌上的光也折了一道。","pause_ms":360},
+        {"id":"paper_wake_l02","speaker":"narrator","expression":"轻松","text":"像有人在纸上试着叠浪。从这儿也能直接往营地去。","pause_ms":360}
+      ],
+      "label": "听听风声"
+    },
+    {
+      "id": "signpost_lantern",
+      "title": "路牌站直了",
+      "scene_key": "camp",
+      "anchor": "post",
+      "trigger": "talk",
+      "when": {"place":"camp","clears":0,"camp_guest":"lantern"},
+      "optional": true,
+      "lines": [
+        {"id":"signpost_lantern_l01","speaker":"narrator","expression":"回头","text":"一盏灯从歪路牌后头探出来。提灯人用肩顶起木杆，把灯挂回钩上。","pause_ms":360},
+        {"id":"signpost_lantern_l02","speaker":"lantern","expression":"招手","text":"喏，这头照着桌子，那头照着火。走哪边来的，都看得见。","pause_ms":360},
+        {"id":"signpost_lantern_l03","speaker":"lantern","expression":"眨眼","text":"回去我在街角等你。下趟，把前头留给我。","pause_ms":360}
+      ],
+      "label": "看看路牌"
+    },
+    {
+      "id": "corner_lantern",
+      "title": "缺页的一角",
+      "scene_key": "receipt",
+      "anchor": "scrap",
+      "trigger": "talk",
+      "when": {"place":"receipt","won":true,"clears":1,"home_guest":"lantern"},
+      "optional": true,
+      "lines": [
+        {"id":"corner_lantern_l01","speaker":"lantern","expression":"摊开袖口","text":"借灯一照，才看见这一角粘在我袖子上。","pause_ms":360},
+        {"id":"corner_lantern_l02","speaker":"narrator","expression":"凝望","text":"一小片海在衣缝里动。提灯人把纸角抖落到罗盘上。","pause_ms":360}
+      ],
+      "label": "看看纸角"
+    },
+    {
+      "id": "signpost_painter",
+      "title": "路牌站直了",
+      "scene_key": "camp",
+      "anchor": "post",
+      "trigger": "talk",
+      "when": {"place":"camp","clears":0,"camp_guest":"painter"},
+      "optional": true,
+      "lines": [
+        {"id":"signpost_painter_l01","speaker":"narrator","expression":"抬眼","text":"绘卷师把路牌扶正，指尖顺势补上箭头缺的半边。","pause_ms":360},
+        {"id":"signpost_painter_l02","speaker":"painter","expression":"吹干笔尖","text":"你从窗边看，是往这儿。从右架看，也得是往这儿。","pause_ms":360},
+        {"id":"signpost_painter_l03","speaker":"painter","expression":"笑","text":"街角见。那支笔先别还，下趟我自己来拿。","pause_ms":360}
+      ],
+      "label": "看看路牌"
+    },
+    {
+      "id": "corner_painter",
+      "title": "缺页的一角",
+      "scene_key": "receipt",
+      "anchor": "scrap",
+      "trigger": "talk",
+      "when": {"place":"receipt","won":true,"clears":1,"home_guest":"painter"},
+      "optional": true,
+      "lines": [
+        {"id":"corner_painter_l01","speaker":"painter","expression":"手指沾蓝","text":"半道线，绕了半条街，刚好接上鲸尾。","pause_ms":360},
+        {"id":"corner_painter_l02","speaker":"narrator","expression":"低头看","text":"绘卷师摊开手。缺页的一角，只有半枚指印大。","pause_ms":360}
+      ],
+      "label": "看看纸角"
+    },
+    {
+      "id": "signpost_clockmaker",
+      "title": "路牌站直了",
+      "scene_key": "camp",
+      "anchor": "post",
+      "trigger": "talk",
+      "when": {"place":"camp","clears":0,"camp_guest":"clockmaker"},
+      "optional": true,
+      "lines": [
+        {"id":"signpost_clockmaker_l01","speaker":"narrator","expression":"倾听","text":"时计师托住歪斜的路牌，拧紧两颗松螺丝。敲木头的声音停了。","pause_ms":360},
+        {"id":"signpost_clockmaker_l02","speaker":"clockmaker","expression":"满意","text":"刚才风往哪边吹，营地就搬到哪边。这下它肯老实了。","pause_ms":360},
+        {"id":"signpost_clockmaker_l03","speaker":"clockmaker","expression":"看一眼表","text":"街角等你。不赶时辰，先坐一会儿。","pause_ms":360}
+      ],
+      "label": "看看路牌"
+    },
+    {
+      "id": "corner_clockmaker",
+      "title": "缺页的一角",
+      "scene_key": "receipt",
+      "anchor": "scrap",
+      "trigger": "talk",
+      "when": {"place":"receipt","won":true,"clears":1,"home_guest":"clockmaker"},
+      "optional": true,
+      "lines": [
+        {"id":"corner_clockmaker_l01","speaker":"clockmaker","expression":"举起表盖","text":"钟盘底下飘来一角。我替你按住了。","pause_ms":360},
+        {"id":"corner_clockmaker_l02","speaker":"narrator","expression":"细看","text":"他打开表盖，把那一点蓝从两根指针之间轻轻挑出来。","pause_ms":360}
+      ],
+      "label": "看看纸角"
+    }
+  ],
+  "corridor_clues": [
+    {
+      "id": "mother_note",
+      "title": "母亲的笔迹",
+      "scene_key": "shelf",
+      "anchor": "note",
+      "trigger": "inspect",
+      "when": {"place":"corridor","note":true},
+      "optional": true,
+      "lines": [
+        {"id":"mother_note_l01","speaker":"narrator","expression":"屏息","text":"蛾翅扫过的架背凹进去一寸。木纹里嵌着几点铅灰。","pause_ms":360},
+        {"id":"mother_note_l02","speaker":"pencil","expression":"潦草，末笔轻轻上挑","text":"第七码头，记得闭眼。他往下编的那段，比书上好听。","pause_ms":1050},
+        {"id":"mother_note_l03","speaker":"narrator","expression":"认出笔迹","text":"落款的弯钩和续借条上「母亲」那一栏一样。底下的波浪一直画向阅览桌。","pause_ms":360}
+      ],
+      "label": "看笔迹",
+      "record": {"field":"note","label":"母亲的笔迹","line_id":"mother_note_l02","source":"宿主调查成功后的 story.note，只供回顾。"},
+      "offer": {
+        "when": {"place":"corridor"},
+        "hint": "架背有一行浅浅的铅笔字。",
+        "label": "看笔迹",
+        "requires": "只在右架凹处由玩家点看。宿主确认已读后匹配正文，路过不记。"
+      }
+    },
+    {
+      "id": "whale_bed",
+      "title": "鲸背上的床",
+      "scene_key": "window",
+      "anchor": "drawing",
+      "trigger": "inspect",
+      "when": {"place":"corridor","north_seen":false},
+      "optional": true,
+      "lines": [
+        {"id":"whale_bed_l01","speaker":"narrator","expression":"好奇","text":"窗上的小鲸驮着一张床。床头歪着盏灯，床尾还挂着一只小袜子。","pause_ms":360},
+        {"id":"whale_bed_l02","speaker":"narrator","expression":"眯起眼","text":"孩子在被窝里竖起蓝皮书。再低一点看，床脚被窗框挡住了。","pause_ms":360}
+      ],
+      "label": "看窗画"
+    },
+    {
+      "id": "grown_shoes",
+      "title": "换一头看",
+      "scene_key": "window",
+      "anchor": "drawing",
+      "trigger": "inspect",
+      "when": {"place":"corridor","north_seen":true},
+      "optional": true,
+      "lines": [
+        {"id":"grown_shoes_l01","speaker":"narrator","expression":"回望","text":"从阅览桌这头折回来，月光照到鲸背上那张床的底下。","pause_ms":360},
+        {"id":"grown_shoes_l02","speaker":"narrator","expression":"停了一会儿","text":"一双大人的鞋。一只摆得端端正正，另一只横着，给小拖鞋腾了个位置。","pause_ms":740}
+      ],
+      "label": "看窗画"
+    },
+    {
+      "id": "sail_apart",
+      "title": "错开的帆",
+      "scene_key": "desk",
+      "anchor": "seam",
+      "trigger": "inspect",
+      "when": {"place":"corridor","door_open":false},
+      "optional": true,
+      "lines": [
+        {"id":"sail_apart_l01","speaker":"narrator","expression":"俯身","text":"光从矮柜的缝里漏出来，把桌沿照成一道细细的浪。","pause_ms":360},
+        {"id":"sail_apart_l02","speaker":"narrator","expression":"比画","text":"桅杆画在柜上，船帆却在墙上。船尾底下，擦痕恰好通向帆的正下方。","pause_ms":360}
+      ],
+      "label": "看柜缝"
+    },
+    {
+      "id": "sail_together",
+      "title": "接上的桅杆",
+      "scene_key": "desk",
+      "anchor": "enter",
+      "trigger": "inspect",
+      "when": {"place":"corridor","door_open":true},
+      "optional": true,
+      "lines": [
+        {"id":"sail_together_l01","speaker":"narrator","expression":"回望","text":"桅杆和帆已经挨在一起。整条船停在门边，船底的铅笔浪还在往前走。","pause_ms":360},
+        {"id":"sail_together_l02","speaker":"narrator","expression":"静听","text":"门里传来翻纸声。去不去看，都能从阅览桌旁往营地走。","pause_ms":360}
+      ],
+      "label": "看小船"
+    }
+  ],
+  "epilogue_variants": [
+    {
+      "id": "return_waiting_wink",
+      "title": "削好的铅笔",
+      "scene_key": "stall",
+      "anchor": "child",
+      "trigger": "talk",
+      "when": {"place":"street","stage":"waiting","note":false},
+      "optional": true,
+      "lines": [
+        {"id":"return_waiting_wink_l01","speaker":"narrator","expression":"低头看","text":"篷下只有一支削好的铅笔，铅笔尖旁边画着一只眨着的眼睛。","pause_ms":360},
+        {"id":"return_waiting_wink_l02","speaker":"child","expression":"捏着铅笔","text":"你回来了。那就先听一小段吧，我还没想好船要往哪儿拐。","pause_ms":360}
+      ],
+      "prop": "pencil",
+      "detail": "wink",
+      "label": "和孩子说话"
+    },
+    {
+      "id": "return_waiting_wave",
+      "title": "削好的铅笔",
+      "scene_key": "stall",
+      "anchor": "child",
+      "trigger": "talk",
+      "when": {"place":"street","stage":"waiting","note":true},
+      "optional": true,
+      "lines": [
+        {"id":"return_waiting_wave_l01","speaker":"narrator","expression":"低头看","text":"篷下只有一支削好的铅笔，铅笔尖旁边画着一只眨着的眼睛。","pause_ms":360},
+        {"id":"return_waiting_wave_l02","speaker":"child","expression":"捏着铅笔","text":"你回来了。那就先听一小段吧，我还没想好船要往哪儿拐。","pause_ms":360},
+        {"id":"return_waiting_wave_l03","speaker":"narrator","expression":"会心","text":"孩子画了一道浪。末梢那个小弯钩，你在架背上见过。","pause_ms":360},
+        {"id":"return_waiting_wave_l04","speaker":"child","expression":"悄声","text":"讲到第七码头，我就把这一道浪画长一点。好让她多听一会儿。","pause_ms":360}
+      ],
+      "prop": "pencil",
+      "detail": "wave",
+      "label": "和孩子说话"
+    },
+    {
+      "id": "return_book_wink",
+      "title": "第六页的鲸尾",
+      "scene_key": "stall",
+      "anchor": "child",
+      "trigger": "talk",
+      "when": {"place":"street","stage":"book","note":false},
+      "optional": true,
+      "lines": [
+        {"id":"return_book_wink_l01","speaker":"narrator","expression":"放轻脚步","text":"蓝皮书摊开，鲸尾夹在第六页。孩子在鲸眼上添了一笔，让它眨了眨。","pause_ms":360},
+        {"id":"return_book_wink_l02","speaker":"child","expression":"竖起食指","text":"嘘。她睡着了，我正好可以往下编。","pause_ms":360}
+      ],
+      "prop": "blue_book",
+      "detail": "wink",
+      "label": "和孩子说话"
+    },
+    {
+      "id": "return_book_wave",
+      "title": "第六页的鲸尾",
+      "scene_key": "stall",
+      "anchor": "child",
+      "trigger": "talk",
+      "when": {"place":"street","stage":"book","note":true},
+      "optional": true,
+      "lines": [
+        {"id":"return_book_wave_l01","speaker":"narrator","expression":"放轻脚步","text":"蓝皮书摊开，鲸尾夹在第六页。孩子在鲸眼上添了一笔，让它眨了眨。","pause_ms":360},
+        {"id":"return_book_wave_l02","speaker":"child","expression":"竖起食指","text":"嘘。她睡着了，我正好可以往下编。","pause_ms":360},
+        {"id":"return_book_wave_l03","speaker":"narrator","expression":"会心","text":"孩子画了一道浪。末梢那个小弯钩，你在架背上见过。","pause_ms":360},
+        {"id":"return_book_wave_l04","speaker":"child","expression":"偷笑","text":"我把那道铅笔浪描长了一点。你看，她的手指也跟着往下挪了。","pause_ms":360}
+      ],
+      "prop": "blue_book",
+      "detail": "wave",
+      "label": "和孩子说话"
+    },
+    {
+      "id": "return_whale_wink",
+      "title": "海在摊布下",
+      "scene_key": "stall",
+      "anchor": "child",
+      "trigger": "talk",
+      "when": {"place":"street","stage":"whale","note":false},
+      "optional": true,
+      "lines": [
+        {
+          "id": "return_whale_wink_l01",
+          "speaker": "narrator",
+          "expression": "蹲下看",
+          "text": "书没跟车回来。一条纸鲸卧在蓝白条纹间，孩子给它点了一只眨着的眼睛。",
+          "pause_ms": 360
+        },
+        {"id":"return_whale_wink_l02","speaker":"child","expression":"认真","text":"折到第七道就没地方了。我把纸翻过来，背面还有整整一片海。","pause_ms":360}
+      ],
+      "prop": "paper_whale",
+      "detail": "wink",
+      "label": "和孩子说话"
+    },
+    {
+      "id": "return_whale_wave",
+      "title": "海在摊布下",
+      "scene_key": "stall",
+      "anchor": "child",
+      "trigger": "talk",
+      "when": {"place":"street","stage":"whale","note":true},
+      "optional": true,
+      "lines": [
+        {
+          "id": "return_whale_wave_l01",
+          "speaker": "narrator",
+          "expression": "蹲下看",
+          "text": "书没跟车回来。一条纸鲸卧在蓝白条纹间，孩子给它点了一只眨着的眼睛。",
+          "pause_ms": 360
+        },
+        {"id":"return_whale_wave_l02","speaker":"child","expression":"认真","text":"折到第七道就没地方了。我把纸翻过来，背面还有整整一片海。","pause_ms":360},
+        {"id":"return_whale_wave_l03","speaker":"narrator","expression":"会心","text":"孩子画了一道浪。末梢那个小弯钩，你在架背上见过。","pause_ms":360},
+        {"id":"return_whale_wave_l04","speaker":"child","expression":"压低声音","text":"她闭上眼以后，我照着那道波浪，给她多折了一道。","pause_ms":360}
+      ],
+      "prop": "paper_whale",
+      "detail": "wave",
+      "label": "和孩子说话"
+    },
+    {
+      "id": "return_both_wink",
+      "title": "夹在书里的乘客",
+      "scene_key": "stall",
+      "anchor": "child",
+      "trigger": "talk",
+      "when": {"place":"street","stage":"both","note":false},
+      "optional": true,
+      "lines": [
+        {"id":"return_both_wink_l01","speaker":"narrator","expression":"微笑","text":"蓝皮书还摊在第六页。纸鲸成了书签，露出一只眨着的眼睛。","pause_ms":360},
+        {"id":"return_both_wink_l02","speaker":"child","expression":"轻轻翻页","text":"你瞧，今天只要一翻书，它就从这边游到那边了。","pause_ms":360}
+      ],
+      "prop": "whale_bookmark",
+      "detail": "wink",
+      "label": "和孩子说话"
+    },
+    {
+      "id": "return_both_wave",
+      "title": "夹在书里的乘客",
+      "scene_key": "stall",
+      "anchor": "child",
+      "trigger": "talk",
+      "when": {"place":"street","stage":"both","note":true},
+      "optional": true,
+      "lines": [
+        {"id":"return_both_wave_l01","speaker":"narrator","expression":"微笑","text":"蓝皮书还摊在第六页。纸鲸成了书签，露出一只眨着的眼睛。","pause_ms":360},
+        {"id":"return_both_wave_l02","speaker":"child","expression":"轻轻翻页","text":"你瞧，今天只要一翻书，它就从这边游到那边了。","pause_ms":360},
+        {"id":"return_both_wave_l03","speaker":"narrator","expression":"会心","text":"孩子画了一道浪。末梢那个小弯钩，你在架背上见过。","pause_ms":360},
+        {"id":"return_both_wave_l04","speaker":"child","expression":"小声得意","text":"刚才我忘了下一句。她没睁眼，指尖在被子上给我画了道浪。","pause_ms":740}
+      ],
+      "prop": "whale_bookmark",
+      "detail": "wave",
+      "label": "和孩子说话"
+    },
+    {
+      "id": "receipt_pins",
+      "title": "垫在下面的那张",
+      "scene_key": "receipt",
+      "anchor": "pins",
+      "trigger": "inspect",
+      "when": {"place":"receipt","won":true,"clears":1},
+      "optional": true,
+      "lines": [
+        {
+          "id": "receipt_pins_l01",
+          "speaker": "child",
+          "expression": "抱着纸追来",
+          "text": "等一下！这回签收，能不能先把这三张垫在公簿底下？",
+          "pause_ms": 500,
+          "motion": "把一式三联的回执垫平，用三枚针固定。"
+        },
+        {
+          "id": "receipt_pins_l02",
+          "speaker": "keeper",
+          "expression": "把笔掉个头",
+          "text": "签在公簿上就好。底下的，给你扶着。",
+          "pause_ms": 520,
+          "motion": "笔递给整卷签名人，公簿仍摊在原来那一行。"
+        },
+        {
+          "id": "receipt_pins_l03",
+          "speaker": "$signer",
+          "expression": "轻声",
+          "text": "好了。慢点抽，墨还没干。",
+          "pause_ms": 700,
+          "motion": "签名人落笔签收。孩子拔出三枚针，把三联依次举到灯前。"
+        },
+        {
+          "id": "receipt_pins_l04",
+          "speaker": "narrator",
+          "expression": "凝望",
+          "text": "每一联都有三枚针孔。名字只留在公簿上。",
+          "pause_ms": 980,
+          "motion": "收摊铃响。回收的车沿摊边排好，孩子把底联塞进车底的收据夹。"
+        },
+        {
+          "id": "receipt_pins_l05",
+          "speaker": "child",
+          "expression": "得意",
+          "text": "掉了也不怕，垫在下面的，迎着光就能看见。",
+          "pause_ms": 900,
+          "motion": "三个小光点落在他刚才遮日期的那根拇指上。"
+        },
+        {
+          "id": "receipt_pins_l06",
+          "speaker": "narrator",
+          "expression": "屏息",
+          "text": "远处传来两声短敲。第三下，迟迟没来。",
+          "pause_ms": 1750,
+          "motion": "灯架上的铜片亮两下。空出的那一拍，画面只留着孩子的手。",
+          "cue": {
+            "at_ms": [180,520],
+            "caption": "笃。笃。……",
+            "visual": "两点短光。留空，不补长光。"
+          }
+        }
+      ],
+      "focus": "$signer",
+      "label": "对光看底联"
+    }
+  ]
+}

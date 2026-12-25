@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="148" height="124" viewBox="0 0 148 124">
+<defs>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#a46446"/><stop offset="1" stop-color="#492a38"/></linearGradient>
+ <linearGradient id="cover" x2=".9" y2="1"><stop stop-color="#53bde2"/><stop offset="1" stop-color="#253f96"/></linearGradient>
+</defs>
+<ellipse cx="74" cy="103" rx="68" ry="17" fill="#0e1022" opacity=".65"/>
+<g stroke="#261729" stroke-width="4" fill="#9b6541">
+ <circle cx="35" cy="104" r="13"/><circle cx="111" cy="104" r="13"/>
+ <path d="M28 97H9V53h20m90 44h19V53h-19" fill="none" stroke="#281b22" stroke-width="14"/>
+ <path d="M28 97H9V53h20m90 44h19V53h-19" fill="none" stroke="#dc9b54" stroke-width="7"/>
+ <path d="M20 67h108v33H20z" fill="url(#wood)"/>
+ <path d="M29 18h90l11 52H18z" fill="#3e2530"/>
+</g>
+<path d="M126 67H22l8-46h88z" fill="#293345"/>
+<path d="M34 58L29 27l57-12 7 35z" fill="#8d3549"/>
+<path d="M35 55l-4-23 57-12 4 28z" fill="#dfac78"/>
+<g transform="rotate(6 75 36)" stroke-width="2.6">
+ <rect x="42" y="12" width="65" height="48" rx="3" fill="#142342" stroke="#140f23"/>
+ <path d="M51 57h54V43H51z" fill="#f7ecc2"/>
+ <rect x="42" y="9" width="65" height="43" rx="4" fill="url(#cover)" stroke="#141c39"/>
+ <rect x="49" y="13" width="53" height="34" fill="none" stroke="#f1ce88" stroke-width="1.5"/>
+ <path d="M51 10v40" stroke="#dc9859"/>
+ <path d="M64 31q4-9 16-3 5 2 8-2v-5l4 4 5-1-5 4q-6 11-19 10-9 0-9-7" fill="#f9dd9c"/>
+ <circle cx="69" cy="30" r="1.7" fill="#333f66"/>
+</g>
+<path d="M26 12h96l9 54H17z" stroke="#f5c37d" stroke-width="3" fill="#7ac3d9" fill-opacity=".19"/>
+<path d="M46 15h19L29 62H20zm53 1h8L72 63h-8z" fill="#c3e0ec" opacity=".25"/>
+<path d="M17 70h113M22 96h104" fill="none" stroke="#de9550" stroke-width="5"/>
+<path d="M23 73h11v20H23zm91 0h11v20h-11z" fill="#dfac5d"/>
+<path d="M74 74l11 9-11 9-11-9z" stroke="#ffd688" stroke-width="2.5" fill="#2f716f"/>
+<g fill="#ffd989"><circle cx="35" cy="104" r="4"/><circle cx="111" cy="104" r="4"/></g>
+</svg>

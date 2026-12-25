@@ -1,0 +1,203 @@
+{
+  "schema_version": "foglamp.combat.v2",
+  "rules": {
+    "fighters": 1, "hand_size": 4, "turn_energy": 3, "max_hp": 40,
+    "cloak_slots": 1, "first_cloak_bonus": 3, "cloak_bonuses": [2, 3, 4],
+    "borrow_limit": 1, "ink_bonus": 4, "keep_limit": 1,
+    "camp_choices": ["last_spark", "mirror_page"],
+    "deal": "牌组下标即实体编号。从队首依次填空位。营地牌只加一张，编号 12，放在本场队首。轮末先按打出顺序弃牌，再按格号弃未出牌，留牌原位保留。抽牌堆空时，将弃牌按原顺序分成前后两半，前半多拿奇数余牌。从前半开始交错取回。",
+    "phase": "以回合开始时的敌方生命定阶段。半血及以下用第二阶段同一拍，不重置拍子。下标从 0 开始，末拍之后回到 loop_from。",
+    "end": "先削格挡，再用余下格挡从前到后抵消各段攻击。生命最低为 0。击杀立即终止，敌人不行动。"
+  },
+  "states": {
+    "block": "我方格挡本轮累加。破甲先削去至多 shred 点。轮末清零。",
+    "armor": "敌方护盾在亮出意图时刷新，依次吸收本轮伤害，余量不结转。",
+    "ink": "落墨标记留下 1 层墨痕，本轮下张攻牌首段加 4，消耗后再挂新痕。纯守不消耗，轮末清空。墨痕不能代替精准起手。",
+    "kept": "时计师结束回合可原位留 1 张未出牌，零能量也能留。下轮按实体编号认牌，输入编号更新。",
+    "break": "仅蓄力拍累计实际扣血与额外破势。归零后仅下一拍采用 broken，进度不跨轮。非蓄力为 -1。",
+    "borrow": "只看本轮第一、二手。起手条件满足且第二手为攻牌，实际穿戴的借光数值加在首段，每战一次。未触发可在下轮再试。"
+  },
+  "formula": {
+    "defaults": "附加数值缺省为 0。方括号内条件成立取 1，否则取 0。伤害加项仅作用于第一段。",
+    "energy_after": "min(3, energy - cost + energy_gain + ink_refund * [消耗墨痕])，出牌前要求 energy >= cost",
+    "damage": "damage * hits + empty_energy_bonus * [余能为零] + block * [add_block_to_damage] + kept_damage * [本牌为留牌] + 4 * [消耗墨痕] + bonus，式中 block 取出牌前我方格挡",
+    "taken": "min(enemy_hp, max(0, damage - armor))，式中 damage 为整牌总伤害",
+    "block_after": "当前格挡 + 牌面格挡 + kept_block * [本牌为留牌] + echo_block * [本轮已出留牌或本牌为留牌]",
+    "remaining": "蓄力时 max(0, remaining - taken - break_extra)，其余为 -1",
+    "bonus": "cloak_bonus * [本战未用且起手符合本职业条件且这是第二手攻牌]",
+    "hurt": "若击杀则为 0，否则为 min(player_hp, max(0, sum(意图各段) - max(0, block_after - shred)))"
+  },
+  "roles": {
+    "lantern": {
+      "name": "提灯人", "style": "守御反照", "skill_id": "guard_then_attack", "opener": "guard",
+      "hint": "先守再攻。先撑起护幕，反照的光才够亮。",
+      "deck": [
+        "reading_guard", "precise_strike", "shield_flash", "counter_note",
+        "light_path", "word_insight", "steady_guard", "precise_strike",
+        "bank_flame", "reading_guard", "word_insight", "counter_note"
+      ]
+    },
+    "painter": {
+      "name": "绘卷师", "style": "落墨追击", "skill_id": "ink_pursuit", "opener": "precise_strike",
+      "hint": "精准打击起笔，第二手攻牌借光。落墨后用蘸蓝补页回能。",
+      "deck": [
+        "reading_guard", "precise_strike", "ink_mark", "blue_dip",
+        "twin_stroke", "word_insight", "counter_note", "precise_strike",
+        "whale_sweep", "reading_guard", "word_insight", "counter_note"
+      ]
+    },
+    "clockmaker": {
+      "name": "时计师", "style": "留牌控拍", "skill_id": "kept_then_attack", "opener": "kept",
+      "hint": "先打上轮留下的那张牌，再攻借光。停针留到下轮更稳。",
+      "deck": [
+        "stop_hand", "precise_strike", "word_insight", "counter_note",
+        "echo_tick", "reading_guard", "precise_strike", "adjust_time",
+        "pendulum", "reading_guard", "word_insight", "counter_note"
+      ]
+    }
+  },
+  "cards": [
+    {
+      "id": "precise_strike", "name": "精准打击", "source": "basic", "tags": ["attack"],
+      "cost": 1, "damage": 6, "hits": 1, "block": 0, "description": "造成 6 点伤害。"
+    },
+    {
+      "id": "word_insight", "name": "词义洞察", "source": "basic", "tags": ["attack"],
+      "cost": 1, "damage": 4, "hits": 1, "block": 0, "description": "造成 4 点伤害。"
+    },
+    {
+      "id": "reading_guard", "name": "静读护幕", "source": "basic", "tags": ["guard"],
+      "cost": 1, "damage": 0, "hits": 0, "block": 6, "description": "获得 6 点格挡。"
+    },
+    {
+      "id": "counter_note", "name": "反击批注", "source": "basic", "tags": ["attack", "guard"],
+      "cost": 1, "damage": 3, "hits": 1, "block": 3, "description": "造成 3 点伤害，获得 3 点格挡。"
+    },
+    {
+      "id": "last_spark", "name": "余火终章", "source": "camp", "tags": ["attack"],
+      "cost": 1, "damage": 7, "hits": 1, "block": 0, "empty_energy_bonus": 5,
+      "description": "造成 7 点伤害。用尽能量时再加 5 点。"
+    },
+    {
+      "id": "mirror_page", "name": "镜页反照", "source": "camp", "tags": ["attack"],
+      "cost": 1, "damage": 4, "hits": 1, "block": 0, "add_block_to_damage": true,
+      "description": "造成 4 点伤害，再加上当前格挡值。"
+    },
+    {
+      "id": "steady_guard", "name": "稳灯护盾", "source": "lantern", "tags": ["guard"],
+      "cost": 1, "damage": 0, "hits": 0, "block": 8, "description": "获得 8 点格挡。"
+    },
+    {
+      "id": "shield_flash", "name": "护盾反击", "source": "lantern", "tags": ["attack"],
+      "cost": 1, "damage": 3, "hits": 1, "block": 0, "add_block_to_damage": true,
+      "description": "造成 3 点伤害，再加上当前格挡值。保留格挡。"
+    },
+    {
+      "id": "light_path", "name": "照路破势", "source": "lantern", "tags": ["attack"],
+      "cost": 1, "damage": 5, "hits": 1, "block": 0, "break_extra": 6,
+      "description": "造成 5 点伤害。敌人蓄力时额外破势 6 点。"
+    },
+    {
+      "id": "bank_flame", "name": "暖灯蓄能", "source": "lantern", "tags": ["guard"],
+      "cost": 1, "damage": 0, "hits": 0, "block": 4, "energy_gain": 1,
+      "description": "获得 4 点格挡，返还 1 点能量。"
+    },
+    {
+      "id": "ink_mark", "name": "落墨标记", "source": "painter", "tags": ["attack"],
+      "cost": 1, "damage": 4, "hits": 1, "block": 0, "mark": 1,
+      "description": "造成 4 点伤害。留下 1 层墨痕，下次攻牌伤害加 4。"
+    },
+    {
+      "id": "twin_stroke", "name": "精准连击", "source": "painter", "tags": ["attack"],
+      "cost": 1, "damage": 3, "hits": 2, "block": 0,
+      "description": "连击两次，每次 3 点。借光和墨痕只加在第一击。"
+    },
+    {
+      "id": "blue_dip", "name": "蘸蓝补页", "source": "painter", "tags": ["attack"],
+      "cost": 1, "damage": 4, "hits": 1, "block": 0, "ink_refund": 1,
+      "description": "造成 4 点伤害。消耗墨痕时返还 1 点能量。"
+    },
+    {
+      "id": "whale_sweep", "name": "鲸尾横扫", "source": "painter", "tags": ["attack"],
+      "cost": 2, "damage": 11, "hits": 1, "block": 0, "empty_energy_bonus": 3,
+      "description": "造成 11 点伤害。用尽能量时再加 3 点。"
+    },
+    {
+      "id": "stop_hand", "name": "停针蓄拍", "source": "clockmaker", "tags": ["guard"],
+      "cost": 1, "damage": 0, "hits": 0, "block": 5, "kept_block": 6,
+      "description": "获得 5 点格挡。若从上轮留下，改为 11 点。"
+    },
+    {
+      "id": "echo_tick", "name": "双拍回响", "source": "clockmaker", "tags": ["attack"],
+      "cost": 1, "damage": 5, "hits": 1, "block": 0, "echo_block": 4,
+      "description": "造成 5 点伤害。本轮已打出留牌或此牌是留牌时，获得 4 点格挡。"
+    },
+    {
+      "id": "adjust_time", "name": "校时微调", "source": "clockmaker", "tags": ["guard"],
+      "cost": 0, "damage": 0, "hits": 0, "block": 2, "energy_gain": 1,
+      "description": "0 费。获得 2 点格挡和 1 点能量。"
+    },
+    {
+      "id": "pendulum", "name": "钟摆重击", "source": "clockmaker", "tags": ["attack"],
+      "cost": 2, "damage": 11, "hits": 1, "block": 0, "kept_damage": 5,
+      "description": "造成 11 点伤害。若从上轮留下，改为 16 点。"
+    }
+  ],
+  "enemies": {
+    "ink_moth": {
+      "name": "长廊墨蚀蛾", "night": 1, "kind": "road", "hp": 18, "loop_from": 0,
+      "hint": "吞光时双翅合拢，先挡 3 点伤害。趁它振翅时试试先后手。",
+      "cycle": [
+        {"name": "振翅", "hits": [5]},
+        {"name": "吞光", "hits": [3], "armor": 3},
+        {"name": "俯冲", "hits": [7]}
+      ]
+    },
+    "paper_sentry": {
+      "name": "纸影巡卫", "night": 1, "kind": "elite", "hp": 38, "loop_from": 1,
+      "hint": "盾落时抢攻。打断蓄力，下轮盾开，枪也会偏。",
+      "cycle": [
+        {"name": "举盾横推", "hits": [6], "armor": 5},
+        {"name": "收盾蓄力", "hits": [], "break_at": 10},
+        {"name": "举盾突刺", "hits": [16], "armor": 5, "broken": {"name": "偏枪", "hits": [4]}}
+      ]
+    },
+    "ember_keeper": {
+      "name": "余烬守书者", "night": 1, "kind": "boss", "hp": 56, "loop_from": 0,
+      "hint": "蓄力时打满 12 点，逼他收锤护书。半血后重锤更重。",
+      "cycle": [
+        {"name": "摆击", "hits": [10]},
+        {"name": "举锤蓄力", "hits": [], "break_at": 12},
+        {"name": "重锤", "hits": [21], "broken": {"name": "护书弱击", "hits": [7], "armor": 2}}
+      ],
+      "second": [
+        {"name": "摆击", "hits": [13]},
+        {"name": "举锤蓄力", "hits": [], "break_at": 12},
+        {"name": "重锤", "hits": [25], "broken": {"name": "护书弱击", "hits": [7], "armor": 2}}
+      ]
+    },
+    "lamp_puppet": {
+      "name": "灯影傀儡", "night": 2, "kind": "road", "hp": 48, "loop_from": 0,
+      "hint": "留意剪线预警。它会先削去 4 点格挡，再挥出剪刀。",
+      "cycle": [
+        {"name": "双牵", "hits": [4, 4]},
+        {"name": "剪线破甲", "hits": [7], "shred": 4},
+        {"name": "飞梭", "hits": [5, 5]}
+      ]
+    },
+    "page_beast": {
+      "name": "噬页钟兽", "night": 2, "kind": "boss", "hp": 88, "loop_from": 0,
+      "hint": "吞页时抢攻，钟鸣时护身。半血后钟鸣分两声，已破势仍然有效。",
+      "cycle": [
+        {"name": "吞页蓄力", "hits": [], "break_at": 12},
+        {"name": "钟鸣", "hits": [21], "broken": {"name": "哑钟", "hits": [6]}},
+        {"name": "护钟回防", "hits": [6], "armor": 5}
+      ],
+      "second": [
+        {"name": "吞页蓄力", "hits": [], "break_at": 14},
+        {"name": "双响钟鸣", "hits": [13, 13], "broken": {"name": "两声闷响", "hits": [4, 4]}},
+        {"name": "护钟回防", "hits": [8], "armor": 7}
+      ]
+    }
+  }
+}

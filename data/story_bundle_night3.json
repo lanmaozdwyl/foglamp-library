@@ -1,0 +1,225 @@
+{
+  "schema_version": "foglamp.night3.v1",
+  "locale": "zh-CN",
+  "title": "第三夜 · 留灯的窗",
+  "subtitle": "三根带子、钟盘背面与分还末页",
+  "unlock_requirement": {
+    "night2_cleared": true,
+    "allow_preview_mode": true
+  },
+  "acts": [
+    {
+      "id": "act_09_three_ribbons",
+      "scene_key": "bookbinder",
+      "title": "09 · 三根带子",
+      "npc": {
+        "name": "装订铺孙女与祖母",
+        "speaker": "granddaughter"
+      },
+      "intro_lines": [
+        {
+          "speaker": "narrator",
+          "text": "街尾装订铺的暖灯窗前，祖母拴着三根颜色洗得发白的旧带子。孙女却只给两位送书人留了木名牌。"
+        },
+        {
+          "speaker": "granddaughter",
+          "text": "「这根总打不成结。您帮我试试，它原来是系在哪儿的？」"
+        }
+      ],
+      "role_evidence": {
+        "lantern": {
+          "title": "提灯人的灯带磨痕",
+          "clue": "灯带内侧缝着两位同伴的手围，最后一道磨痕的长度，和第三根带子分毫不差。",
+          "clock_use": "收紧皮扣，三层旧纸刚好严丝合缝地叠在一起。",
+          "line": "「你看这道磨痕——不是系在窗框上的，它原本拴着三个人并排提灯的手腕。」"
+        },
+        "painter": {
+          "title": "绘卷师的双人速写",
+          "clue": "画册里每张双人速写，总在正中间留出一个人的肩线空白。",
+          "clock_use": "将速写纸覆在签名栏上，中间空白恰好与被裁掉的那截纸形吻合。",
+          "line": "「画笔比记忆诚实。每次动笔，中间都习惯性地留了一格位置。」"
+        },
+        "clockmaker": {
+          "title": "时计师的表背蜡印",
+          "clue": "怀表背面第三个凹槽里积着一点残蜡，上面压着老装订铺的暗纹。",
+          "clock_use": "对准蜡印的方向一转，钟盘旧护布下立刻露出三枚整齐的针孔。",
+          "line": "「表盖上还留着装订铺的封蜡——这是当年三个人一起定下的第三枚印记。」"
+        }
+      }
+    },
+    {
+      "id": "act_10_two_clues_reroute",
+      "scene_key": "corridor_and_clock_back",
+      "title": "10 · 两处证据，一次主动改道",
+      "clues_required_for_secret_route": [
+        "corridor_receipt_pinholes",
+        "clock_back_dust_cloth"
+      ],
+      "clues": {
+        "corridor_receipt_pinholes": {
+          "location": "corridor",
+          "anchor": "cart_bottom_clip",
+          "title": "旧书长廊 · 车底旧回执",
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "你把第一夜孩子塞在车底的旧回执举到长窗月光前。"
+            },
+            {
+              "speaker": "narrator",
+              "text": "三枚细小的针孔围着一块空白，迎着光透出两个浅浅的印字——「留底」。"
+            }
+          ]
+        },
+        "clock_back_dust_cloth": {
+          "location": "clock_back",
+          "anchor": "back_curtain",
+          "title": "钟楼背面 · 旧护布与残页",
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "绕到巨型黄铜钟盘背面，你用装订铺的第三根带子缓缓拉下积灰的旧护布。"
+            },
+            {
+              "speaker": "narrator",
+              "text": "布后嵌着半张焦边残页，纸背上的三枚针距，与你手里的底联完全重合。"
+            }
+          ]
+        }
+      },
+      "route_choice": {
+        "front_gate": {
+          "id": "front_gate_bellbeast",
+          "label": "正门守钟 · 迎战噬页钟兽",
+          "boss_id": "page_beast",
+          "summary": "击退钟兽并交卷后，第三扇窗灯亮起。祖孙把第三根带子系在门口留给晚归人，街上仍没人叫出你的名字。"
+        },
+        "secret_back": {
+          "id": "secret_former_keeper",
+          "label": "穿回第三根带子 · 改见前任守灯人",
+          "boss_id": "former_keeper",
+          "confirm_notice": "这趟改见上一任守灯人，噬页钟兽留到下次。确认后永久记下钟盘背面入口。",
+          "summary": "直面把灯放在门槛上的上一任守灯人，取回压在灯底的公簿末页。"
+        }
+      }
+    },
+    {
+      "id": "act_11_former_keeper",
+      "scene_key": "clock_back",
+      "title": "11 · 前任没有拔剑",
+      "opening_lines": [
+        {
+          "speaker": "narrator",
+          "text": "他没有拔剑，只是把一盏旧铜灯轻轻放在青石门槛上，翻出一张边缘烤焦的旧回执。"
+        },
+        {
+          "speaker": "former_keeper",
+          "text": "「我也把名字写回去过。第二天，街上就少了一扇亮灯的窗。」"
+        },
+        {
+          "speaker": "former_keeper",
+          "text": "「你说你要回家。说说看，拿谁家那盏灯换？」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "焦纸背面是三个一模一样的落款，全是他一个人的字。你把孩子留下的三针孔底联覆上去对光——三道孔印露出的空白，恰好够三户人家各自落笔。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "前任沉默片刻，收回手，替你挪出了半张桌面。"
+        }
+      ],
+      "boss_config": {
+        "id": "former_keeper",
+        "name": "上一任守灯人",
+        "max_hp": 72,
+        "special_mechanic": {
+          "id": "borrowed_lamp",
+          "name": "借来的灯",
+          "every_n_turns": 3,
+          "telegraph": "下轮我将把灯放在一张牌位上——打掉它抢攻，或替他们留住它，换下一轮 10 点护盾。",
+          "keep_reward_block": 10,
+          "description": "每逢第 3 回合照亮一处非空手牌槽位；若玩家本回合不打出该牌并保留到回合结束，下回合自动获得 10 点护盾。"
+        },
+        "intents": [
+          { "kind": "attack", "label": "旧灯引路", "damage": 9, "block": 4 },
+          { "kind": "lamp_telegraph", "label": "移灯照位（预告）", "damage": 7, "block": 6 },
+          { "kind": "lamp_trial", "label": "借来的灯 · 重叩", "damage": 14, "block": 0, "lit_slot": true }
+        ]
+      },
+      "post_battle_lines": [
+        {
+          "speaker": "narrator",
+          "text": "牌局结束，前任把铜灯往你这一侧推了半寸，露出压在灯底的公簿末页。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "末页最底下只有一行小字：「请物主亲自签收。」"
+        }
+      ],
+      "first_clear_exam_rule": {
+        "question_count": 3,
+        "require_all_correct_for_final_page": true,
+        "keep_correct_and_mend_wrong_only": true,
+        "progress_copy": {
+          "1": "一处线脚已经缝好，还差两处。",
+          "2": "两处线脚已经缝好，还差一处。",
+          "3": "三处线脚全部缝齐，末页可以送还整条雾灯街了。"
+        }
+      }
+    },
+    {
+      "id": "act_12_hidden_ending",
+      "scene_key": "street_reunion",
+      "title": "12 · 隐藏结局 · 让码头来接你",
+      "intro": "你拿起公簿末页，对上回执的三枚针孔，轻轻拆下三联空白签收纸。雾灯街上三户人家各亮着一盏灯，先走去哪家都可以。",
+      "deliveries": [
+        {
+          "id": "deliver_bookstall",
+          "house": "旧书摊",
+          "action": "把第一联夹进蓝皮绘本（或孩子的续借条）",
+          "response": "孩子翻到空白的第七码头页，先认真画出一双陪他听故事的大人的鞋。"
+        },
+        {
+          "id": "deliver_workshop",
+          "house": "余烬工坊",
+          "action": "把第二联塞进铜管的黄铜扣，轻敲两声短音",
+          "response": "门内立刻替你补完最后一声长音。学徒蘸着温热的灯油，在这一联点下两短一长的记号。"
+        },
+        {
+          "id": "deliver_bookbinder",
+          "house": "街尾装订铺",
+          "action": "把第三联系回第三根旧带子",
+          "response": "祖母在自己那联细细落下一针，这次没有把绳头拴在窗框上，而是放进了你掌心。"
+        }
+      ],
+      "reunion_finale": [
+        {
+          "speaker": "narrator",
+          "text": "三户各自留下相认的记号。公簿上再也没有一个能牵动整条街的总签名。镜头缓缓回到雾灯罗盘中央。"
+        },
+        {
+          "speaker": "child",
+          "text": "「你怎么才回来？我都编到第八码头了。」"
+        },
+        {
+          "speaker": "narrator",
+          "text": "这一次，你往旁边挪了半步。"
+        }
+      ],
+      "final_player_action": {
+        "label": "留个位置",
+        "closing_lines": [
+          {
+            "speaker": "narrator",
+            "text": "上一任守灯人站了进来，帽檐还湿透着夜雾，手里借书卡的姓名栏仍旧空白。"
+          },
+          {
+            "speaker": "narrator",
+            "text": "镜头停了一拍，四个人的影子落在同一块干燥的青石砖上。厚重的夜班公簿，轻轻合拢。"
+          }
+        ]
+      }
+    }
+  ]
+}

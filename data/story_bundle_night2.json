@@ -1,0 +1,1722 @@
+{
+  "schema_version": "foglamp.night2.v1",
+  "locale": "zh-CN",
+  "orientation": "landscape",
+  "aspect": [16,9],
+  "title": "两短一长",
+  "roles": ["lantern","painter","clockmaker"],
+  "cast": {
+    "lantern": {"$signer":"lantern","$left":"painter","$right":"clockmaker"},
+    "painter": {"$signer":"painter","$left":"clockmaker","$right":"lantern"},
+    "clockmaker": {"$signer":"clockmaker","$left":"lantern","$right":"painter"}
+  },
+  "names": {
+    "lantern": "提灯人",
+    "painter": "绘卷师",
+    "clockmaker": "时计师",
+    "keeper": "老馆员",
+    "child": "孩子",
+    "seller": "旧书摊摊主",
+    "lamplighter": "修灯匠",
+    "apprentice": "学徒",
+    "binder": "装订铺祖母",
+    "narrator": "旁白",
+    "order": "夜班单",
+    "note": "纸条",
+    "page": "孩子的字"
+  },
+  "chapters": [
+    {"number":"06","title":"接错的门铃","start":"soup"},
+    {"number":"07","title":"你写给自己的委托","start":"letter"},
+    {"number":"08","title":"第一次来的客人","start":"knock"},
+    {"number":"04","title":"七盏灯往水里走","start":"cabinet","optional":true}
+  ],
+  "flow": {
+    "start": {"first":"soup","opened":"fork","prepared":"tower","revisit":"shortcut","quick":"repeat"},
+    "terminal": ["repeat","lost","exit"],
+    "host_only": {
+      "inner": {"win":"letter","repeat_win":"repeat","defeat":"lost"},
+      "tower": {"first_archive":"knock","defeat":"lost"}
+    },
+    "controls": {"skip":"跳过演出","mute":"静音","unmute":"开声","leave":"暂时离开","next":"继续"},
+    "timing": "按句展示，末句等待显式操作。停顿、光点时长均为演出建议，点选不计时。只允许跳到当前页的 skip_to，切页后旧输入失效。",
+    "inputs": ["trip_id","starter_id","fighter_id","difficulty","previous_hard_clears","quick","opened","books","muted","memory"],
+    "condition": "when 的字段与当前规则投影逐项相等。书库独立。回街只认同一趟已保存的首次困难归档。",
+    "npc_stage": {"before":"unopened","door":"opened","order":"prepared","archive":"forgotten"}
+  },
+  "bell": {
+    "id": "ember_bridge_06",
+    "order": ["books","binding","maker"],
+    "start": "books",
+    "home": "maker",
+    "pattern": ["short","short","long"],
+    "caption": "两短一长",
+    "visual": "● ● ━",
+    "tones": {
+      "short": {"label":"短敲","shape":"dot","glyph":"●","duration_ms":220},
+      "long": {"label":"长敲","shape":"bar","glyph":"━","duration_ms":680}
+    },
+    "gap_ms": 180,
+    "timed_input": false,
+    "windows": {
+      "books": {
+        "name": "旧书摊",
+        "mark": "蓝白篷",
+        "x": 0.19,
+        "pipe": [
+          [0.5,0.75],
+          [0.4,0.5],
+          [0.19,0.5],
+          [0.19,0.29]
+        ],
+        "workshop": "左管拴着一角蓝白布。指节一碰，借书条就从缝里跳出来。",
+        "corridor": "左窗先亮，孩子举着汤勺当船桨，在篷布上划了一下。",
+        "answer": "响的是旧书摊。孩子应了一声，门边的两碗汤还没动。"
+      },
+      "binding": {
+        "name": "装订铺",
+        "mark": "红线轴",
+        "x": 0.5,
+        "pipe": [
+          [0.5,0.75],
+          [0.5,0.29]
+        ],
+        "workshop": "中管绕着一圈红线。线头一直垂到装订铺的裁纸刀边。",
+        "corridor": "中窗跟着亮，红线轴滚过窗台。祖母伸手接住它。",
+        "answer": "红线轴又滚了一圈。装订铺听见了，端汤的人还在等。"
+      },
+      "maker": {
+        "name": "修灯匠家",
+        "mark": "两只汤碗",
+        "x": 0.81,
+        "pipe": [
+          [0.5,0.75],
+          [0.6,0.5],
+          [0.81,0.5],
+          [0.81,0.29]
+        ],
+        "workshop": "右管还暖着。摸过两道短痕、一道长痕，管尾贴着盛汤的铜锅。",
+        "corridor": "最后是右窗。学徒端着碗，灯罩上闪过两个小圆和一道长光。",
+        "answer": "两碗汤旁的灯亮了。扣好接头，试音片从木板里翘起来。"
+      }
+    },
+    "feedback": {
+      "wrong_short": "这一拍要短。撤回这拍，再点一下短敲。",
+      "wrong_long": "这一拍要长。点一下长敲就好，不用按住。",
+      "ready": "两短，一长。铜管尽头，汤勺碰了一下碗沿。",
+      "empty": "短敲、长敲都只要点一下。想听几遍都行。",
+      "one": "第一点亮了，汤勺停在碗边。",
+      "two": "两点都亮了。还差最后一道长光。"
+    }
+  },
+  "pages": {
+    "soup": {
+      "id": "n2_soup",
+      "scene_key": "maker_door",
+      "title": "门缝里的葱花",
+      "camera": "从第一夜的两点灯光落到锅沿，隔一扇门并排看两个人。",
+      "lines": [
+        {
+          "id": "n2_soup_l01",
+          "speaker": "apprentice",
+          "expression": "朝门口侧耳",
+          "text": "第一碗又凉了。师傅，今天我把葱挑得可干净了。",
+          "motion": "门槛里面，一大一小两碗汤。学徒捧起大的，往炉边去。",
+          "pause_ms": 400
+        },
+        {
+          "id": "n2_soup_l02",
+          "speaker": "lamplighter",
+          "expression": "又急又好笑",
+          "text": "我就在这儿。第三回了，怎么每回都是卖书的答我？",
+          "motion": "贴着门敲两下。远处左窗亮起来，这扇门里却一片安静。",
+          "pause_ms": 650,
+          "cue": {
+            "at_ms": [180,460],
+            "caption": "笃，笃。",
+            "visual": "左窗亮两点，门闩不动。"
+          }
+        },
+        {
+          "id": "n2_soup_l03",
+          "speaker": "lamplighter",
+          "expression": "把长音比给你看",
+          "text": "上次给人修灯回来晚了，他教我敲两短一长。你看，连隔壁卖书的都学会了。",
+          "motion": "在掌心点两下，指腹慢慢拉出一道线。",
+          "pause_ms": 850
+        },
+        {
+          "id": "n2_soup_l04",
+          "speaker": "apprentice",
+          "expression": "隔门轻声",
+          "text": "我应过的。是不是又该热一回了？",
+          "motion": "右窗里，汤勺在铜管上碰了两下。这回亮的是装订铺。",
+          "pause_ms": 400
+        }
+      ],
+      "actions": [
+        {"action":"follow","label":"顺着灯找声音","to":"paths"}
+      ],
+      "skip_to": "paths"
+    },
+    "paths": {
+      "id": "n2_paths",
+      "scene_key": "bridge",
+      "title": "谁替你应了门",
+      "camera": "横移到余烬工坊桥头，保留三扇远窗和一只圆接头。",
+      "lines": [
+        {"id":"n2_paths_l01","speaker":"narrator","expression":"静观","text":"三根铜管从桥板底下穿过。管上有记号，水里有三扇灯火的倒影。","pause_ms":540}
+      ],
+      "actions": [
+        {"action":"workshop","label":"沿工坊摸铜管","to":"trace"},
+        {"action":"corridor","label":"从长廊看窗灯","to":"trace"}
+      ]
+    },
+    "trace": {
+      "id": "n2_trace",
+      "scene_key": "bridge",
+      "title": "三家人的灯",
+      "camera": "工坊侧沿管线走，长廊侧顺着灯看。标记和窗名同时显示。",
+      "lines": [
+        {"id":"n2_trace_l01","speaker":"$fighter","expression":"低声辨认","text":"咱们找那两碗汤。谁家的灯闪了两短一长？","pause_ms":400}
+      ],
+      "actions": [
+        {"action":"look","label":"逐根查看或逐窗查看","to":"trace"},
+        {"action":"scan","label":"依次看三家","to":"trace"},
+        {"action":"joint","label":"到桥头转接头","to":"joint"},
+        {"action":"paths","label":"换条路看看","to":"paths"}
+      ],
+      "args": {
+        "look": ["books","binding","maker"]
+      }
+    },
+    "joint": {
+      "id": "n2_joint",
+      "scene_key": "bridge",
+      "title": "接回这扇门",
+      "camera": "压低镜头，接头、去向和窗灯同屏。",
+      "lines": [
+        {"id":"n2_joint_l01","speaker":"narrator","expression":"静观","text":"接头只够扣住一根管子。拧到谁家，谁家窗下的铜扣就微微一抬。","pause_ms":540}
+      ],
+      "actions": [
+        {"action":"left","label":"往左转","to":"joint"},
+        {"action":"right","label":"往右转","to":"joint"},
+        {
+          "action": "connect",
+          "label": "试接门铃",
+          "to": "wrong",
+          "when": {"connected":false}
+        },
+        {
+          "action": "connect",
+          "label": "试接门铃",
+          "to": "score",
+          "when": {"connected":true}
+        },
+        {"action":"paths","label":"再去辨管","to":"paths"}
+      ]
+    },
+    "wrong": {
+      "id": "n2_wrong",
+      "scene_key": "bridge",
+      "title": "门那边是谁",
+      "camera": "留在亮错的窗上，接头可往两边转。",
+      "lines": [
+        {"id":"n2_wrong_l01","speaker":"lamplighter","expression":"收回手","text":"听，回声从街对面绕过来了。再转一格试试？","pause_ms":400}
+      ],
+      "actions": [
+        {"action":"left","label":"往左转","to":"joint"},
+        {"action":"right","label":"往右转","to":"joint"},
+        {"action":"paths","label":"再去辨管","to":"paths"}
+      ]
+    },
+    "score": {
+      "id": "n2_score",
+      "scene_key": "test_plate",
+      "title": "门边试音片",
+      "camera": "上排是约定，下排是刚点的拍子。亮点、长条与文字同时保留。",
+      "lines": [
+        {"id":"n2_score_l01","speaker":"lamplighter","expression":"轻轻托住铜片","text":"慢慢来。你指给我看，我照着敲。","pause_ms":400}
+      ],
+      "actions": [
+        {
+          "action": "short",
+          "label": "短敲",
+          "to": "score",
+          "when": {"can_tap":true}
+        },
+        {
+          "action": "long",
+          "label": "长敲",
+          "to": "score",
+          "when": {"can_tap":true}
+        },
+        {
+          "action": "undo",
+          "label": "撤回一拍",
+          "to": "score",
+          "when": {"has_beats":true}
+        },
+        {
+          "action": "retry",
+          "label": "重新试音",
+          "to": "score",
+          "when": {"has_beats":true}
+        },
+        {"action":"replay","label":"重播约定","to":"score"},
+        {
+          "action": "ring",
+          "label": "请师傅敲门",
+          "to": "response",
+          "when": {"pattern_ok":true}
+        }
+      ]
+    },
+    "response": {
+      "id": "n2_response",
+      "scene_key": "maker_door",
+      "title": "没落下的第三声",
+      "camera": "从试音片跟到门前，师傅抬手时镜头停住。",
+      "lines": [
+        {"id":"n2_response_l01","speaker":"narrator","expression":"静观","text":"师傅挎起工具袋，走过桥，停在门槛那道旧凹痕前。","motion":"暖光从门缝里挤出来。","pause_ms":800},
+        {
+          "id": "n2_response_l02",
+          "speaker": "narrator",
+          "expression": "屏息",
+          "text": "笃。笃。两声都从屋里传出来。",
+          "motion": "右窗依次亮两个小圆，师傅的手抬到一半。",
+          "pause_ms": 950,
+          "cue": {
+            "at_ms": [150,560],
+            "caption": "屋里回敲两下。",
+            "visual": "● ●"
+          }
+        },
+        {
+          "id": "n2_response_l03",
+          "speaker": "apprentice",
+          "expression": "一把拉开门",
+          "text": "师傅，快进来！第三下留着，替我敲一敲锅底。",
+          "motion": "手还没碰上门板，门就开了。学徒把热碗往师傅掌心里一塞。",
+          "pause_ms": 1040
+        },
+        {"id":"n2_response_l04","speaker":"lamplighter","expression":"捧住碗","text":"好。你先把自己那碗，趁热喝了。","pause_ms":400}
+      ],
+      "actions": [
+        {"action":"bridge","label":"回桥头","to":"fork"}
+      ],
+      "skip_to": "fork"
+    },
+    "shortcut": {
+      "id": "n2_shortcut",
+      "scene_key": "bridge",
+      "title": "不用再敲的门",
+      "camera": "沿已接通的右管扫到敞开的门，直接回桥。",
+      "lines": [
+        {"id":"n2_shortcut_l01","speaker":"narrator","expression":"静观","text":"铜扣还扣在两碗汤那一头。门开着，桥边的路也还在。","pause_ms":540}
+      ],
+      "actions": [
+        {"action":"bridge","label":"看桥上的路","to":"fork"}
+      ]
+    },
+    "fork": {
+      "id": "n2_fork",
+      "scene_key": "bridge",
+      "title": "同一座桥的两边",
+      "camera": "内门的炭火与外沿的绞盘同时入画。",
+      "lines": [
+        {"id":"n2_fork_l01","speaker":"narrator","expression":"静观","text":"灯罩卡在桥的另一头。内门有人守着，外侧绞盘上绕着放桥的绳子。","pause_ms":540}
+      ],
+      "actions": [
+        {"action":"inner","label":"走内门，挑战余烬守书者","to":"inner"},
+        {"action":"outer","label":"放下外桥，绕过内门","to":"outer"}
+      ]
+    },
+    "inner": {
+      "id": "n2_inner",
+      "scene_key": "inner_gate",
+      "title": "内门的火",
+      "camera": "只交出战者和遭遇键，等待宿主报告本趟结果。",
+      "lines": [
+        {"id":"n2_inner_l01","speaker":"$fighter","expression":"稳住脚步","text":"守书者交给我。你们当心脚下的火星。","pause_ms":400}
+      ],
+      "actions": [],
+      "encounter": "ember_keeper",
+      "combat_id": "ember_keeper"
+    },
+    "outer": {
+      "id": "n2_outer",
+      "scene_key": "outer_bridge",
+      "title": "放桥的人",
+      "camera": "绞盘松开，木桥落在两道窗影之间。",
+      "lines": [
+        {"id":"n2_outer_l01","speaker":"narrator","expression":"静观","text":"桥板一块一块铺到对岸。最后一块落稳时，桥头的灯罩轻轻晃了晃。","pause_ms":540}
+      ],
+      "actions": [
+        {
+          "action": "pass",
+          "label": "拾起灯罩",
+          "to": "letter",
+          "when": {"archived":false}
+        },
+        {
+          "action": "pass",
+          "label": "从外桥上楼",
+          "to": "repeat",
+          "when": {"archived":true}
+        }
+      ]
+    },
+    "letter": {
+      "id": "n2_letter",
+      "scene_key": "bridge_lamp",
+      "title": "你写给自己的委托",
+      "camera": "斜光越过纸背的三个针孔，沿墨影移向街上。",
+      "lines": [
+        {
+          "id": "n2_letter_l01",
+          "speaker": "$fighter",
+          "expression": "捏住纸角",
+          "text": "这张单子怎么缝进灯罩里了？这三个针眼的间距……跟孩子垫在公簿底下的回执一模一样。",
+          "motion": "把纸摊在灯下，三枚针孔投在桌沿。",
+          "pause_ms": 400
+        },
+        {
+          "id": "n2_letter_l02",
+          "speaker": "order",
+          "expression": "熟悉的笔迹",
+          "text": "钟响以前，把我的名字从公簿划掉。别漏了你们手里那两本。",
+          "motion": "把第一张回执垫在纸背，三个针孔透出三点光。署名末笔拐了个熟悉的弯。",
+          "pause_ms": 850
+        },
+        {
+          "id": "n2_letter_l03",
+          "speaker": "narrator",
+          "expression": "静观",
+          "text": "墨线的影子顺纸纹分成三股，爬上三扇窗。钟楼上的黑影攀住其中一道，一寸一寸往下走。",
+          "motion": "三窗依次忽明忽暗。",
+          "pause_ms": 860
+        }
+      ],
+      "actions": [
+        {"action":"cover","label":"用手遮住署名","to":"covered"},
+        {"action":"fold","label":"合簿整备","to":"folded"}
+      ],
+      "shadows": "moving"
+    },
+    "covered": {
+      "id": "n2_covered",
+      "scene_key": "bridge_lamp",
+      "title": "手掌下的名字",
+      "camera": "从手背摇向三扇窗，钟兽的爪子悬在窗沿。",
+      "lines": [
+        {"id":"n2_covered_l01","speaker":"narrator","expression":"静观","text":"掌心刚盖住最后一笔，三道影子一齐停住了。","motion":"旧书摊、装订铺和那两只汤碗同时静止。","pause_ms":540},
+        {"id":"n2_covered_l02","speaker":"$left","expression":"迟疑","text":"那回来以后，我拿什么认你？","motion":"手抬到一半，没去碰纸。","pause_ms":830},
+        {"id":"n2_covered_l03","speaker":"$signer","expression":"看向门里","text":"你先把汤给他热上。","motion":"掀起吸墨纸。透过薄纸，还看得见那两碗汤冒的热气。","pause_ms":900}
+      ],
+      "actions": [
+        {"action":"release","label":"松开手，再看一次","to":"letter"},
+        {"action":"spread","label":"请同伴摊开值班簿","to":"align"},
+        {"action":"fold","label":"先合簿整备","to":"folded"}
+      ],
+      "shadows": "still"
+    },
+    "folded": {
+      "id": "n2_folded",
+      "scene_key": "bridge_lamp",
+      "title": "把纸夹好",
+      "camera": "灯罩扣回原处。合簿保留署名，允许在此整备和补齐簿册。",
+      "lines": [
+        {"id":"n2_folded_l01","speaker":"$right","expression":"把纸角折进封皮","text":"就夹在这一页。你想好了，再来掀。","pause_ms":400}
+      ],
+      "actions": [
+        {"action":"reopen","label":"重新摊开夜班单","to":"letter"}
+      ],
+      "shadows": "hidden"
+    },
+    "align": {
+      "id": "n2_align",
+      "scene_key": "bridge_lamp",
+      "title": "同一行字",
+      "camera": "正上方看三本摊开的簿子。公簿居中，金线贯穿三栏。",
+      "lines": [
+        {"id":"n2_align_l01","speaker":"$book_left","expression":"找出旧记号","text":"这一道是你签的。那晚没桌子，你垫着我的肩膀写。","pause_ms":400,"motion":"左侧同伴摊开值班簿。"},
+        {
+          "id": "n2_align_l02",
+          "speaker": "$book_right",
+          "expression": "用拇指压住书背",
+          "text": "我这本也是，最后一笔拐了个弯。咱们把它们挪到一条线上。",
+          "pause_ms": 400,
+          "motion": "右侧同伴摊开另一本，公簿夹在正中。"
+        }
+      ],
+      "actions": [
+        {
+          "action": "align",
+          "label": "对齐一本",
+          "to": "align",
+          "when": {"can_align":true}
+        },
+        {
+          "action": "undo",
+          "label": "撤回一本",
+          "to": "align",
+          "when": {"has_aligned":true}
+        },
+        {
+          "action": "preview",
+          "label": "铺上吸墨纸",
+          "to": "blotter",
+          "when": {"aligned":true}
+        },
+        {"action":"fold","label":"合簿整备","to":"folded"}
+      ],
+      "args": {
+        "align": ["$book_left","public","$book_right"]
+      },
+      "shadows": "still"
+    },
+    "blotter": {
+      "id": "n2_blotter",
+      "scene_key": "bridge_lamp",
+      "title": "最后一只手",
+      "camera": "镜头留在同一条金线和纸上还没落下的手。",
+      "lines": [
+        {
+          "id": "n2_blotter_l01",
+          "speaker": "narrator",
+          "expression": "静观",
+          "text": "三处墨迹透过薄纸，正好连成一笔。窗外还亮着三盏灯。",
+          "motion": "本趟出战者压平翘起的纸角。签名人的手停在纸上方，等玩家确认。",
+          "pause_ms": 720
+        }
+      ],
+      "actions": [
+        {
+          "action": "press",
+          "label": "压下吸墨纸",
+          "to": "ink",
+          "when": {"aligned":true}
+        },
+        {"action":"back","label":"先别压","to":"align"},
+        {"action":"fold","label":"合簿整备","to":"folded"}
+      ],
+      "shadows": "still"
+    },
+    "ink": {
+      "id": "n2_ink",
+      "scene_key": "bridge_lamp",
+      "title": "留在纸上的墨",
+      "camera": "先照铺纸的手，再照落下的手。墨线向中央收拢。",
+      "lines": [
+        {"id":"n2_ink_l01","speaker":"$signer","expression":"屏息","text":"好了。把纸揭起来吧。","motion":"签名人的掌心按下去，三道墨线从簿页里抽出来。","pause_ms":880},
+        {"id":"n2_ink_l02","speaker":"narrator","expression":"静观","text":"三扇窗不再闪了。笼住屋檐的黑影猛地退回塔里，蜷在钟盘下面。","motion":"两名同伴把值班簿合上。","pause_ms":730},
+        {"id":"n2_ink_l03","speaker":"$right","expression":"回头","text":"还认得。你看，我还认得你。","motion":"门里有人在喊你的名字，最后一个字被钟声盖住了。","pause_ms":1050}
+      ],
+      "actions": [
+        {"action":"look_up","label":"往钟楼看","to":"ready"}
+      ],
+      "shadows": "retreated",
+      "skip_to": "ready"
+    },
+    "ready": {
+      "id": "n2_ready",
+      "scene_key": "tower",
+      "title": "还差塔里的那一声",
+      "camera": "框住钟盘和通向塔顶的台阶。",
+      "lines": [
+        {"id":"n2_ready_l01","speaker":"narrator","expression":"静观","text":"钟兽找不到去街上的路，爪子还扣在钟盘上。门口的汤依旧热着。","pause_ms":540}
+      ],
+      "actions": [
+        {"action":"climb","label":"上钟楼","to":"tower"}
+      ]
+    },
+    "tower": {
+      "id": "n2_tower",
+      "scene_key": "tower",
+      "title": "钟盘下的黑影",
+      "camera": "本趟出战者上前。宿主接管钟兽战和常规书卷。",
+      "lines": [
+        {"id":"n2_tower_l01","speaker":"$fighter","expression":"握紧手里的东西","text":"我来。你们把灯照在钟盘上。","pause_ms":400}
+      ],
+      "actions": [],
+      "encounter": "clock_beast",
+      "combat_id": "page_beast"
+    },
+    "lost": {
+      "id": "n2_lost",
+      "scene_key": "lane",
+      "title": "灯还认得你",
+      "camera": "从此处的黑影淡回巷口。门边还有人等。",
+      "lines": [
+        {"id":"n2_lost_l01","speaker":"narrator","expression":"静观","text":"灯罩里的纸轻轻一翻。门口还给晚归的人留着一盏灯。","pause_ms":540}
+      ],
+      "actions": []
+    },
+    "repeat": {
+      "id": "n2_repeat",
+      "scene_key": "tower",
+      "title": "走已经走熟的路",
+      "camera": "保留捷径，去本趟的钟兽战。略过敲门、划名和首通回街。",
+      "lines": [
+        {"id":"n2_repeat_l01","speaker":"narrator","expression":"静观","text":"门一直开着。穿过桥洞，钟楼就在前面。","pause_ms":540}
+      ],
+      "actions": [],
+      "encounter": "clock_beast",
+      "combat_id": "page_beast"
+    },
+    "knock": {
+      "id": "n2_knock",
+      "scene_key": "maker_door",
+      "title": "第一次来的客人",
+      "camera": "与开门那一镜同机位。灯光下换成签名人的手。",
+      "lines": [
+        {
+          "id": "n2_knock_l01",
+          "speaker": "$signer",
+          "expression": "抬手，停住",
+          "text": "笃。笃。",
+          "motion": "第三下还没落，门先开了。",
+          "pause_ms": 1050,
+          "cue": {
+            "at_ms": [100,420],
+            "caption": "笃。笃。",
+            "visual": "两点光，门里伸出一只手。"
+          }
+        },
+        {
+          "id": "n2_knock_l02",
+          "speaker": "narrator",
+          "expression": "静观",
+          "text": "门槛边搁着两只碗，一大一小。都空了。碗底的两朵蓝花，今晚总算看清了。",
+          "motion": "沿碗边往上，学徒拿起一本干净的簿子。",
+          "pause_ms": 920
+        }
+      ],
+      "actions": [
+        {"action":"register","label":"接过登记簿","to":"register"}
+      ],
+      "skip_to": "square"
+    },
+    "register": {
+      "id": "n2_register",
+      "scene_key": "maker_door",
+      "title": "新客那一页",
+      "camera": "学徒把笔转了个向。镜头从出战者移回开局签名人。",
+      "lines": [
+        {
+          "id": "n2_register_l01",
+          "speaker": "apprentice",
+          "expression": "客气，带着笑",
+          "text": "头一回来吧？名字写这儿就行。",
+          "motion": "把登记簿递给当初签下整卷夜班单的人。",
+          "pause_ms": 1150
+        },
+        {
+          "id": "n2_register_l02",
+          "speaker": "narrator",
+          "expression": "静观",
+          "text": "学徒翻过昨晚的一页，给你指了一处全新的空格。",
+          "motion": "手指停在纸外。簿子没有多出一笔。",
+          "pause_ms": 920
+        }
+      ],
+      "actions": [
+        {"action":"lane","label":"回到长街","to":"space"}
+      ],
+      "skip_to": "square",
+      "recipient": "$signer"
+    },
+    "space": {
+      "id": "n2_space",
+      "scene_key": "lane",
+      "title": "中间那个位置",
+      "camera": "复用序幕同一块干砖和同一对脚位。两位同伴都没抬头。",
+      "lines": [
+        {"id":"n2_space_l01","speaker":"$left","expression":"低头挪箱子","text":"借过。你往那边一点。","motion":"向左挪半步。","pause_ms":400},
+        {"id":"n2_space_l02","speaker":"$right","expression":"看着绳结","text":"你的箱子也往那边一点。","motion":"向右挪半步。那块最干的青石砖又空了出来。","pause_ms":890},
+        {"id":"n2_space_l03","speaker":"narrator","expression":"静观","text":"他们把一条路让给了一个陌生人。","motion":"摇杆可随时停住。等玩家决定，镜头不催。","pause_ms":1060}
+      ],
+      "actions": [
+        {
+          "action": "stay",
+          "label": "停下看完",
+          "to": "outside",
+          "when": {"centered":false}
+        },
+        {
+          "action": "stand",
+          "label": "在中间站定",
+          "to": "inside",
+          "when": {"centered":true}
+        }
+      ],
+      "skip_to": "square",
+      "walk": true
+    },
+    "inside": {
+      "id": "n2_inside",
+      "scene_key": "lane",
+      "title": "两道水印",
+      "camera": "机位降到鞋尖。",
+      "lines": [
+        {"id":"n2_inside_l01","speaker":"narrator","expression":"静观","text":"你站进那半步空出来的位置。两道水印刚好合在鞋尖前。","pause_ms":540}
+      ],
+      "actions": [
+        {"action":"finish","label":"看完","to":"square"}
+      ]
+    },
+    "outside": {
+      "id": "n2_outside",
+      "scene_key": "lane",
+      "title": "空着的青石砖",
+      "camera": "给那块砖留一拍。",
+      "lines": [
+        {"id":"n2_outside_l01","speaker":"narrator","expression":"静观","text":"你没有再往前走。箱子已经搬过了街，空出来的那块砖，还是干的。","pause_ms":540}
+      ],
+      "actions": [
+        {"action":"finish","label":"看完","to":"square"}
+      ]
+    },
+    "square": {
+      "id": "n2_square",
+      "scene_key": "compass",
+      "title": "夜班归档",
+      "camera": "灯光沿地砖边缘回到罗盘，留出可自由转身的长街。",
+      "lines": [
+        {
+          "id": "n2_square_l01",
+          "speaker": "narrator",
+          "expression": "静观",
+          "text": "三扇窗都亮着。街坊叫不出你的名字，还是给你留了位置。",
+          "motion": "灯一盏盏亮稳。两位同伴已经把行李搁在一起。",
+          "pause_ms": 1300
+        }
+      ],
+      "actions": [
+        {
+          "action": "stall",
+          "label": "去旧书摊",
+          "to": "lamp",
+          "when": {"lamp_seen":false}
+        },
+        {
+          "action": "stall",
+          "label": "再看看那张纸条",
+          "to": "promise",
+          "when": {"lamp_seen":true}
+        },
+        {"action":"ribbon","label":"去街尾看看","to":"ribbon"},
+        {"action":"rest","label":"在这里停一晚","to":"exit"}
+      ]
+    },
+    "lamp": {
+      "id": "n2_lamp",
+      "scene_key": "stall",
+      "title": "灯往外挪了一寸",
+      "camera": "孩子推灯，纸条从灯底下露出来。",
+      "lines": [
+        {"id":"n2_lamp_l01","speaker":"note","expression":"歪歪扭扭","text":"留给讲故事的人","motion":"灯脚上的一小道划痕，正好压在那个「人」字上。","pause_ms":700}
+      ],
+      "actions": [
+        {"action":"read_note","label":"读一读纸条","to":"promise"},
+        {"action":"square","label":"先回街心","to":"square"}
+      ]
+    },
+    "promise": {
+      "id": "n2_promise",
+      "scene_key": "stall",
+      "title": "等人的孩子",
+      "camera": "停在灯下。此页不递交纸码头。",
+      "lines": [
+        {"id":"n2_promise_l01","speaker":"child","expression":"把灯芯挑亮","text":"我也不知道是谁。反正说好了，我在这儿等。","motion":"说完，孩子往凳子边挪了一点。","pause_ms":970}
+      ],
+      "actions": [
+        {"action":"square","label":"回街心","to":"square"},
+        {"action":"talk","label":"留在书摊","to":"exit"}
+      ],
+      "anchor": "stall"
+    },
+    "ribbon": {
+      "id": "n2_ribbon",
+      "scene_key": "binding",
+      "title": "还剩一根",
+      "camera": "只看装订铺外檐，不进入第三夜。",
+      "lines": [
+        {"id":"n2_ribbon_l01","speaker":"narrator","expression":"静观","text":"收摊的人领走了两根带子。檐下还剩一根，风把它吹到门外，又送了回去。","pause_ms":540},
+        {
+          "id": "n2_ribbon_l02",
+          "speaker": "binder",
+          "expression": "把带子绕在指尖",
+          "text": "怪了。剪的时候，我量过三回。",
+          "motion": "祖母把无人来领的带子挂回去，正好在两枚空钩中间。",
+          "pause_ms": 990
+        }
+      ],
+      "actions": [
+        {"action":"square","label":"回街心","to":"square"},
+        {"action":"rest","label":"在这里停一晚","to":"exit"}
+      ]
+    },
+    "exit": {
+      "id": "n2_exit",
+      "scene_key": "lane",
+      "title": "长街",
+      "camera": "把操作交回原处，不开启下一夜。",
+      "lines": [
+        {"id":"n2_exit_l01","speaker":"narrator","expression":"静观","text":"灯还亮着，想再站一会儿也好。","pause_ms":540}
+      ],
+      "actions": []
+    }
+  },
+  "night_order": {
+    "id": "night_order_07",
+    "registry": "public",
+    "positions": ["$book_left","public","$book_right"],
+    "offsets": [-23,15,28],
+    "align_to": 0,
+    "shadow_windows": ["books","binding","maker"],
+    "hands": {"flattened_by":"$fighter","pressed_by":"$signer"},
+    "missing": "还缺值班簿。先合簿整备，三本都在时再来。",
+    "ready": "三栏都落在金线上。最后一步，等原来签名的那只手。",
+    "confirm": "这一下会把三本上的同一个名字一起吸走。要压下去吗？",
+    "preview": {"flatten":"把纸角压平","press":"在自己的署名上落手","same":"自己铺纸，自己落手。","apart":"同伴把纸铺平，轮到当初签名的人落手。"}
+  },
+  "settlement": {
+    "source": "由宿主提供已成功提交的同趟证据。$ 开头的值是对应字段，逐项严格匹配。通关不要求答对，支线和纸码头不在判定中。",
+    "required": {
+      "run": {
+        "trip_id": "$trip_id",
+        "starter_id": "$signer",
+        "fighter_id": "$fighter",
+        "difficulty": "hard",
+        "first_clear": true,
+        "previous_hard_clears": 0,
+        "quick": false
+      },
+      "order": {
+        "id": "night_order_07",
+        "trip_id": "$trip_id",
+        "starter_id": "$signer",
+        "fighter_id": "$fighter",
+        "opened": true,
+        "prepared": true,
+        "pressed_by": "$signer",
+        "flattened_by": "$fighter",
+        "saved": true
+      },
+      "boss": {"trip_id":"$trip_id","fighter_id":"$fighter","boss_id":"clock_beast","won":true,"victory_id":"$victory_id"},
+      "exam": {
+        "trip_id": "$trip_id",
+        "victory_id": "$victory_id",
+        "exam_id": "$exam_id",
+        "kind": "regular",
+        "official": true,
+        "total": 3,
+        "answered": 3,
+        "correct": "$correct",
+        "submitted": true,
+        "saved": true
+      },
+      "archive": {
+        "trip_id": "$trip_id",
+        "starter_id": "$signer",
+        "fighter_id": "$fighter",
+        "first_hard_trip_id": "$trip_id",
+        "victory_id": "$victory_id",
+        "exam_id": "$exam_id",
+        "hard_archived": true,
+        "saved": true
+      }
+    },
+    "bindings": {
+      "trip_id": "当前困难趟号",
+      "signer": "开局签名人",
+      "fighter": "本趟出战者",
+      "victory_id": "boss.victory_id",
+      "exam_id": "exam.exam_id",
+      "correct": "exam.correct，0 至 3 的整数"
+    }
+  },
+  "epilogue": {
+    "id": "first_guest_08",
+    "entry": "knock",
+    "title": "第一次来的客人",
+    "guest": "$signer",
+    "fighter": "$fighter",
+    "walk": {
+      "start": [0.5,0.85],
+      "target": [0.5,0.66],
+      "radius": 0.045,
+      "left": [
+        [0.44,0.68],
+        [0.34,0.66]
+      ],
+      "right": [
+        [0.56,0.68],
+        [0.66,0.66]
+      ]
+    },
+    "paper": "留给讲故事的人",
+    "signature": "只拍到递簿，不在登记簿上落笔。"
+  },
+  "stages": ["unopened","opened","prepared","forgotten"],
+  "npcs": [
+    {
+      "id": "n2_npc_lamplighter",
+      "name": "修灯匠",
+      "speaker": "lamplighter",
+      "scene_key": "maker_door",
+      "trigger": "talk",
+      "optional": true,
+      "variants": [
+        {
+          "id": "n2_npc_lamplighter_unopened",
+          "title": "摸错了门",
+          "when": {"stage":"unopened"},
+          "lines": [
+            {"id":"n2_npc_lamplighter_unopened_l01","speaker":"lamplighter","expression":"竖耳","text":"我一敲，左边就问我要借什么书。","pause_ms":400},
+            {
+              "id": "n2_npc_lamplighter_unopened_l02",
+              "speaker": "lamplighter",
+              "expression": "竖耳",
+              "text": "刚才换了只手。好嘛，这回人家问我要订几册。",
+              "motion": "他把两只手都塞进口袋。",
+              "pause_ms": 400
+            }
+          ]
+        },
+        {
+          "id": "n2_npc_lamplighter_opened",
+          "title": "烫手",
+          "when": {"stage":"opened"},
+          "lines": [
+            {"id":"n2_npc_lamplighter_opened_l01","speaker":"lamplighter","expression":"如释重负","text":"回来的路上我还想，今儿非得说说他。","pause_ms":400},
+            {
+              "id": "n2_npc_lamplighter_opened_l02",
+              "speaker": "lamplighter",
+              "expression": "如释重负",
+              "text": "这么烫一碗汤，他一个人，端着等了多久啊。",
+              "motion": "趁学徒转过身，悄悄替他把小碗换到炉边。",
+              "pause_ms": 400
+            }
+          ]
+        },
+        {
+          "id": "n2_npc_lamplighter_prepared",
+          "title": "照不到的地方",
+          "when": {"stage":"prepared"},
+          "lines": [
+            {"id":"n2_npc_lamplighter_prepared_l01","speaker":"lamplighter","expression":"欲言又止","text":"守灯人，您手上有墨。给，这块布是干净的。","pause_ms":400},
+            {
+              "id": "n2_npc_lamplighter_prepared_l02",
+              "speaker": "lamplighter",
+              "expression": "欲言又止",
+              "text": "奇怪，刚才那团东西明明爬到了屋檐底下。",
+              "motion": "把灯举过头，墙上只剩两个人的影子。",
+              "pause_ms": 400
+            }
+          ]
+        },
+        {
+          "id": "n2_npc_lamplighter_forgotten",
+          "title": "借灯的客人",
+          "when": {"stage":"forgotten"},
+          "lines": [
+            {"id":"n2_npc_lamplighter_forgotten_l01","speaker":"lamplighter","expression":"客气","text":"客人，夜里上桥，借您一盏。","pause_ms":400},
+            {
+              "id": "n2_npc_lamplighter_forgotten_l02",
+              "speaker": "lamplighter",
+              "expression": "客气",
+              "text": "还灯？哪天经过，搁门边就好。我们一直有人等门。",
+              "motion": "递灯时特意把提环上那道毛刺偏到外边。",
+              "pause_ms": 400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n2_npc_apprentice",
+      "name": "学徒",
+      "speaker": "apprentice",
+      "scene_key": "maker_window",
+      "trigger": "talk",
+      "optional": true,
+      "variants": [
+        {
+          "id": "n2_npc_apprentice_unopened",
+          "title": "锅里少了半寸",
+          "when": {"stage":"unopened"},
+          "lines": [
+            {"id":"n2_npc_apprentice_unopened_l01","speaker":"apprentice","expression":"小声嘀咕","text":"听见门铃，我就答两下。答了三回，他怎么还不进来？","pause_ms":400},
+            {
+              "id": "n2_npc_apprentice_unopened_l02",
+              "speaker": "apprentice",
+              "expression": "小声嘀咕",
+              "text": "再热一回，汤可就要变成菜啦。",
+              "motion": "在锅沿上比出原先的水位。",
+              "pause_ms": 400
+            }
+          ]
+        },
+        {
+          "id": "n2_npc_apprentice_opened",
+          "title": "怕他嫌咸",
+          "when": {"stage":"opened"},
+          "lines": [
+            {"id":"n2_npc_apprentice_opened_l01","speaker":"apprentice","expression":"憋着笑","text":"我一开门，他就问还有没有第二碗。","pause_ms":400},
+            {
+              "id": "n2_npc_apprentice_opened_l02",
+              "speaker": "apprentice",
+              "expression": "憋着笑",
+              "text": "我把锅里最后一点儿盛给他了。他呀，又给我倒回来一半。",
+              "motion": "悄悄把自己那只小碗往师傅旁边挪。",
+              "pause_ms": 400
+            }
+          ]
+        },
+        {
+          "id": "n2_npc_apprentice_prepared",
+          "title": "第三副筷子",
+          "when": {"stage":"prepared"},
+          "lines": [
+            {"id":"n2_npc_apprentice_prepared_l01","speaker":"apprentice","expression":"热切","text":"守灯人，等你下来，也来喝一点吧。","pause_ms":400},
+            {
+              "id": "n2_npc_apprentice_prepared_l02",
+              "speaker": "apprentice",
+              "expression": "热切",
+              "text": "第三副筷子我拿出来了。别叫我再收回去。",
+              "motion": "把筷子搁在两只碗中间。",
+              "pause_ms": 400
+            }
+          ]
+        },
+        {
+          "id": "n2_npc_apprentice_forgotten",
+          "title": "多出的筷子",
+          "when": {"stage":"forgotten"},
+          "lines": [
+            {"id":"n2_npc_apprentice_forgotten_l01","speaker":"apprentice","expression":"纳闷","text":"您要找人？我这儿就我师傅和我。","pause_ms":400},
+            {
+              "id": "n2_npc_apprentice_forgotten_l02",
+              "speaker": "apprentice",
+              "expression": "纳闷",
+              "text": "两个人……咦，怎么洗了三双筷子？",
+              "motion": "他数了一遍，还是把第三双摆回中间。",
+              "pause_ms": 400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n2_npc_seller",
+      "name": "旧书摊摊主",
+      "speaker": "seller",
+      "scene_key": "stall",
+      "trigger": "talk",
+      "optional": true,
+      "variants": [
+        {
+          "id": "n2_npc_seller_unopened",
+          "title": "应门的人",
+          "when": {"stage":"unopened"},
+          "lines": [
+            {"id":"n2_npc_seller_unopened_l01","speaker":"seller","expression":"忍笑","text":"那两短一长我早就会了。敲门的今天却不肯进来。","pause_ms":400},
+            {
+              "id": "n2_npc_seller_unopened_l02",
+              "speaker": "seller",
+              "expression": "忍笑",
+              "text": "想了半天，他敲的是自家的门。你去看看我篷底下那根铜管。",
+              "motion": "蓝白布条跟着铃声抖了抖。",
+              "pause_ms": 400
+            }
+          ]
+        },
+        {
+          "id": "n2_npc_seller_opened",
+          "title": "没铃铛的生意",
+          "when": {"stage":"opened"},
+          "lines": [
+            {"id":"n2_npc_seller_opened_l01","speaker":"seller","expression":"掀开篷角","text":"终于消停啦。那边开门，我这儿也能好好听人念书了。","pause_ms":400},
+            {
+              "id": "n2_npc_seller_opened_l02",
+              "speaker": "seller",
+              "expression": "掀开篷角",
+              "text": "你慢点走，水洼里还有三户人家的灯。",
+              "motion": "往街面上泼了半瓢水，倒影散开又聚拢。",
+              "pause_ms": 400
+            }
+          ]
+        },
+        {
+          "id": "n2_npc_seller_prepared",
+          "title": "借书条的背面",
+          "when": {"stage":"prepared"},
+          "lines": [
+            {"id":"n2_npc_seller_prepared_l01","speaker":"seller","expression":"皱眉","text":"守灯人，纸薄，经不起这么压。","pause_ms":400},
+            {
+              "id": "n2_npc_seller_prepared_l02",
+              "speaker": "seller",
+              "expression": "皱眉",
+              "text": "先搁我这儿晾晾？等你从钟楼下来，就不会粘到袖子上了。",
+              "motion": "手掌停在吸墨纸上方，没有掀开。",
+              "pause_ms": 400
+            }
+          ]
+        },
+        {
+          "id": "n2_npc_seller_forgotten",
+          "title": "空出的小凳子",
+          "when": {"stage":"forgotten"},
+          "lines": [
+            {"id":"n2_npc_seller_forgotten_l01","speaker":"seller","expression":"招呼新客","text":"想翻翻书吗？最里面那张凳子空着。","pause_ms":400},
+            {
+              "id": "n2_npc_seller_forgotten_l02",
+              "speaker": "seller",
+              "expression": "招呼新客",
+              "text": "谁坐过？记不清啦。横竖摆摊第一件事就是搬它出来。",
+              "motion": "凳脚刚好卡在一条磨白的砖缝里。",
+              "pause_ms": 400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n2_npc_keeper",
+      "name": "老馆员",
+      "speaker": "keeper",
+      "scene_key": "porch",
+      "trigger": "talk",
+      "optional": true,
+      "variants": [
+        {
+          "id": "n2_npc_keeper_unopened",
+          "title": "三张收条",
+          "when": {"stage":"unopened"},
+          "lines": [
+            {"id":"n2_npc_keeper_unopened_l01","speaker":"keeper","expression":"举到灯下","text":"昨儿孩子问我，三张回执，为什么只写一个名字。","pause_ms":400},
+            {
+              "id": "n2_npc_keeper_unopened_l02",
+              "speaker": "keeper",
+              "expression": "举到灯下",
+              "text": "我说好找。跑一趟，只消问一个人。",
+              "motion": "伸手指向公簿的第一行。",
+              "pause_ms": 400
+            }
+          ]
+        },
+        {
+          "id": "n2_npc_keeper_opened",
+          "title": "灯罩的针脚",
+          "when": {"stage":"opened"},
+          "lines": [
+            {"id":"n2_npc_keeper_opened_l01","speaker":"keeper","expression":"眯起眼睛","text":"灯罩里那张纸，针脚有点眼熟。","pause_ms":400},
+            {
+              "id": "n2_npc_keeper_opened_l02",
+              "speaker": "keeper",
+              "expression": "眯起眼睛",
+              "text": "把昨晚的底联往灯下一比，你就知道了。记着，只看针眼就够了。",
+              "motion": "抽出一张空白回执，在三处各点一下。",
+              "pause_ms": 400
+            }
+          ]
+        },
+        {
+          "id": "n2_npc_keeper_prepared",
+          "title": "还叫得出你",
+          "when": {"stage":"prepared"},
+          "lines": [
+            {"id":"n2_npc_keeper_prepared_l01","speaker":"keeper","expression":"认真","text":"守灯人。","pause_ms":400},
+            {
+              "id": "n2_npc_keeper_prepared_l02",
+              "speaker": "keeper",
+              "expression": "认真",
+              "text": "我再念一遍。守灯人。你先去，我在这儿替你看着灯。",
+              "motion": "把手掌留在那一行空白上。",
+              "pause_ms": 400
+            }
+          ]
+        },
+        {
+          "id": "n2_npc_keeper_forgotten",
+          "title": "无名的值班簿",
+          "when": {"stage":"forgotten"},
+          "lines": [
+            {"id":"n2_npc_keeper_forgotten_l01","speaker":"keeper","expression":"歉意","text":"劳您久等。昨晚有人送回三本簿子，我还没找到经手的那位。","pause_ms":400},
+            {
+              "id": "n2_npc_keeper_forgotten_l02",
+              "speaker": "keeper",
+              "expression": "歉意",
+              "text": "您也来帮忙的？那我给您留把椅子。",
+              "motion": "他从桌下抽出一把刚好合身的旧椅子。",
+              "pause_ms": 400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n2_npc_child",
+      "name": "孩子",
+      "speaker": "child",
+      "scene_key": "stall",
+      "trigger": "talk",
+      "optional": true,
+      "variants": [
+        {
+          "id": "n2_npc_child_unopened",
+          "title": "敲给谁听",
+          "when": {"stage":"unopened"},
+          "lines": [
+            {"id":"n2_npc_child_unopened_l01","speaker":"child","expression":"着急","text":"我敲过两下，说这里没有他师傅。","pause_ms":400},
+            {
+              "id": "n2_npc_child_unopened_l02",
+              "speaker": "child",
+              "expression": "着急",
+              "text": "结果卖书的大叔又回了我两下。你说，那边到底谁在听？",
+              "motion": "把汤勺贴在耳朵边。",
+              "pause_ms": 400
+            }
+          ]
+        },
+        {
+          "id": "n2_npc_child_opened",
+          "title": "开门以后",
+          "when": {"stage":"opened"},
+          "lines": [
+            {"id":"n2_npc_child_opened_l01","speaker":"child","expression":"高兴","text":"门开的时候，那边的灯在水里晃了一大圈。","pause_ms":400},
+            {
+              "id": "n2_npc_child_opened_l02",
+              "speaker": "child",
+              "expression": "高兴",
+              "text": "我想给小鲸也画扇门。门得往外开，不然海水全进去啦。",
+              "motion": "把纸角试着折了两回。",
+              "pause_ms": 400
+            }
+          ]
+        },
+        {
+          "id": "n2_npc_child_prepared",
+          "title": "等你讲完",
+          "when": {"stage":"prepared"},
+          "lines": [
+            {"id":"n2_npc_child_prepared_l01","speaker":"child","expression":"把手拢起来","text":"等你回来了，我给你讲下一段。","pause_ms":400},
+            {
+              "id": "n2_npc_child_prepared_l02",
+              "speaker": "child",
+              "expression": "把手拢起来",
+              "text": "你也答应我一件事。要是我忘了讲到哪儿，你得接住。",
+              "motion": "他把最短的一支铅笔压到灯脚下。",
+              "pause_ms": 400
+            }
+          ]
+        },
+        {
+          "id": "n2_npc_child_forgotten",
+          "title": "请别碰倒灯",
+          "when": {"stage":"forgotten"},
+          "lines": [
+            {"id":"n2_npc_child_forgotten_l01","speaker":"child","expression":"护着纸角","text":"客人，这边的灯得留着。","pause_ms":400},
+            {
+              "id": "n2_npc_child_forgotten_l02",
+              "speaker": "child",
+              "expression": "护着纸角",
+              "text": "可以在旁边坐。别挡住那个字，他走过来要看的。",
+              "motion": "把凳子朝客人推近了半步。",
+              "pause_ms": 400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n2_npc_binder",
+      "name": "装订铺祖母",
+      "speaker": "binder",
+      "scene_key": "binding",
+      "trigger": "talk",
+      "optional": true,
+      "variants": [
+        {
+          "id": "n2_npc_binder_unopened",
+          "title": "夜里的线轴",
+          "when": {"stage":"unopened"},
+          "lines": [
+            {"id":"n2_npc_binder_unopened_l01","speaker":"binder","expression":"举起一团红线","text":"线轴响了三回，来取书的人连个影子也没有。","pause_ms":400},
+            {
+              "id": "n2_npc_binder_unopened_l02",
+              "speaker": "binder",
+              "expression": "举起一团红线",
+              "text": "那根缠红线的铜管接的是我家。要喝汤，再往旁边找。",
+              "motion": "把线头在铜扣上绕了一圈。",
+              "pause_ms": 400
+            }
+          ]
+        },
+        {
+          "id": "n2_npc_binder_opened",
+          "title": "灯影比线长",
+          "when": {"stage":"opened"},
+          "lines": [
+            {"id":"n2_npc_binder_opened_l01","speaker":"binder","expression":"打量门口","text":"今儿收工得迟，街上的影子都长进铺子里了。","pause_ms":400},
+            {
+              "id": "n2_npc_binder_opened_l02",
+              "speaker": "binder",
+              "expression": "打量门口",
+              "text": "有一道影子还会拐弯。我收回线，它倒往前走。",
+              "motion": "把剪子搁在影子前，没剪下去。",
+              "pause_ms": 400
+            }
+          ]
+        },
+        {
+          "id": "n2_npc_binder_prepared",
+          "title": "一拃",
+          "when": {"stage":"prepared"},
+          "lines": [
+            {"id":"n2_npc_binder_prepared_l01","speaker":"binder","expression":"专注","text":"守灯人，把手伸来。我量一拃就好。","pause_ms":400},
+            {
+              "id": "n2_npc_binder_prepared_l02",
+              "speaker": "binder",
+              "expression": "专注",
+              "text": "行了。趁还认得这双手，我把尺寸留下。",
+              "motion": "她把一小段带子藏进袖口。",
+              "pause_ms": 400
+            }
+          ]
+        },
+        {
+          "id": "n2_npc_binder_forgotten",
+          "title": "没人认领",
+          "when": {"stage":"forgotten"},
+          "lines": [
+            {"id":"n2_npc_binder_forgotten_l01","speaker":"binder","expression":"轻声","text":"两根有主的已经领走了。","pause_ms":400},
+            {
+              "id": "n2_npc_binder_forgotten_l02",
+              "speaker": "binder",
+              "expression": "轻声",
+              "text": "余下这根先挂着。说不定那个人的手，比我记得牢。",
+              "motion": "她抚平带子上弯着的一小截折痕。",
+              "pause_ms": 400
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "world_events": [
+    {
+      "id": "n2_detail_frost",
+      "scene_key": "bridge",
+      "anchor": "rail",
+      "trigger": "inspect",
+      "title": "三截水珠",
+      "optional": true,
+      "when": {"stage":"unopened"},
+      "lines": [
+        {"id":"n2_detail_frost_l01","speaker":"narrator","expression":"静观","text":"左管挂一滴雨，中管沾着红绒，右管上的水珠刚落下就化成白气。","pause_ms":540}
+      ]
+    },
+    {
+      "id": "n2_detail_spoon",
+      "scene_key": "maker_window",
+      "anchor": "sill",
+      "trigger": "inspect",
+      "title": "短柄汤勺",
+      "optional": true,
+      "when": {"stage":"unopened"},
+      "lines": [
+        {"id":"n2_detail_spoon_l01","speaker":"narrator","expression":"静观","text":"窗台上有三处浅印。两处像勺柄点的，第三处拖出去老长。","pause_ms":540}
+      ]
+    },
+    {
+      "id": "n2_detail_heat",
+      "scene_key": "maker_door",
+      "anchor": "bowls",
+      "trigger": "inspect",
+      "title": "大小碗",
+      "optional": true,
+      "when": {"stage":"opened"},
+      "lines": [
+        {"id":"n2_detail_heat_l01","speaker":"narrator","expression":"静观","text":"大的那只还在冒热气。小的碗底露出半朵蓝花，另一半藏在汤里。","pause_ms":540}
+      ]
+    },
+    {
+      "id": "n2_detail_glass",
+      "scene_key": "porch",
+      "anchor": "glass",
+      "trigger": "inspect",
+      "title": "没跟上的影子",
+      "optional": true,
+      "when": {"stage":"opened"},
+      "lines": [
+        {"id":"n2_detail_glass_l01","speaker":"narrator","expression":"静观","text":"手指划过灯罩，三道影子迟了一瞬才追上来。最细的那道，指向钟楼。","pause_ms":540}
+      ]
+    },
+    {
+      "id": "n2_detail_ink_lint",
+      "scene_key": "bridge",
+      "anchor": "rail",
+      "trigger": "inspect",
+      "title": "纸边",
+      "optional": true,
+      "when": {"stage":"prepared"},
+      "lines": [
+        {"id":"n2_detail_ink_lint_l01","speaker":"narrator","expression":"静观","text":"吸墨纸的边缘有三根细绒。捻在指尖，全是同一种蓝。","pause_ms":540}
+      ]
+    },
+    {
+      "id": "n2_detail_steam",
+      "scene_key": "maker_window",
+      "anchor": "sill",
+      "trigger": "inspect",
+      "title": "写在雾上",
+      "optional": true,
+      "when": {"stage":"prepared"},
+      "lines": [
+        {"id":"n2_detail_steam_l01","speaker":"narrator","expression":"静观","text":"学徒隔着窗雾写了个「等」。最后一笔的水珠，正慢慢往下淌。","pause_ms":540}
+      ]
+    },
+    {
+      "id": "n2_detail_ground",
+      "scene_key": "lane",
+      "anchor": "brick",
+      "trigger": "inspect",
+      "title": "搬空的街",
+      "optional": true,
+      "when": {"stage":"forgotten"},
+      "lines": [
+        {"id":"n2_detail_ground_l01","speaker":"narrator","expression":"静观","text":"摊板一块块收走。过路的人还是会在这里往旁边让半步。","pause_ms":540}
+      ]
+    },
+    {
+      "id": "n2_detail_chopsticks",
+      "scene_key": "maker_door",
+      "anchor": "bowls",
+      "trigger": "inspect",
+      "title": "第三双",
+      "optional": true,
+      "when": {"stage":"forgotten"},
+      "lines": [
+        {"id":"n2_detail_chopsticks_l01","speaker":"narrator","expression":"静观","text":"两只空碗口朝下扣着。多出来的一双筷子横在中间，像一座小桥。","pause_ms":540}
+      ]
+    }
+  ],
+  "hidden_library": {
+    "room_id": "hidden_library",
+    "title": "七盏灯往水里走",
+    "threshold": {
+      "closed": {
+        "stern": [50,303,75,137],
+        "bow": [190,303,62,137]
+      },
+      "open": [50,303,202,137],
+      "mast": [167,273],
+      "sail": [198,273],
+      "slide": [31,0]
+    },
+    "optional": true,
+    "anchors": {
+      "desk": ["bow","stern","enter"],
+      "inside": ["tab","chest","out"],
+      "street": ["stall"]
+    },
+    "input": [
+      "profile_id",
+      "revision",
+      "starter_id",
+      "fighter_id",
+      "place",
+      "anchor",
+      "door_open",
+      "page_step",
+      "whale_read",
+      "pier_step",
+      "pier_delivered",
+      "memory",
+      "lamp_seen"
+    ],
+    "cabinet": {
+      "bow": {
+        "id": "n2_book_bow",
+        "title": "船头的铜钉",
+        "lines": [
+          {"id":"n2_book_bow_l01","speaker":"narrator","expression":"静观","text":"船头顶着一颗铜钉。用力一推，柜脚咯噔一下，又滑回了原来的地方。","pause_ms":540},
+          {"id":"n2_book_bow_l02","speaker":"narrator","expression":"静观","text":"船尾倒磨得发亮。换到那头，手正好能搭上去。","pause_ms":540}
+        ],
+        "action": "change_side",
+        "label": "换到船尾看看",
+        "after": {}
+      },
+      "stern": {
+        "id": "n2_book_stern",
+        "title": "有风的画",
+        "lines": [
+          {"id":"n2_book_stern_l01","speaker":"narrator","expression":"静观","text":"桅杆画在矮柜上，帆却在墙上。柜脚磨出的白道，恰好停在帆底。","pause_ms":540},
+          {"id":"n2_book_stern_l02","speaker":"narrator","expression":"静观","text":"手按在船尾的旧手印上，窄缝里吹出一股带着纸味的风。","pause_ms":540}
+        ],
+        "action": "push",
+        "label": "从船尾向船头推",
+        "after": {"door_open":true}
+      },
+      "enter": {
+        "id": "n2_book_enter",
+        "title": "桅杆接住了帆",
+        "lines": [
+          {
+            "id": "n2_book_enter_l01",
+            "speaker": "narrator",
+            "expression": "静观",
+            "text": "帆脚挨上桅杆。画里的船没有走，柜后却多了一扇小门。",
+            "motion": "露出门背后的蓝光，不自动进门。",
+            "pause_ms": 540
+          }
+        ],
+        "action": "enter",
+        "label": "走进书库",
+        "after": {}
+      }
+    },
+    "inside": {
+      "out": {
+        "id": "n2_book_out",
+        "title": "门口的光",
+        "lines": [
+          {"id":"n2_book_out_l01","speaker":"narrator","expression":"静观","text":"从这里还能看见阅览桌。门不会再合上，走到一半的故事也会等你。","pause_ms":540}
+        ],
+        "action": "out",
+        "label": "回到长廊",
+        "after": {}
+      },
+      "chest": {
+        "id": "n2_book_chest",
+        "title": "没翻过的封条",
+        "lines": [
+          {"id":"n2_book_chest_l01","speaker":"narrator","expression":"静观","text":"书架另一端系着一只小箱子。封条还好好的，旁边就是出去的门。","pause_ms":540}
+        ],
+        "action": "inspect_chest",
+        "label": "查看封印",
+        "after": {}
+      }
+    },
+    "paper": {
+      "closed": {
+        "id": "n2_book_closed",
+        "title": "蓝色纸签",
+        "lines": [
+          {
+            "id": "n2_book_closed_l01",
+            "speaker": "narrator",
+            "expression": "静观",
+            "text": "纸上折着六道浪。第七道折痕里，一小截蓝纸签从鲸尾底下探出来。",
+            "motion": "全景压到书脊，一点蓝墨紧挨着小鲸的鼻尖。",
+            "pause_ms": 540
+          }
+        ],
+        "action": "pull",
+        "label": "拉出蓝色纸签",
+        "after": {"page_step":"pulled"}
+      },
+      "pulled": {
+        "id": "n2_book_pulled",
+        "title": "小鲸没动",
+        "lines": [
+          {
+            "id": "n2_book_pulled_l01",
+            "speaker": "narrator",
+            "expression": "静观",
+            "text": "纸签拉出来一寸。小鲸没动。离它最远的一盏小灯，却从水里立起来了。",
+            "motion": "纸页展开一折，鲸鼻尖仍贴着那颗蓝墨点。",
+            "pause_ms": 700
+          }
+        ],
+        "action": "pull_more",
+        "label": "再拉一点",
+        "after": {"page_step":"lights"}
+      },
+      "lights": {
+        "id": "n2_book_lights",
+        "title": "七盏灯往水里走",
+        "lines": [
+          {
+            "id": "n2_book_lights_l01",
+            "speaker": "narrator",
+            "expression": "静观",
+            "text": "一盏，两盏……七盏灯都亮了。挨在一起的木板推开水纹，整个码头朝小鲸漂了过来。",
+            "motion": "七点灯从远到近，书脊和蓝墨点始终不动。",
+            "pause_ms": 1100
+          },
+          {"id":"n2_book_lights_l02","speaker":"narrator","expression":"静观","text":"最后一块木板刚好搭在它的鼻尖前。板底还藏着一行字。","pause_ms":540}
+        ],
+        "action": "turn",
+        "label": "翻到末行",
+        "after": {"page_step":"last"}
+      },
+      "last": {
+        "id": "n2_book_last",
+        "title": "写在木板底下的字",
+        "lines": [
+          {"id":"n2_book_last_l01","speaker":"page","expression":"越写越大的铅笔字","text":"小鲸游累了。今天，换码头来接它。","motion":"只留最后一行。等玩家主动合书。","pause_ms":1350}
+        ],
+        "action": "finish_book",
+        "label": "读完合书",
+        "after": {"page_step":"closed","whale_read":true}
+      },
+      "read": {
+        "id": "n2_book_read",
+        "title": "书脊旁边",
+        "lines": [
+          {"id":"n2_book_read_l01","speaker":"narrator","expression":"静观","text":"掀开这一折，七盏灯还在鲸鼻尖前。","pause_ms":540},
+          {"id":"n2_book_read_l02","speaker":"page","expression":"铅笔字","text":"小鲸游累了。今天，换码头来接它。","pause_ms":400}
+        ],
+        "action": "close",
+        "label": "合上书页",
+        "after": {}
+      }
+    },
+    "staging": {
+      "whale_anchor": [0.29,0.58],
+      "pier_start": [0.83,0.58],
+      "pier_end": [0.31,0.58],
+      "lights": 7,
+      "caption": "鲸和墨点不动，七盏灯和木板一起靠岸。"
+    },
+    "handoff": {
+      "waiting": {
+        "id": "n2_book_waiting",
+        "title": "摊布下的灯",
+        "lines": [
+          {"id":"n2_book_waiting_l01","speaker":"narrator","expression":"静观","text":"蓝白条纹下面鼓起一个小包。孩子把两只手都藏了进去，露出七个亮点。","pause_ms":540}
+        ],
+        "action": "find_child",
+        "label": "找孩子",
+        "after": {"pier_step":"approach"}
+      },
+      "forgotten_note": {
+        "id": "n2_book_forgotten_note",
+        "title": "灯下的约定",
+        "lines": [
+          {"id":"n2_book_forgotten_note_l01","speaker":"note","expression":"歪歪扭扭","text":"留给讲故事的人","motion":"孩子把灯往外推了一寸。","pause_ms":400},
+          {"id":"n2_book_forgotten_note_l02","speaker":"child","expression":"端详来客","text":"我也不知道是谁。反正说好了，我在这儿等。","pause_ms":400}
+        ],
+        "action": "read_note",
+        "label": "压好纸条",
+        "after": {"pier_step":"greeting","lamp_seen":true}
+      },
+      "greeting": {
+        "id": "n2_book_greeting",
+        "title": "请你举着海",
+        "lines": [
+          {
+            "id": "n2_book_greeting_l01",
+            "speaker": "narrator",
+            "expression": "静观",
+            "text": "孩子把摊布的另一角递给当初接书的人。",
+            "motion": "镜头留在守灯人的手上，另一个人的手仍藏在蓝布下。",
+            "pause_ms": 540
+          }
+        ],
+        "action": "hold",
+        "label": "托起这片海",
+        "after": {"pier_step":"crossing"}
+      },
+      "crossing": {
+        "id": "n2_book_crossing",
+        "title": "海不动",
+        "lines": [
+          {
+            "id": "n2_book_crossing_l01",
+            "speaker": "narrator",
+            "expression": "静观",
+            "text": "你停着没动。他两手端着纸码头，一小步，一小步，七点灯越过摊布的浪。",
+            "motion": "与书页上的画面同向，只让码头往前走。",
+            "pause_ms": 980
+          }
+        ],
+        "action": "wait",
+        "label": "等它靠岸",
+        "after": {"pier_step":"offered"}
+      },
+      "offered": {
+        "id": "n2_book_offered",
+        "title": "还差一点点",
+        "lines": [
+          {
+            "id": "n2_book_offered_l01",
+            "speaker": "child",
+            "expression": "屏住气",
+            "text": "再往前一小截……好。你把手掌摊开。",
+            "motion": "最后一块纸板搭上指尖。孩子还托着另一头。",
+            "pause_ms": 850
+          }
+        ],
+        "action": "take",
+        "label": "接过纸码头",
+        "after": {"pier_step":"","pier_delivered":true}
+      },
+      "keepsake": {
+        "id": "n2_book_keepsake",
+        "title": "七个针尖大的光点",
+        "lines": [
+          {"id":"n2_book_keepsake_l01","speaker":"narrator","expression":"静观","text":"风把摊布掀起来。七个针尖大的光点跟着蓝白条纹轻轻摇。","pause_ms":540}
+        ],
+        "action": "close",
+        "label": "回到长街",
+        "after": {}
+      }
+    },
+    "greetings": {
+      "known": {"id":"n2_greet_known_l01","speaker":"child","expression":"笑得眯起眼","text":"你别动。今天轮到你当小鲸。","pause_ms":400},
+      "forgotten": {"id":"n2_greet_forgotten_l01","speaker":"child","expression":"有一点怯","text":"客人，你肯不肯帮我举着海？","pause_ms":400},
+      "reunited": {"id":"n2_greet_reunited_l01","speaker":"child","expression":"大声招手","text":"这回换我到岸边等你啦。","pause_ms":400}
+    },
+    "delivered": [
+      {
+        "id": "n2_delivered_l01",
+        "speaker": "narrator",
+        "expression": "静观",
+        "text": "纸码头稳稳地落进你掌心。孩子这才松手，又伸过来扶正了最后一盏灯。",
+        "motion": "只在宿主首次确认接过成功后展示。",
+        "pause_ms": 1100
+      }
+    ],
+    "memory_pause": "returning",
+    "recipient": "$signer"
+  },
+  "chest_points": [
+    {
+      "id": "n2_chest_library",
+      "scene_key": "hidden_library",
+      "anchor": "chest",
+      "label": "查看封印",
+      "box_id": "box_hidden_vault_01",
+      "legacy_chest_id": "hidden_library_01",
+      "trigger": "inspect_chest",
+      "optional": true,
+      "box_place": "hidden_vault"
+    },
+    {
+      "id": "n2_chest_shelf",
+      "scene_key": "corridor",
+      "anchor": "alcove_box",
+      "label": "查看封印",
+      "box_id": "box_corridor_alcove_02",
+      "trigger": "inspect_chest",
+      "optional": true,
+      "box_place": "corridor_alcove"
+    },
+    {
+      "id": "n2_chest_bridge",
+      "scene_key": "bridge",
+      "anchor": "atelier_box",
+      "label": "查看封印",
+      "box_id": "box_bridge_atelier_03",
+      "trigger": "inspect_chest",
+      "optional": true,
+      "box_place": "bridge_atelier"
+    }
+  ]
+}

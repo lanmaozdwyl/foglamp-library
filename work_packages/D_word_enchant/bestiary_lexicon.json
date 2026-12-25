@@ -1,0 +1,1303 @@
+{
+  "schema_version": "foglamp.bestiary_lexicon.v1",
+  "source_bank_id": "english_bank_v2",
+  "source_enchant_schema": "foglamp.word_enchant.v1",
+  "entry_count": 12,
+  "categories": [
+    {
+      "id": "all",
+      "label_zh": "全部博物",
+      "label_en": "All Entries"
+    },
+    {
+      "id": "road",
+      "label_zh": "巡路雾影",
+      "label_en": "Road Shades"
+    },
+    {
+      "id": "elite",
+      "label_zh": "书廊精英",
+      "label_en": "Elites"
+    },
+    {
+      "id": "dual_formation",
+      "label_zh": "双怪编队",
+      "label_en": "Dual Formations"
+    },
+    {
+      "id": "fear",
+      "label_zh": "FEAR 巡游强敌",
+      "label_en": "FEAR Roaming"
+    },
+    {
+      "id": "boss",
+      "label_zh": "夜班 Boss",
+      "label_en": "Night Bosses"
+    }
+  ],
+  "entries": [
+    {
+      "id": "ink_moth",
+      "name": "长廊墨蚀蛾",
+      "en_name": "Corridor Ink Moth",
+      "category": "road",
+      "is_fear": false,
+      "night": 1,
+      "zone_id": "corridor",
+      "location_zh": "第一夜 · 旧书长廊",
+      "members": [
+        "ink_moth"
+      ],
+      "base_stats": {
+        "hp": 18,
+        "atk": 5,
+        "def": 3,
+        "spd": 4,
+        "break_threshold": 0
+      },
+      "signature_cycle": [
+        {
+          "name": "振翅",
+          "en_name": "Wingbeat",
+          "intent": "attack",
+          "hits": [
+            5
+          ]
+        },
+        {
+          "name": "吞光",
+          "en_name": "Light Swallow",
+          "intent": "attack_guard",
+          "hits": [
+            3
+          ],
+          "armor": 3
+        },
+        {
+          "name": "俯冲",
+          "en_name": "Swoop",
+          "intent": "attack",
+          "hits": [
+            7
+          ]
+        }
+      ],
+      "weakness_and_break_tip": {
+        "zh": "吞光回合会先叠 3 点护盾。趁它第一拍振翅无盾时用连击抢伤，或以洞穿真言挂易伤快速清场。",
+        "en": "It folds its wings for 3 Armor on turn two. Strike fast on turn one or apply Vulnerable with Piercing cards.",
+        "recommended_enchant": "piercing",
+        "recommended_status": "vulnerable"
+      },
+      "rare_drops": [
+        {
+          "id": "shard_starpage",
+          "name_zh": "星页残卷",
+          "qty": "12–18",
+          "rarity": "common"
+        },
+        {
+          "id": "oil_lumen_drop",
+          "name_zh": "微光灯油滴",
+          "qty": "1",
+          "rarity": "rare"
+        }
+      ],
+      "bilingual_lore": {
+        "title_zh": "栖息在灯罩缝隙里的纸翼拾光者",
+        "title_en": "Paper-Winged Gatherers of Stray Lamplight",
+        "entry_zh": "每当雾夜潮气渗入旧书长廊，湿软的墨点便会从失修页边羽化成蛾。它们并不真正仇视行人，只是本能地追逐提灯的温度，把来不及念完的句子衔回暗影里藏起来。",
+        "entry_en": "Whenever midnight damp seeps into the old book corridor, loose drops of ink hatch into papery moths. They bear no true malice; they simply chase the warmth of a lantern and conceal unfinished sentences inside the rafters."
+      },
+      "keywords": [
+        {
+          "question_id": "en_v1_l1_003",
+          "word": "lantern",
+          "tier": "L1",
+          "school_id": "resonant",
+          "pos": "noun",
+          "phonetic": "/ˈlæntən/",
+          "meaning_zh": "提灯，灯笼",
+          "note_zh": "墨蚀蛾会循着提灯的微光成群聚拢。"
+        },
+        {
+          "question_id": "en_v1_l2_006",
+          "word": "conceal",
+          "tier": "L2",
+          "school_id": "hardened",
+          "pos": "verb",
+          "phonetic": "/kənˈsiːl/",
+          "meaning_zh": "遮住，隐藏",
+          "note_zh": "吞光时双翅合拢，将偷来的书页藏在翅下。"
+        }
+      ]
+    },
+    {
+      "id": "paper_sentry",
+      "name": "纸影巡卫",
+      "en_name": "Paper-Shadow Sentry",
+      "category": "elite",
+      "is_fear": false,
+      "night": 1,
+      "zone_id": "corridor",
+      "location_zh": "第一夜 · 旧书长廊深处",
+      "members": [
+        "paper_sentry"
+      ],
+      "base_stats": {
+        "hp": 38,
+        "atk": 10,
+        "def": 5,
+        "spd": 3,
+        "break_threshold": 10
+      },
+      "signature_cycle": [
+        {
+          "name": "举盾横推",
+          "en_name": "Shield Sweep",
+          "intent": "attack_guard",
+          "hits": [
+            6
+          ],
+          "armor": 5
+        },
+        {
+          "name": "收盾蓄力",
+          "en_name": "Lower Shield & Charge",
+          "intent": "charge",
+          "hits": [],
+          "break_at": 10
+        },
+        {
+          "name": "举盾突刺",
+          "en_name": "Shielded Thrust",
+          "intent": "heavy_attack",
+          "hits": [
+            16
+          ],
+          "armor": 5,
+          "broken": {
+            "name": "偏枪",
+            "en_name": "Deflected Lance",
+            "hits": [
+              4
+            ]
+          }
+        }
+      ],
+      "weakness_and_break_tip": {
+        "zh": "第二拍「收盾蓄力」是关键破势窗口：单回合打出 10 点实际扣血或破势即可打断，下轮 16 伤重刺会溃散为 4 伤偏枪且无护盾。",
+        "en": "Turn two is the Break window: deal 10 damage or Break while its shield is down to turn its 16-damage thrust into a weak 4-damage jab.",
+        "recommended_enchant": "piercing",
+        "recommended_status": "vulnerable"
+      },
+      "rare_drops": [
+        {
+          "id": "shard_starpage",
+          "name_zh": "星页残卷",
+          "qty": "28–36",
+          "rarity": "common"
+        },
+        {
+          "id": "material_stiff_parchment",
+          "name_zh": "厚韧羊皮脊",
+          "qty": "1",
+          "rarity": "rare"
+        }
+      ],
+      "bilingual_lore": {
+        "title_zh": "仍按旧闭馆时刻巡逻的折叠卫兵",
+        "title_en": "Folded Wardens Still Walking an Old Curfew",
+        "entry_zh": "由过期借阅卡与硬壳书封折成的长廊守卫，脚步稳得像节拍器。只要有人未出示有效凭证便靠近内库，它会先仔细核对纸面印章，再举起硬纸长枪拦住去路。",
+        "entry_en": "Folded from expired library slips and stiff boards, these sentries march with a steady beat. Before lowering their lances, they inspect every visitor who drifts too close to the inner shelves without a stamped pass."
+      },
+      "keywords": [
+        {
+          "question_id": "en_v1_l1_004",
+          "word": "steady",
+          "tier": "L1",
+          "school_id": "hardened",
+          "pos": "adjective",
+          "phonetic": "/ˈstedi/",
+          "meaning_zh": "稳的，平稳的",
+          "note_zh": "巡卫按固定节拍举盾收盾，步调极稳。"
+        },
+        {
+          "question_id": "en_v1_l2_013",
+          "word": "inspect",
+          "tier": "L2",
+          "school_id": "piercing",
+          "pos": "verb",
+          "phonetic": "/ɪnˈspekt/",
+          "meaning_zh": "仔细检查",
+          "note_zh": "接近暗库前，纸卫总会先盘查来者凭证。"
+        }
+      ]
+    },
+    {
+      "id": "lamp_puppet",
+      "name": "灯影傀儡",
+      "en_name": "Lamplight Marionette",
+      "category": "road",
+      "is_fear": false,
+      "night": 2,
+      "zone_id": "bridge",
+      "location_zh": "第二夜 · 余烬桥头",
+      "members": [
+        "lamp_puppet"
+      ],
+      "base_stats": {
+        "hp": 48,
+        "atk": 8,
+        "def": 4,
+        "spd": 6,
+        "break_threshold": 0
+      },
+      "signature_cycle": [
+        {
+          "name": "双牵",
+          "en_name": "Twin Pull",
+          "intent": "multi_attack",
+          "hits": [
+            4,
+            4
+          ]
+        },
+        {
+          "name": "剪线破甲",
+          "en_name": "Shear & Shred",
+          "intent": "shred_attack",
+          "hits": [
+            7
+          ],
+          "shred": 4
+        },
+        {
+          "name": "飞梭",
+          "en_name": "Shuttle Flurry",
+          "intent": "multi_attack",
+          "hits": [
+            5,
+            5
+          ]
+        }
+      ],
+      "weakness_and_break_tip": {
+        "zh": "第二拍「剪线破甲」会先削去 4 点格挡再造成伤害。用坚韧真言额外堆高护盾，或施加虚弱降低其多段牵击威胁。",
+        "en": "Shear & Shred strips 4 Block before dealing damage. Stack extra shield with Hardened cards or apply Weak to blunt its multi-hit attacks.",
+        "recommended_enchant": "hardened",
+        "recommended_status": "weak"
+      },
+      "rare_drops": [
+        {
+          "id": "shard_starpage",
+          "name_zh": "星页残卷",
+          "qty": "24–32",
+          "rarity": "common"
+        },
+        {
+          "id": "oil_silver_thread",
+          "name_zh": "银线稳盾油",
+          "qty": "1",
+          "rarity": "rare"
+        }
+      ],
+      "bilingual_lore": {
+        "title_zh": "悬在桥头细灯丝上的装订木偶",
+        "title_en": "Bookbinder Puppets Hanging from Lamp Filaments",
+        "entry_zh": "原本是装订铺用来拉直书线的木偶机关，在桥头窄道吸入雾影后自行走动起来。它们手指间缠着错综复杂的铜丝与棉线，最擅长剪断行人的护幕。",
+        "entry_en": "Built to pull binding threads straight across narrow worktables, these wooden figures wandered onto the bridge in the fog. Intricate loops of copper wire twitch between their fingers, eager to snip any shield in half."
+      },
+      "keywords": [
+        {
+          "question_id": "en_v1_l1_013",
+          "word": "narrow",
+          "tier": "L1",
+          "school_id": "hardened",
+          "pos": "adjective",
+          "phonetic": "/ˈnærəʊ/",
+          "meaning_zh": "狭窄的",
+          "note_zh": "傀儡常守在余烬桥头最狭窄的石栏间。"
+        },
+        {
+          "question_id": "en_v1_l3_029",
+          "word": "intricate",
+          "tier": "L3",
+          "school_id": "corrupted",
+          "pos": "adjective",
+          "phonetic": "/ˈɪntrɪkət/",
+          "meaning_zh": "错综复杂的",
+          "note_zh": "操控木偶的丝线错综复杂，暗藏剪线机关。"
+        }
+      ]
+    },
+    {
+      "id": "duo_moth_pair",
+      "name": "双翼墨蛾群",
+      "en_name": "Twin Ink-Moth Swarm",
+      "category": "dual_formation",
+      "is_fear": false,
+      "night": 1,
+      "zone_id": "corridor",
+      "location_zh": "第一夜 · 旧书长廊中段（双怪编队）",
+      "members": [
+        "ink_moth",
+        "ink_moth"
+      ],
+      "base_stats": {
+        "hp": 36,
+        "atk": 10,
+        "def": 6,
+        "spd": 5,
+        "break_threshold": 0
+      },
+      "signature_cycle": [
+        {
+          "name": "交错振翅",
+          "en_name": "Crossed Wingbeats",
+          "intent": "dual_attack",
+          "hits": [
+            5,
+            5
+          ]
+        },
+        {
+          "name": "双蛾吞光",
+          "en_name": "Paired Light-Swallow",
+          "intent": "dual_guard",
+          "hits": [
+            3,
+            3
+          ],
+          "armor": 6
+        },
+        {
+          "name": "合围俯冲",
+          "en_name": "Converging Swoop",
+          "intent": "dual_attack",
+          "hits": [
+            7,
+            7
+          ]
+        }
+      ],
+      "weakness_and_break_tip": {
+        "zh": "1v2 编队总输出翻倍但单体脆薄。优先拖拽单体集火先秒杀一只，或用横扫 AOE 与迅捷真言过牌一轮清散。",
+        "en": "Two fragile moths double incoming hits. Focus one down first with targeted strikes, or scatter both with AOE and Swift card draw.",
+        "recommended_enchant": "swift",
+        "recommended_status": "vulnerable"
+      },
+      "rare_drops": [
+        {
+          "id": "shard_starpage",
+          "name_zh": "星页残卷",
+          "qty": "26–34",
+          "rarity": "common"
+        },
+        {
+          "id": "oil_swift_draft",
+          "name_zh": "疾风翻页灵油",
+          "qty": "1",
+          "rarity": "rare"
+        }
+      ],
+      "bilingual_lore": {
+        "title_zh": "成双绕灯飞舞的墨影编队",
+        "title_en": "Moths That Hunt the Lamplight in Pairs",
+        "entry_zh": "长廊里的墨蚀蛾很少单独远行。当两只墨蛾成对扑向灯火时，一只负责遮暗视线，另一只趁机衔走手牌边角；只要打散它们的阵型，雾影便会迅速消散。",
+        "entry_en": "Corridor moths rarely stray far alone. When a pair darts toward a lantern, one dims the flame while the other tugs at loose margins; break their formation and the flock will disperse at once."
+      },
+      "keywords": [
+        {
+          "question_id": "en_v2_l1_019",
+          "word": "pair",
+          "tier": "L1",
+          "school_id": "gilded",
+          "pos": "noun",
+          "phonetic": "/peə/",
+          "meaning_zh": "一双，一对",
+          "note_zh": "两只墨蚀蛾总成双结对协同围攻提灯。"
+        },
+        {
+          "question_id": "en_v1_l3_024",
+          "word": "disperse",
+          "tier": "L3",
+          "school_id": "swift",
+          "pos": "verb",
+          "phonetic": "/dɪˈspɜːs/",
+          "meaning_zh": "散开，散去",
+          "note_zh": "用范围横扫即可将聚拢的蛾群瞬间驱散。"
+        }
+      ]
+    },
+    {
+      "id": "duo_sentry_moth",
+      "name": "纸卫护蛾阵",
+      "en_name": "Sentry & Moth Phalanx",
+      "category": "dual_formation",
+      "is_fear": false,
+      "night": 1,
+      "zone_id": "corridor",
+      "location_zh": "第一夜 · 藏书暗廊（前后排编队）",
+      "members": [
+        "paper_sentry",
+        "ink_moth"
+      ],
+      "base_stats": {
+        "hp": 56,
+        "atk": 15,
+        "def": 8,
+        "spd": 5,
+        "break_threshold": 10
+      },
+      "signature_cycle": [
+        {
+          "name": "前盾护卫 + 后蛾扰袭",
+          "en_name": "Vanguard Guard & Flank",
+          "intent": "formation_guard",
+          "hits": [
+            6,
+            5
+          ],
+          "armor": 5
+        },
+        {
+          "name": "纸卫蓄力 + 墨蛾吞光",
+          "en_name": "Charge & Conceal",
+          "intent": "charge_support",
+          "hits": [
+            3
+          ],
+          "armor": 3,
+          "break_at": 10
+        },
+        {
+          "name": "破阵突刺 + 俯冲夹击",
+          "en_name": "Phalanx Thrust",
+          "intent": "heavy_dual",
+          "hits": [
+            16,
+            7
+          ],
+          "armor": 5
+        }
+      ],
+      "weakness_and_break_tip": {
+        "zh": "典型前排肉盾 + 后排补伤组合：第一回合优先点杀后排 18 血墨蛾减轻压力，第二回合再集中破势打断前排纸卫的 10 点蓄力。",
+        "en": "Classic front-tank and back-harasser formation: make the fragile back-row moth your turn-one priority, then Break the sentry's turn-two charge.",
+        "recommended_enchant": "piercing",
+        "recommended_status": "vulnerable"
+      },
+      "rare_drops": [
+        {
+          "id": "shard_starpage",
+          "name_zh": "星页残卷",
+          "qty": "40–50",
+          "rarity": "common"
+        },
+        {
+          "id": "oil_amber",
+          "name_zh": "琥珀稳盾灵油",
+          "qty": "1",
+          "rarity": "epic"
+        }
+      ],
+      "bilingual_lore": {
+        "title_zh": "硬纸盾牌下的隐蔽庇护所",
+        "title_en": "A Moving Shelter Behind Folded Boards",
+        "entry_zh": "在书架深处，纸影巡卫常会主动替脆弱的墨蛾撑起护盾，让后排得以安然吞噬灯火。老练的守灯人懂得先分清击杀优先顺序，再直取盾后要害。",
+        "entry_en": "Deep in the stacks, a paper sentry often offers shelter to a hovering moth so it can nip at the flame undisturbed. Seasoned keepers choose the right priority first, then shatter the guard."
+      },
+      "keywords": [
+        {
+          "question_id": "en_v1_l1_005",
+          "word": "shelter",
+          "tier": "L1",
+          "school_id": "hardened",
+          "pos": "noun",
+          "phonetic": "/ˈʃeltə/",
+          "meaning_zh": "遮蔽处，避雨处",
+          "note_zh": "前排纸卫举起硬壳盾牌，为后排墨蛾提供庇护。"
+        },
+        {
+          "question_id": "en_v2_l2_010",
+          "word": "priority",
+          "tier": "L2",
+          "school_id": "gilded",
+          "pos": "noun",
+          "phonetic": "/praɪˈɒrəti/",
+          "meaning_zh": "优先权，优先处理的事项",
+          "note_zh": "面对前后排编队时，明确集火优先目标至关重要。"
+        }
+      ]
+    },
+    {
+      "id": "duo_puppet_weaver",
+      "name": "剪影双偶班",
+      "en_name": "Marionette & Moth Troupe",
+      "category": "dual_formation",
+      "is_fear": false,
+      "night": 2,
+      "zone_id": "bridge",
+      "location_zh": "第二夜 · 余烬桥中段（双怪编队）",
+      "members": [
+        "lamp_puppet",
+        "ink_moth"
+      ],
+      "base_stats": {
+        "hp": 66,
+        "atk": 14,
+        "def": 7,
+        "spd": 7,
+        "break_threshold": 0
+      },
+      "signature_cycle": [
+        {
+          "name": "轮番牵丝",
+          "en_name": "Rotating Threads",
+          "intent": "multi_dual",
+          "hits": [
+            4,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "剪线破盾 + 吞光补防",
+          "en_name": "Shear & Shade",
+          "intent": "shred_guard",
+          "hits": [
+            7,
+            3
+          ],
+          "shred": 4,
+          "armor": 3
+        },
+        {
+          "name": "双影飞梭",
+          "en_name": "Twin Shuttle Rush",
+          "intent": "multi_dual",
+          "hits": [
+            5,
+            5,
+            7
+          ]
+        }
+      ],
+      "weakness_and_break_tip": {
+        "zh": "破甲与高频连击轮番袭来，且可能向手牌塞入「墨封」干扰。推荐携带共鸣真言快速攒满全队连携爆发，或先手清掉墨蛾。",
+        "en": "Alternating Block-shred and multi-hit flurries punish passive play. Charge Foglamp Resonance fast with Resonant cards to burst through.",
+        "recommended_enchant": "resonant",
+        "recommended_status": "weak"
+      },
+      "rare_drops": [
+        {
+          "id": "shard_starpage",
+          "name_zh": "星页残卷",
+          "qty": "44–56",
+          "rarity": "common"
+        },
+        {
+          "id": "oil_resonance_bell",
+          "name_zh": "共鸣铜铃灵油",
+          "qty": "1",
+          "rarity": "epic"
+        }
+      ],
+      "bilingual_lore": {
+        "title_zh": "在桥灯影里轮换登台的傀儡戏班",
+        "title_en": "Shadow Puppets Taking Turns Beneath the Bridge Lamps",
+        "entry_zh": "桥头雾气浓重时，灯影傀儡与墨蚀蛾会像皮影戏班般轮换站位，叫人一时难以分辨真身与投影。唯有借着同伴换阵战吼稳住阵脚，才能一眼看破线头所在。",
+        "entry_en": "In thick bridge mist, the marionette and moth rotate positions like shadow-play actors until travellers struggle to distinguish puppet from shade. A timely Valor Chant cuts clean through their act."
+      },
+      "keywords": [
+        {
+          "question_id": "en_v2_l2_011",
+          "word": "rotate",
+          "tier": "L2",
+          "school_id": "swift",
+          "pos": "verb",
+          "phonetic": "/rəʊˈteɪt/",
+          "meaning_zh": "轮流，轮换",
+          "note_zh": "双偶班在雾影间轮流站位，交替发起破甲与突袭。"
+        },
+        {
+          "question_id": "en_v2_l2_015",
+          "word": "distinguish",
+          "tier": "L2",
+          "school_id": "piercing",
+          "pos": "verb",
+          "phonetic": "/dɪˈstɪŋɡwɪʃ/",
+          "meaning_zh": "辨别，区分",
+          "note_zh": "浓雾里必须及时分辨真身与投影的意图预告。"
+        }
+      ]
+    },
+    {
+      "id": "fear_bell_warden",
+      "name": "钟廊巡鸣铁卫",
+      "en_name": "FEAR: Bell-Corridor Iron Warden",
+      "category": "fear",
+      "is_fear": true,
+      "night": 1,
+      "zone_id": "corridor",
+      "location_zh": "第一夜 · 旧书长廊主道（FEAR 巡游强敌，可走后景暗道绕行）",
+      "members": [
+        "fear_bell_warden"
+      ],
+      "base_stats": {
+        "hp": 78,
+        "atk": 14,
+        "def": 9,
+        "spd": 5,
+        "break_threshold": 14
+      },
+      "signature_cycle": [
+        {
+          "name": "铁铃威压",
+          "en_name": "Iron Chime Press",
+          "intent": "affliction_attack",
+          "hits": [
+            9
+          ],
+          "armor": 6,
+          "affliction": "ink_seal"
+        },
+        {
+          "name": "钟锤蓄鸣",
+          "en_name": "Toll Hammer Charge",
+          "intent": "charge",
+          "hits": [],
+          "break_at": 14
+        },
+        {
+          "name": "震廊重敲",
+          "en_name": "Corridor Quake",
+          "intent": "heavy_attack",
+          "hits": [
+            24
+          ],
+          "shred": 4,
+          "broken": {
+            "name": "余音失准",
+            "en_name": "Faltered Echo",
+            "hits": [
+              6
+            ]
+          }
+        }
+      ],
+      "weakness_and_break_tip": {
+        "zh": "【FEAR 高危警示】第一夜初遇可直接经后景书架暗道避开！卡组附魔成型后再回头讨伐：第 1 拍会污染 1 张手牌为「墨封（+1 费）」，第 2 拍务必打满 14 点破势或用终焉墨印（Doom）速斩。",
+        "en": "[FEAR Threat] Bypass it via the back-lane shelf gap on your first visit. Return with enchanted cards: break its 14-point turn-two charge or stack Doom to avoid its 24-damage quake.",
+        "recommended_enchant": "corrupted",
+        "recommended_status": "doom"
+      },
+      "rare_drops": [
+        {
+          "id": "shard_starpage",
+          "name_zh": "星页残卷",
+          "qty": "90–110",
+          "rarity": "common"
+        },
+        {
+          "id": "relic_bell_crest",
+          "name_zh": "巡鸣铁卫徽记",
+          "qty": "1",
+          "rarity": "epic"
+        },
+        {
+          "id": "seal_shard_hardened",
+          "name_zh": "坚韧真言火漆碎片",
+          "qty": "1",
+          "rarity": "legendary"
+        }
+      ],
+      "bilingual_lore": {
+        "title_zh": "徘徊在旧书长廊的红角重甲守夜者",
+        "title_en": "A Red-Horned Iron Sentinel Patrolling the Stacks",
+        "entry_zh": "铸铁与废钟舌拼合而成的巨型守卫，每一步都在木地板上震出沉闷回音。长廊老读者都知道，在灯火未盛前直撞铁卫极其凶险——先借书架后的暗道避开锋芒，方为上策。",
+        "entry_en": "Forged from cracked bell clappers and iron hinges, this towering warden shakes the floorboards with every stride. Wise night-readers avert a reckless clash along the treacherous main aisle until their deck is forged."
+      },
+      "keywords": [
+        {
+          "question_id": "en_v1_l3_010",
+          "word": "treacherous",
+          "tier": "L3",
+          "school_id": "corrupted",
+          "pos": "adjective",
+          "phonetic": "/ˈtretʃərəs/",
+          "meaning_zh": "暗藏危险的，危险难行的",
+          "note_zh": "长廊主道上巡游的 FEAR 铁卫暗藏致命重锤。"
+        },
+        {
+          "question_id": "en_v1_l3_021",
+          "word": "avert",
+          "tier": "L3",
+          "school_id": "swift",
+          "pos": "verb",
+          "phonetic": "/əˈvɜːt/",
+          "meaning_zh": "避免，防止发生",
+          "note_zh": "前期善用后景暗道绕行，即可稳妥避开正面强敌。"
+        }
+      ]
+    },
+    {
+      "id": "fear_tidelock_hound",
+      "name": "潮锁铜犬",
+      "en_name": "FEAR: Tidelock Brass Hound",
+      "category": "fear",
+      "is_fear": true,
+      "night": 2,
+      "zone_id": "bridge",
+      "location_zh": "第二夜 · 余烬桥拱顶（FEAR 巡游强敌，可借桥洞石阶绕行）",
+      "members": [
+        "fear_tidelock_hound"
+      ],
+      "base_stats": {
+        "hp": 96,
+        "atk": 16,
+        "def": 7,
+        "spd": 8,
+        "break_threshold": 16
+      },
+      "signature_cycle": [
+        {
+          "name": "锁链扑咬",
+          "en_name": "Chain Lunge",
+          "intent": "multi_attack",
+          "hits": [
+            7,
+            7
+          ],
+          "affliction": "mist_burn"
+        },
+        {
+          "name": "潮汐咆哮",
+          "en_name": "Tidal Howl",
+          "intent": "charge_buff",
+          "hits": [],
+          "break_at": 16,
+          "self_strength": 2
+        },
+        {
+          "name": "断缆猛扑",
+          "en_name": "Mooring Rend",
+          "intent": "heavy_multi",
+          "hits": [
+            12,
+            12
+          ],
+          "shred": 5,
+          "broken": {
+            "name": "铜链缠足",
+            "en_name": "Tangled Chains",
+            "hits": [
+              5,
+              5
+            ]
+          }
+        }
+      ],
+      "weakness_and_break_tip": {
+        "zh": "【FEAR 高危警示】每轮叠加力量并附带「迷雾灼烧」手牌灾厄，拖入长战极为不利。推荐用「狂热禁言 / 洞穿真言」高爆发配合同伴换阵战吼强破 16 点蓄力，速战速决！",
+        "en": "[FEAR Threat] Gains Strength on charge turns and burns your hand with Mist Burn. Burst it down with Corrupted or Piercing attacks and break its 16-point howl before it scales.",
+        "recommended_enchant": "corrupted",
+        "recommended_status": "vulnerable"
+      },
+      "rare_drops": [
+        {
+          "id": "shard_starpage",
+          "name_zh": "星页残卷",
+          "qty": "110–135",
+          "rarity": "common"
+        },
+        {
+          "id": "oil_crimson_ember",
+          "name_zh": "炽焰破甲灵油",
+          "qty": "1",
+          "rarity": "epic"
+        },
+        {
+          "id": "seal_shard_swift",
+          "name_zh": "迅捷真言火漆碎片",
+          "qty": "1",
+          "rarity": "legendary"
+        }
+      ],
+      "bilingual_lore": {
+        "title_zh": "守在旧码头引桥上的发条铜犬",
+        "title_en": "The Clockwork Hound That Guards the Fogged Pier",
+        "entry_zh": "原本用来拴住夜班渡轮铁缆的黄铜镇水兽，被大雾唤醒后成了巡视桥拱的凶猛猎犬。它能嗅出急于渡河者的心跳，常迫使未做好准备的旅人不得不提前缩减夜行路线。",
+        "entry_en": "Cast as a brass mooring beast for the midnight ferry, the hound prowls the bridge arch with rattling chains. Its sudden rush forces unprepared travellers to curtail their crossing and slip beneath the stone stairs."
+      },
+      "keywords": [
+        {
+          "question_id": "en_v2_l1_004",
+          "word": "ferry",
+          "tier": "L1",
+          "school_id": "swift",
+          "pos": "noun",
+          "phonetic": "/ˈferi/",
+          "meaning_zh": "渡船，渡轮",
+          "note_zh": "潮锁铜犬原本看守着雾夜渡轮的停泊铁缆。"
+        },
+        {
+          "question_id": "en_v2_l3_013",
+          "word": "curtail",
+          "tier": "L3",
+          "school_id": "corrupted",
+          "pos": "verb",
+          "phonetic": "/kɜːˈteɪl/",
+          "meaning_zh": "缩短，削减",
+          "note_zh": "若未做好准备便撞上铜犬，只得缩短行程退回桥洞。"
+        }
+      ]
+    },
+    {
+      "id": "fear_archive_specter",
+      "name": "错页编目灵",
+      "en_name": "FEAR: Misfiled Archive Specter",
+      "category": "fear",
+      "is_fear": true,
+      "night": 3,
+      "zone_id": "bookbinder",
+      "location_zh": "第三夜 · 街尾装订铺暗巷（FEAR 巡游强敌，可经树荫暗巷绕行）",
+      "members": [
+        "fear_archive_specter"
+      ],
+      "base_stats": {
+        "hp": 112,
+        "atk": 15,
+        "def": 10,
+        "spd": 7,
+        "break_threshold": 18
+      },
+      "signature_cycle": [
+        {
+          "name": "错目锁牌",
+          "en_name": "Catalog Bind",
+          "intent": "affliction_attack",
+          "hits": [
+            10
+          ],
+          "armor": 8,
+          "affliction": "chain_bind"
+        },
+        {
+          "name": "残卷蚀页",
+          "en_name": "Page Decay",
+          "intent": "charge_debuff",
+          "hits": [
+            6
+          ],
+          "break_at": 18,
+          "apply_weak": 2
+        },
+        {
+          "name": "总目裁决",
+          "en_name": "Master Ledger Verdict",
+          "intent": "heavy_attack",
+          "hits": [
+            28
+          ],
+          "broken": {
+            "name": "页码错乱",
+            "en_name": "Scrambled Index",
+            "hits": [
+              8
+            ]
+          }
+        }
+      ],
+      "weakness_and_break_tip": {
+        "zh": "【FEAR 终极巡游敌】擅长施加虚弱与「锁链绑定」限制出牌顺序，护盾极厚。利用绘卷师「终焉墨印（Doom）」无视护甲斩杀，或用「鎏金真言」收尾收获巨额残卷与稀世锻造印记。",
+        "en": "[Apex FEAR] Combines heavy Armor, Weak, and Chain Bind afflictions. Stack Doom to bypass its armor entirely, or finish it with a Gilded card for a massive Star Page Shard haul.",
+        "recommended_enchant": "gilded",
+        "recommended_status": "doom"
+      },
+      "rare_drops": [
+        {
+          "id": "shard_starpage",
+          "name_zh": "星页残卷",
+          "qty": "140–170",
+          "rarity": "common"
+        },
+        {
+          "id": "material_gilt_thread",
+          "name_zh": "金线古籍封脊",
+          "qty": "1",
+          "rarity": "legendary"
+        },
+        {
+          "id": "seal_shard_corrupted",
+          "name_zh": "狂热禁言火漆碎片",
+          "qty": "1",
+          "rarity": "legendary"
+        }
+      ],
+      "bilingual_lore": {
+        "title_zh": "由历年失踪目录拼凑而成的执念幽影",
+        "title_en": "A Phantom Woven from Misfiled Catalog Slips",
+        "entry_zh": "几十年来被雨水泡坏、撕碎或登记出错的索引卡在装订铺暗巷里聚集成形。它偏执地核对每一行记录里的微小出入，一旦发现书页开始受潮恶化，便会试图将整本公簿一并封存。",
+        "entry_en": "Decades of rain-ruined catalog slips drifted together in the bookbinder's back alley. Obsessed with every tiny discrepancy in the records, it strikes whenever bindings begin to deteriorate."
+      },
+      "keywords": [
+        {
+          "question_id": "en_v2_l3_002",
+          "word": "discrepancy",
+          "tier": "L3",
+          "school_id": "piercing",
+          "pos": "noun",
+          "phonetic": "/dɪˈskrepənsi/",
+          "meaning_zh": "不一致，出入",
+          "note_zh": "编目灵对账册里任何一处微小出入都极度敏感。"
+        },
+        {
+          "question_id": "en_v2_l3_014",
+          "word": "deteriorate",
+          "tier": "L3",
+          "school_id": "corrupted",
+          "pos": "verb",
+          "phonetic": "/dɪˈtɪəriəreɪt/",
+          "meaning_zh": "恶化，变坏",
+          "note_zh": "它在潮湿暗巷中巡游，以受潮恶化的残页为食。"
+        }
+      ]
+    },
+    {
+      "id": "ember_keeper",
+      "name": "余烬守书者",
+      "en_name": "Ember Book-Keeper",
+      "category": "boss",
+      "is_fear": false,
+      "night": 1,
+      "zone_id": "vault",
+      "location_zh": "第一夜 · 钟楼书库（夜班 Boss）",
+      "members": [
+        "ember_keeper"
+      ],
+      "base_stats": {
+        "hp": 56,
+        "atk": 13,
+        "def": 6,
+        "spd": 4,
+        "break_threshold": 12
+      },
+      "signature_cycle": [
+        {
+          "name": "摆击",
+          "en_name": "Censer Swing",
+          "intent": "attack",
+          "hits": [
+            10
+          ]
+        },
+        {
+          "name": "举锤蓄力",
+          "en_name": "Raise Ember Hammer",
+          "intent": "charge",
+          "hits": [],
+          "break_at": 12
+        },
+        {
+          "name": "重锤（半血增至 25）",
+          "en_name": "Ember Slam",
+          "intent": "heavy_attack",
+          "hits": [
+            21
+          ],
+          "phase2_hits": [
+            25
+          ],
+          "broken": {
+            "name": "护书弱击",
+            "en_name": "Guarded Tap",
+            "hits": [
+              7
+            ],
+            "armor": 2
+          }
+        }
+      ],
+      "weakness_and_break_tip": {
+        "zh": "半血（≤ 28 HP）进入二阶段，摆击与重锤伤害提升。核心破局点是第 2 拍「举锤蓄力」：备好高破势牌或「迅捷/洞穿真言」打满 12 点破势，迫使其收锤护书，即可安全度过重锤拍。",
+        "en": "Enters Phase 2 at half HP with heavier swings. Save high-Break cards or Swift/Piercing combos for turn two to deal 12 Break and force its 21-25 damage slam into a 7-damage tap.",
+        "recommended_enchant": "hardened",
+        "recommended_status": "vulnerable"
+      },
+      "rare_drops": [
+        {
+          "id": "cloak_starfold",
+          "name_zh": "折星披风",
+          "qty": "1（首通）",
+          "rarity": "rare"
+        },
+        {
+          "id": "shard_starpage",
+          "name_zh": "星页残卷",
+          "qty": "65–80",
+          "rarity": "common"
+        },
+        {
+          "id": "ancient_blessing_choice",
+          "name_zh": "远古书库赐福（三选一）",
+          "qty": "1",
+          "rarity": "legendary"
+        }
+      ],
+      "bilingual_lore": {
+        "title_zh": "守着最后一点炉火烘干湿书的铁匠守夜人",
+        "title_en": "The Night Blacksmith Drying Damp Folios by Dying Coals",
+        "entry_zh": "他曾发誓替整座图书馆保存每一册怕潮的旧书。雾气越重，他举起余烬重锤的力道就越急切——直到有人在牌局里证明自己同样坚韧，他才肯放心把暖灯与折星披风交给后辈。",
+        "entry_en": "He swore to preserve every damp volume against the sea fog. Only a keeper resilient enough to weather his glowing hammer earns his trust, his hearth-warmth, and the Starfold Cloak."
+      },
+      "keywords": [
+        {
+          "question_id": "en_v1_l2_016",
+          "word": "preserve",
+          "tier": "L2",
+          "school_id": "hardened",
+          "pos": "verb",
+          "phonetic": "/prɪˈzɜːv/",
+          "meaning_zh": "保护，保存",
+          "note_zh": "余烬守书者终夜守着炭火，只为保护藏书不受潮。"
+        },
+        {
+          "question_id": "en_v1_l3_003",
+          "word": "resilient",
+          "tier": "L3",
+          "school_id": "hardened",
+          "pos": "adjective",
+          "phonetic": "/rɪˈzɪliənt/",
+          "meaning_zh": "有韧性的，能从挫折中恢复的",
+          "note_zh": "唯有顶住半血狂攻的坚韧牌组，方能通过首夜试炼。"
+        }
+      ]
+    },
+    {
+      "id": "page_beast",
+      "name": "噬页钟兽",
+      "en_name": "Page-Devouring Bell Beast",
+      "category": "boss",
+      "is_fear": false,
+      "night": 2,
+      "zone_id": "bridge",
+      "location_zh": "第二夜 · 钟楼正门（夜班 Boss）",
+      "members": [
+        "page_beast"
+      ],
+      "base_stats": {
+        "hp": 88,
+        "atk": 16,
+        "def": 7,
+        "spd": 6,
+        "break_threshold": 12
+      },
+      "signature_cycle": [
+        {
+          "name": "吞页蓄力（二阶段破势 14）",
+          "en_name": "Page-Swallow Charge",
+          "intent": "charge",
+          "hits": [],
+          "break_at": 12,
+          "phase2_break_at": 14
+        },
+        {
+          "name": "钟鸣（半血为 13×2 双响）",
+          "en_name": "Bell Toll / Twin Toll",
+          "intent": "heavy_attack",
+          "hits": [
+            21
+          ],
+          "phase2_hits": [
+            13,
+            13
+          ],
+          "broken": {
+            "name": "哑钟 / 两声闷响",
+            "en_name": "Muffled Toll",
+            "hits": [
+              6
+            ],
+            "phase2_hits": [
+              4,
+              4
+            ]
+          }
+        },
+        {
+          "name": "护钟回防",
+          "en_name": "Bell Shell Guard",
+          "intent": "attack_guard",
+          "hits": [
+            6
+          ],
+          "armor": 5,
+          "phase2_hits": [
+            8
+          ],
+          "phase2_armor": 7
+        }
+      ],
+      "weakness_and_break_tip": {
+        "zh": "首拍即蓄力！必须开局就抢攻破势（一阶段 12 点 / 半血二阶段 14 点）。半血后「双响钟鸣」高达 13×2，若能用「狂热禁言」或「共鸣真言」攒满异界连携爆发，可在吞页拍一举破钟斩杀。",
+        "en": "Charges immediately on turn one (12 Break in Phase 1, 14 in Phase 2). Break it early to blunt its 13x2 Twin Toll, and unleash a Resonant or Corrupted burst while its jaw is open.",
+        "recommended_enchant": "resonant",
+        "recommended_status": "doom"
+      },
+      "rare_drops": [
+        {
+          "id": "shard_starpage",
+          "name_zh": "星页残卷",
+          "qty": "95–120",
+          "rarity": "common"
+        },
+        {
+          "id": "tool_clock_chrono",
+          "name_zh": "钟楼金芯怀表（线索/图纸）",
+          "qty": "1",
+          "rarity": "epic"
+        },
+        {
+          "id": "ancient_blessing_choice",
+          "name_zh": "远古书库赐福（三选一）",
+          "qty": "1",
+          "rarity": "legendary"
+        }
+      ],
+      "bilingual_lore": {
+        "title_zh": "每逢封雾便沿公簿寻名而来的巨钟影兽",
+        "title_en": "The Belfry Shadow Drawn to Overdue Names in the Mist",
+        "entry_zh": "每当雾气弥漫整条青石街、午夜借期逼近截止时刻，钟楼深处便会苏醒这头由铜铃与残页拼成的巨兽。它吞噬写着「回家」的页码，只为让所有人都停留在无人敲钟的漫长黑夜里。",
+        "entry_en": "When the pervasive mist seals the street and the midnight deadline draws near, this belfry beast wakes from tangled bronze and torn folios. It swallows every page about returning home so the night may never end."
+      },
+      "keywords": [
+        {
+          "question_id": "en_v2_l2_019",
+          "word": "deadline",
+          "tier": "L2",
+          "school_id": "gilded",
+          "pos": "noun",
+          "phonetic": "/ˈdedlaɪn/",
+          "meaning_zh": "截止时间",
+          "note_zh": "午夜还书的截止钟声一响，噬页钟兽便会现身。"
+        },
+        {
+          "question_id": "en_v1_l3_020",
+          "word": "pervasive",
+          "tier": "L3",
+          "school_id": "corrupted",
+          "pos": "adjective",
+          "phonetic": "/pəˈveɪsɪv/",
+          "meaning_zh": "无处不在的，弥漫的",
+          "note_zh": "钟声与浓雾弥漫整条街区，吞噬未归还的书页。"
+        }
+      ]
+    },
+    {
+      "id": "former_keeper",
+      "name": "上一任守灯人",
+      "en_name": "The Former Lamplight Keeper",
+      "category": "boss",
+      "is_fear": false,
+      "night": 3,
+      "zone_id": "clock_back",
+      "location_zh": "第三夜 · 钟盘背面（隐藏终章 Boss）",
+      "members": [
+        "former_keeper"
+      ],
+      "base_stats": {
+        "hp": 72,
+        "atk": 14,
+        "def": 6,
+        "spd": 7,
+        "break_threshold": 0
+      },
+      "signature_cycle": [
+        {
+          "name": "旧灯引路",
+          "en_name": "Old Lantern Lead",
+          "intent": "attack_guard",
+          "hits": [
+            9
+          ],
+          "armor": 4
+        },
+        {
+          "name": "移灯照位（预告）",
+          "en_name": "Shift the Lamp (Telegraph)",
+          "intent": "telegraph",
+          "hits": [
+            7
+          ],
+          "armor": 6,
+          "telegraph_lamp": true
+        },
+        {
+          "name": "借来的灯 · 重叩",
+          "en_name": "Borrowed Lamp: Heavy Knock",
+          "intent": "special_trial",
+          "hits": [
+            14
+          ],
+          "lit_slot": true,
+          "keep_reward_block": 10
+        }
+      ],
+      "weakness_and_break_tip": {
+        "zh": "【招牌试炼 · 借来的灯】他没有拔剑，而是每逢第 3 回合照亮你手牌中的一个槽位：打掉它可抢攻，若替街坊保留这张牌到回合结束，下回合自动获 +10 护盾！搭配「坚韧/迅捷真言」控手牌，或以「鎏金真言」收官皆极契合。",
+        "en": "[Signature Trial: Borrowed Lamp] Every 3rd turn he illuminates one card slot in your hand: play it to push offense, or leave it unplayed to gain +10 Block next turn. Pair Swift draw or Hardened shields to master his rhythm.",
+        "recommended_enchant": "gilded",
+        "recommended_status": "thorns"
+      },
+      "rare_drops": [
+        {
+          "id": "relic_blank_card",
+          "name_zh": "无名借书证",
+          "qty": "1（隐藏结局）",
+          "rarity": "legendary"
+        },
+        {
+          "id": "shard_starpage",
+          "name_zh": "星页残卷",
+          "qty": "150–180",
+          "rarity": "common"
+        },
+        {
+          "id": "ledger_final_page",
+          "name_zh": "公簿三联末页（无数值剧情信物）",
+          "qty": "1",
+          "rarity": "legendary"
+        }
+      ],
+      "bilingual_lore": {
+        "title_zh": "把旧铜灯轻轻放在青石门槛上的前任守夜人",
+        "title_en": "The Predecessor Who Set His Brass Lamp on the Threshold",
+        "entry_zh": "他曾独自签下三户人家的名字，以为替别人借走黑夜就能换回黎明，却只让街上少了一扇亮灯的窗。那盏放在门槛上的旧铜灯令人心酸——直到你递出三枚针孔的空白底联，他终于把桌面挪出一半，静候有人同坐。",
+        "entry_en": "He once signed every name alone, hoping to borrow the dark on behalf of the street, only to watch one window go dim. His quiet lamp on the threshold is deeply poignant, until your three-pinhole receipt proves every house can sign for itself."
+      },
+      "keywords": [
+        {
+          "question_id": "en_v1_l1_001",
+          "word": "borrow",
+          "tier": "L1",
+          "school_id": "gilded",
+          "pos": "verb",
+          "phonetic": "/ˈbɒrəʊ/",
+          "meaning_zh": "借入",
+          "note_zh": "「借来的灯」既是他的试炼，也是他曾独自背负的心结。"
+        },
+        {
+          "question_id": "en_v2_l3_017",
+          "word": "poignant",
+          "tier": "L3",
+          "school_id": "resonant",
+          "pos": "adjective",
+          "phonetic": "/ˈpɔɪnjənt/",
+          "meaning_zh": "令人心酸的，感人至深的",
+          "note_zh": "门槛上那盏无人认领的旧铜灯，藏着全作最令人心酸的留白。"
+        }
+      ]
+    }
+  ]
+}
