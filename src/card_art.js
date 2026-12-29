@@ -1,5 +1,13 @@
-// 《雾灯图书馆》全 30 张卡牌独立手绘版画 / 彩绘玻璃风格矢量插画库（零 AI 复用贴图，100% WebView 87 离线内联 SVG）
+// 《雾灯图书馆》全 36 张卡牌独立手绘版画 / 彩绘玻璃风格矢量插画库（零 AI 复用贴图，100% WebView 87 离线内联 SVG）
 function renderCardIllustrationSvg(cardId, roleTag, rarity) {
+  if (typeof window !== 'undefined' && window.RiverArt) {
+    var leaf = window.RiverArt.card(cardId);
+    if (leaf) return leaf;
+  }
+  if (typeof window !== 'undefined' && typeof window.renderCardArtV110 === 'function') {
+    var extSvg = window.renderCardArtV110(cardId, roleTag, rarity);
+    if (extSvg) return extSvg;
+  }
   var palettes = {
     attack: { bg1: '#2a1414', bg2: '#54211b', acc: '#f4c76b', sub: '#e67e55', line: '#fff1cc' },
     guard: { bg1: '#102429', bg2: '#1f4950', acc: '#80e5d7', sub: '#f4cd7c', line: '#e0fff9' },

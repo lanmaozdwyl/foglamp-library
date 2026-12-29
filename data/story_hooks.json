@@ -1,0 +1,442 @@
+{
+  "schema_version": "foglamp.story_hooks.v1",
+  "note": "v1.1 工程 B3 剧情扩容：第四夜主线《留灯的人》三幕大纲、借书人名录 12 位、群像支线 6 条。所有 map_id 均对应 map_topology_v3.json 的 27 张标准图；anchor 对应各地图 landmark/hiddenPath id，供 app.js 叙事触发器按图接线。",
+  "night4": {
+    "id": "night4_the_lamp_keeper",
+    "title": "第四夜 · 留灯的人",
+    "unlock_flag": "night4_unlock",
+    "unlock_hint": "旧书摊的续借条还差最后一行没有签名……听说那行字迹，比长街的雾还要旧。",
+    "synopsis": "续借条的最后一行字迹不属于长街上任何一个人。循着墨迹上山，守灯人与「前任」的真相在灯塔灯室收束：最后一位借书人就是留灯的人自己。三幕共 12 个叙事点、4 段分支对白、1 场区域 Boss，通关后解锁挑战关「雾潮回廊」，并为隐藏结局强化章《第七码头》埋下伏笔。",
+    "acts": [
+      {
+        "act": 1,
+        "title": "第一幕 · 续借条的最后一行",
+        "scenes": ["street_west", "highland_path", "highland_gate"],
+        "scene_briefs": {
+          "street_west": "旧书摊打烊前，孩子把续借条压在灯下——最后一行的字迹被雾洇开，像很多年前写下的。",
+          "highland_path": "山道麓口七步一盏的灯柱尽头，石碑背面拓着同一行字。",
+          "highland_gate": "石门楼挡住去路，门环内侧刻着小字，守门纸偶借灯辨人。"
+        },
+        "narrative_points": [
+          {
+            "id": "np4_1_renewal_line",
+            "map": "street_west",
+            "anchor": "lm_street_renewal",
+            "title": "续借条 · 最后一行",
+            "beat": "条子上前几行的签名都是长街的熟人，唯独最后一行的墨色发灰、笔画下沉——像有人隔着三十年在写同一个字。"
+          },
+          {
+            "id": "np4_1_vendor_tale",
+            "map": "street_west",
+            "anchor": "lm_street_vendor",
+            "title": "摊主的旧话",
+            "beat": "摊主说这张条子每夜都会自己回到摊上，谁也没见过送条的人；只有灯灭的晚上，它才会消失一夜。"
+          },
+          {
+            "id": "np4_1_path_stele",
+            "map": "highland_path",
+            "anchor": "lm_path_stone",
+            "title": "山道石碑的背拓",
+            "beat": "石碑正面辨不清刻字，背面却拓着同一行借书人笔迹：灯在，书就在。"
+          },
+          {
+            "id": "np4_1_gate_ring",
+            "map": "highland_gate",
+            "anchor": "lm_gate_ring",
+            "title": "门环内侧的小字",
+            "beat": "门环内侧刻着：数潮的人不数日子。铜锈只积了薄薄一层——常有人来摸它。"
+          }
+        ],
+        "dialogue_points": [
+          {
+            "id": "dp4_1_child_ask",
+            "map": "street_west",
+            "anchor": "lm_street_child",
+            "speaker": "捧书的孩子",
+            "lines": [
+              "山上有灯，可从来没有人把书还到山上去。",
+              "守灯的爷爷说，书放在灯下就不会长霉。可是他一次也没有下山来取过……",
+              "替我把这一行签了吗？就一行。"
+            ],
+            "branch": {
+              "agree": "应下孩子的请求 → 获得「山道地图残页」（解锁 highland_path 的雾缝暗道提示），并点亮 street_west 的上山坡道旗标。",
+              "decline": "婉拒 → 孩子自己把条子收好（好感微降，碎片奖励减半，不影响主线推进）。"
+            }
+          },
+          {
+            "id": "dp4_1_gate_puppet",
+            "map": "highland_gate",
+            "anchor": "lm_gate_puppet",
+            "speaker": "守门纸偶",
+            "lines": [
+              "门环认灯不认人。",
+              "你的灯影是暖的……三十年了，第一次有暖的上来。",
+              "过去吧。替我看看，他数到第几道潮了。"
+            ],
+            "branch": {
+              "default": "提灯照环（自动触发）→ 石门开启，获得线索「门环拓片」。无失败态。"
+            }
+          }
+        ]
+      },
+      {
+        "act": 2,
+        "title": "第二幕 · 数潮汐的人",
+        "scenes": ["highland_ridge", "highland_shrine", "lighthouse_stair"],
+        "scene_briefs": {
+          "highland_ridge": "雾林里结着红绳的灯绳一直伸向雾上，界木的刻痕被人定期描新。",
+          "highland_shrine": "旧灯龛里本该只有三盏灯，第四盏长明；祈签架上系满了同一句话。",
+          "lighthouse_stair": "盘梯铜灯一圈十二盏，墙上的潮汐刻痕密得吓人。"
+        },
+        "narrative_points": [
+          {
+            "id": "np4_2_boundary_mark",
+            "map": "highland_ridge",
+            "anchor": "lm_ridge_boundary",
+            "title": "倒伏界木的新刻",
+            "beat": "界木上的旧刻痕被人定期用灯烟描新——山上有人常走这条路，却从不留下脚印。"
+          },
+          {
+            "id": "np4_2_ridge_view",
+            "map": "highland_ridge",
+            "anchor": "lm_ridge_view",
+            "title": "雾上的灯",
+            "beat": "雾层裂开一线，灯塔的光在雾上走，不快不慢——像有人提着它，一步一步巡夜。"
+          },
+          {
+            "id": "np4_2_shrine_fourth",
+            "map": "highland_shrine",
+            "anchor": "lm_shrine_niche",
+            "title": "长明的第四盏",
+            "beat": "龛碑写着「借一晚，还一世」。前三盏灯早就冷了，只有第四盏还温着——它不是点给神的，是点给晚归人的。"
+          },
+          {
+            "id": "np4_2_tide_marks",
+            "map": "lighthouse_stair",
+            "anchor": "lm_stair_marks",
+            "title": "三十年的潮痕",
+            "beat": "刻痕从梯脚一直排到梯顶，每一格是一道没有回来的潮。最深的那几道，刻痕边缘都磨得发亮。"
+          }
+        ],
+        "dialogue_points": [
+          {
+            "id": "dp4_2_patrol_hint",
+            "map": "highland_ridge",
+            "anchor": "lm_ridge_rope",
+            "speaker": "灯绳上的祈签（旁白）",
+            "lines": [
+              "巡林者数的是雾，不是人。",
+              "绕兽径走，别踩苔；或者，把你的灯举得再亮一点。"
+            ],
+            "branch": {
+              "fight": "正面讨伐 FEAR「雾潮巡林者」→ 额外获得星页残卷与「巡林者的铜哨」材料。",
+              "sneak": "经雾林兽径暗道绕行 → 保留灯油，兽径尽头有独立奖励。"
+            }
+          },
+          {
+            "id": "dp4_2_shrine_vow",
+            "map": "highland_shrine",
+            "anchor": "lm_shrine_ema",
+            "speaker": "祈签（众声）",
+            "lines": [
+              "愿灯等到我回来。",
+              "愿灯等到我回来。",
+              "……愿灯等到我回来。"
+            ],
+            "branch": {
+              "default": "读完签文 → 获得「守灯人的祷词抄页」，lighthouse_stair 的潮痕叙事点解锁前置。"
+            }
+          }
+        ]
+      },
+      {
+        "act": 3,
+        "title": "第三幕 · 合像与留灯",
+        "scenes": ["lighthouse_top"],
+        "scene_briefs": {
+          "lighthouse_top": "灯室巨灯的灯罩上叠着三张面孔的剪影。战毕，守望者把那本《留灯的人》递还给你——扉页上三个名字，其一被雾封着。"
+        },
+        "narrative_points": [
+          {
+            "id": "np4_3_triple_face",
+            "map": "lighthouse_top",
+            "anchor": "lm_lamptop_lamp",
+            "title": "合像之灯",
+            "beat": "巨灯灯罩上叠着三张面孔的剪影：一位提灯的、一位修表的、一位从未露面的——雾潮合像由此而生。"
+          },
+          {
+            "id": "np4_3_last_borrower",
+            "map": "lighthouse_top",
+            "anchor": "lm_lamptop_borrower",
+            "title": "名录的最后一页",
+            "beat": "借书人名录最后一页的「借书人」一栏没有名字，只画了一盏灯——最后一位借书人，就是留灯的人自己。"
+          },
+          {
+            "id": "np4_3_journal_end",
+            "map": "lighthouse_top",
+            "anchor": "lm_lamptop_journal",
+            "title": "守望者手记的末条",
+            "beat": "手记最后一条写着：如果我忘了名字，请把灯当作我的名字。"
+          },
+          {
+            "id": "np4_3_trial_stele",
+            "map": "corridor_of_light",
+            "anchor": "lm_trial_stele",
+            "title": "回廊石碑亮起",
+            "beat": "战后石碑浮出潮汐般的刻度——雾潮试炼「雾潮回廊」开启，八波守灯之战在此等待后来者。"
+          }
+        ],
+        "dialogue_points": [
+          {
+            "id": "dp4_3_keeper_meet",
+            "map": "lighthouse_top",
+            "anchor": "lm_lamptop_keeper",
+            "speaker": "灯塔守望者",
+            "lines": [
+              "你们来还书？这本书的借书人……是全城的人。",
+              "灯不是我点的。是每一张续借条，替我点的。",
+              "名字这种东西，雾一浓就会丢。丢过一次的人，才学会留灯。"
+            ],
+            "branch": {
+              "ask_name": "问他的名字 → 获得 lore「被雾封住的名字」（第七码头伏笔）。",
+              "ask_former": "问「前任」是谁 → 获得 lore「三张面孔的剪影」，灯室巨灯叙事点补全。",
+              "ask_lamp": "问他为什么留灯 → 获得 lore「借一晚，还一世」，全队回复状态。三支线可逐一触发，互不影响结局。"
+            }
+          },
+          {
+            "id": "dp4_3_after_boss",
+            "map": "lighthouse_top",
+            "anchor": "lm_lamptop_journal",
+            "speaker": "灯塔守望者（战后）",
+            "lines": [
+              "《留灯的人》……替我还了它吧。就放在你们够得到的地方。",
+              "潮退之后，第八码头见。"
+            ],
+            "branch": {
+              "default": "收取《留灯的人》→ 主线第四夜完成，flag「night4_clear」点亮，挑战关与隐藏结局强化章《第七码头》（需集齐 12 位借书人名录）解锁提示弹出。"
+            }
+          }
+        ],
+        "boss": {
+          "id": "mist_tide_warden",
+          "name": "灯塔巡夜人 · 雾潮合像",
+          "map": "lighthouse_top",
+          "encounter_id": "boss_lighthouse_tide",
+          "trigger": "进入灯室并阅读守望者手记（np4_3_journal_end）后，向灯罩方向走到热区自动触发。",
+          "after": "战后守灯对白 dp4_3_after_boss，解锁 flag night4_clear 与挑战关 corridor_of_light。"
+        }
+      }
+    ],
+    "hook_map_coverage": {
+      "note": "「第四夜 · 留灯的人」主线钩子按契约埋入灯塔高地三图及以上：highland_path（续借条最后一行／山道石碑）、highland_gate（门环刻字）、highland_ridge（界木与雾上之灯）、highland_shrine（长明第四盏）、lighthouse_stair（三十年潮痕）、lighthouse_top（守望者与名录末页）。",
+      "maps": ["highland_path", "highland_gate", "highland_ridge", "highland_shrine", "lighthouse_stair", "lighthouse_top"]
+    }
+  },
+  "borrower_registry": {
+    "title": "借书人名录",
+    "note": "收集支线：12 位借书人的还书短篇散布全图支路与叙事点，集齐后解锁隐藏结局强化章《第七码头》。每个条目在所在地图有对应「借书人名录」线索地标，玩家走近即可收录。",
+    "reward_for_complete": {
+      "flag": "registry_complete",
+      "unlock": "隐藏结局强化章《第七码头》",
+      "hint": "名录收齐的那晚，还书口会收到一封没有署名的信……"
+    },
+    "entries": [
+      {
+        "index": 1,
+        "name": "白伯 · 修伞人",
+        "book": "《潮汐与伞骨》",
+        "map_id": "hall_entry",
+        "anchor": "lm_hall_borrower",
+        "line": "伞骨断了可以修，灯灭了，就得有人摸黑去点。"
+      },
+      {
+        "index": 2,
+        "name": "沈砚 · 画灯塔的人",
+        "book": "《海岸线图志》",
+        "map_id": "hall_annex",
+        "anchor": "lm_hallannex_borrower",
+        "line": "我把灯塔画进图里，却总画不出守灯人的背影。"
+      },
+      {
+        "index": 3,
+        "name": "阿潮 · 渔娘",
+        "book": "《雾中渔汛》",
+        "map_id": "street_west",
+        "anchor": "lm_street_borrower",
+        "line": "雾大的日子鱼不咬钩；可灯亮着，船就敢往回走。"
+      },
+      {
+        "index": 4,
+        "name": "小满 · 灯架巷学徒",
+        "book": "《灯油配比手册》",
+        "map_id": "street_east",
+        "anchor": "lm_street_east_borrower",
+        "line": "师父教我省油，守灯人却把整夜的油都点给雾。"
+      },
+      {
+        "index": 5,
+        "name": "老更 · 守夜更夫",
+        "book": "《更漏与钟摆》",
+        "map_id": "clocktower_plaza",
+        "anchor": "lm_plaza_borrower",
+        "line": "钟摆走一格，我在长街走一个来回；后半程，是灯替我守的。"
+      },
+      {
+        "index": 6,
+        "name": "蓝衫 · 抄潮汐表的人",
+        "book": "《潮汐时刻表》",
+        "map_id": "corridor_mid",
+        "anchor": "lm_corridormid_borrower",
+        "line": "潮水不等人，可留灯的人，等每一个晚归的人。"
+      },
+      {
+        "index": 7,
+        "name": "阿契 · 订契约的人",
+        "book": "《纸的脾气》",
+        "map_id": "binder_shop",
+        "anchor": "lm_binder_borrower",
+        "line": "纸记得每一道折痕，就像码头记得每一次潮水。"
+      },
+      {
+        "index": 8,
+        "name": "荻嫂 · 桥洞洗衣妇",
+        "book": "《水边草木志》",
+        "map_id": "bridge_under",
+        "anchor": "lm_bridgeunder_borrower",
+        "line": "苇根缠住的东西，水退了自然看得见。"
+      },
+      {
+        "index": 9,
+        "name": "苇生 · 写水志的人",
+        "book": "《下游水志》",
+        "map_id": "river_flat",
+        "anchor": "lm_river_borrower",
+        "line": "下游的人不认得上游的灯，却夜夜借着它的光赶路。"
+      },
+      {
+        "index": 10,
+        "name": "蓝先生 · 码头账房",
+        "book": "《货物与潮账》",
+        "map_id": "wharf_yard",
+        "anchor": "lm_wharf_borrower",
+        "line": "账能对清，潮对不清；灯亮着，账就丢不了。"
+      },
+      {
+        "index": 11,
+        "name": "鸢婆婆 · 摆渡纸鸢师",
+        "book": "《藻纹与水路》",
+        "map_id": "algae_canal",
+        "anchor": "lm_canal_borrower",
+        "line": "水路认灯不认人，藻纹是水写的字。"
+      },
+      {
+        "index": 12,
+        "name": "留灯的人 · 灯塔守望者（最后一位借书人）",
+        "book": "《留灯的人》",
+        "map_id": "lighthouse_top",
+        "anchor": "lm_lamptop_borrower",
+        "line": "借书条上只有一行：这本书，我替全城的人借。"
+      }
+    ]
+  },
+  "ensemble_quests": [
+    {
+      "id": "eq_stall_family",
+      "name": "摊主父女 · 摊布下的续借条",
+      "maps": ["street_west"],
+      "anchors": ["lm_street_vendor", "lm_street_child", "lm_street_renewal"],
+      "beats": [
+        "孩子的书被夜雾打湿，摊布下的灯烘不干字迹——他不敢拿去借还台。",
+        "替摊主找回被风吹下露台的旧书页（联动 street_west 二楼露台与窄巷暗道）。",
+        "孩子在续借条上签下自己的名字，摊主第一次允许他守夜灯。"
+      ],
+      "reward": { "shards": 30, "lore": "lore_stall_receipt", "note": "同时为第四夜解锁提示「night4_unlock」铺垫。" },
+      "note": "三段可选对话，绑定长街西段的采集与露台探索。"
+    },
+    {
+      "id": "eq_lamp_apprentice",
+      "name": "修灯匠学徒 · 试衣灯圈的第十三盏",
+      "maps": ["workshop_indoor", "bridge_upper"],
+      "anchors": ["lm_workshop_apprentice", "lm_workshop_fitting", "lm_bridge_posts"],
+      "beats": [
+        "学徒清点试衣灯圈，发现少配了第十三盏——账上写它「借出去了」。",
+        "上桥面回收旧灯罩：桥头余烬灯柱下压着当年借走的那盏。",
+        "灯圈补全，学徒第一次独立点亮整圈灯。"
+      ],
+      "reward": { "oil": "oil_amber", "material": "material_lampshade", "note": "奖励琥珀灯油与旧灯罩材料。" },
+      "note": "修灯匠学徒群像线，桥面回收段与余烬桥头 FEAR 巡游路线部分重叠，形成轻风险。"
+    },
+    {
+      "id": "eq_binder_grandma",
+      "name": "装铺祖母 · 第三根织带",
+      "maps": ["binder_shop", "binder_attic"],
+      "anchors": ["lm_binder_grandma", "lm_binder_ribbons", "hp_binder_cabinet"],
+      "beats": [
+        "祖母量了三回手围，第三根织带始终没上机。",
+        "织带柜暗格里的装订簿残页写明：第三根带子是为忘名者留的。",
+        "孙女把带尾系上阁楼窗棂——从今往后，忘名的人顺带就能找到门。"
+      ],
+      "reward": { "lore": "lore_grandma_ribbon", "enchant_item": "enchant_ribbon_mark", "note": "联动织带柜暗格暗道（hp_binder_cabinet）。" },
+      "note": "装铺祖母与孙女群像线，为第三夜钟盘背面「前任」戏份补前史。"
+    },
+    {
+      "id": "eq_old_librarian",
+      "name": "老馆员 · 名录的第一页",
+      "maps": ["hall_entry", "hall_annex"],
+      "anchors": ["lm_hall_keeper", "lm_hall_slot", "lm_hallannex_ledger"],
+      "beats": [
+        "还书口插着一把没人认领的伞，伞骨上系着名录第 1 页的拓片。",
+        "馆藏回廊的旧档匣里，老馆员补齐名录缺失的首行。",
+        "老馆员把名录托付给你：接下来的一页，得去雾里找。"
+      ],
+      "reward": { "lore": "lore_registry_page1", "note": "借书人名录收集线的引导任务，完成后名录 UI 正式点亮。" },
+      "note": "老馆员群像线，序幕即可触发，作为 12 位借书人收集线的总引子。"
+    },
+    {
+      "id": "eq_wharf_faction",
+      "name": "码头双阵营 · 两本潮账",
+      "maps": ["wharf_yard", "wharf_loft"],
+      "anchors": ["lm_wharf_notice", "lm_loft_blue", "lm_loft_red"],
+      "beats": [
+        "货场告示墙上并排贴着蓝章与红章两张招工单，都要求「今晚登账」。",
+        "阁架对账：蓝章账房与红章工头的两本潮账，各少了同一页。",
+        "把缺失的页拼回去——两本账合上时，两边都默许了同一盏码头长明灯。"
+      ],
+      "reward": {
+        "branch_blue": "先替蓝章登账 → 潮账归档，奖励「防潮柏油灯油」与蓝章信物。",
+        "branch_red": "先替红章清点 → 货栈夜航，奖励「星页残卷×60」与红章信物。",
+        "branch_both": "拼页和解（需完成前两段）→ 双方各让一步，奖励两份信物与 lore「码头长明灯公约」。"
+      },
+      "note": "双阵营支线：分支只影响奖励与好感，不影响结局；契约要求的双阵营支线锚点即此线。"
+    },
+    {
+      "id": "eq_canal_kite",
+      "name": "摆渡纸鸢师 · 藻纹拓片",
+      "maps": ["algae_canal", "algae_grotto"],
+      "anchors": ["lm_canal_boxes", "lm_canal_borrower", "lm_grotto_lamp"],
+      "beats": [
+        "沉箱书捆随潮起落，鸢婆婆的纸鸢替船引路——先泛舟，再打捞。",
+        "藻纹拓片拼出旧水路图：水穴深处有一盏不该灭的灯骸。",
+        "水下灯骸确认为前任守灯人的旧灯，鸢婆婆把它系上纸鸢，放回水面。"
+      ],
+      "reward": { "lore": "lore_algae_map", "shards": 45, "note": "水道采集（沉箱书捆）与泛舟玩法锚点即此线。" },
+      "note": "水道支线：覆盖 algae_canal 泛舟行进与 algae_grotto 水穴 FEAR 区，与采集玩法绑定。"
+    }
+  ],
+  "world_anchors": {
+    "wharf_faction": {
+      "summary": "码头旧仓双阵营支线：蓝章账房（规矩与账目）与红章工头（力气与航期）共用一盏码头灯；支线入口在 wharf_yard 双阵营告示，转折在 wharf_loft 两本潮账。",
+      "maps": ["wharf_yard", "wharf_loft"],
+      "anchors": ["lm_wharf_notice", "lm_loft_blue", "lm_loft_red"]
+    },
+    "waterway_collect_boat": {
+      "summary": "藻痕水道采集与泛舟：river_culvert 渠口的泛舟木牌标注潮汐时刻；algae_canal 的沉箱书捆为周期采集点（潮退才现），algae_grotto 水下灯骸为叙事终点。",
+      "maps": ["river_culvert", "algae_canal", "algae_grotto"],
+      "anchors": ["lm_culvert_board", "lm_canal_boxes", "lm_canal_pier", "lm_grotto_lamp"]
+    },
+    "night4_hook": {
+      "summary": "第四夜主线钩子分布：street_west 续借条（入口）→ 灯塔高地六图层层收束 → lighthouse_top 灯室决战与真相。",
+      "maps": ["street_west", "highland_path", "highland_gate", "highland_ridge", "highland_shrine", "lighthouse_stair", "lighthouse_top"]
+    }
+  }
+}

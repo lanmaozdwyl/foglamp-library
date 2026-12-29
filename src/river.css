@@ -1,0 +1,344 @@
+/* 夜航书局 · 720 高的横屏舞台。书桌定宽，两侧向宽屏延伸的是同一片夜色。 */
+.rv-screen{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;z-index:3;display:grid;place-items:center;pointer-events:auto;--paper:#f4e4bf;--amber:#efc27f;--mist:#b2c4ce;--jade:#9de0d4;--edge:#b98c516e;background:radial-gradient(ellipse at 23% 39%,#214054,transparent 59%),radial-gradient(ellipse at 87% 16%,#342b3a,transparent 58%),#081525;color:var(--paper);font-size:18px;text-align:left;line-height:1.48}
+.rv-screen:before{content:'';position:absolute;top:0;right:0;bottom:0;left:0;inset:0;pointer-events:none;background:repeating-linear-gradient(104deg,#d9ac7204 0,#d9ac7204 1px,transparent 2px,transparent 6px);border:10px solid #0b172858;box-shadow:inset 0 0 110px #030b17a8}
+.rv-desk{position:relative;width:1224px;height:686px;display:grid;grid-template-rows:68px 576px 42px}
+.rv-desk>header,.rv-desk>footer,.rv-row{display:flex;align-items:center;gap:12px;min-width:0}
+.rv-desk>header{justify-content:space-between;border-bottom:1px solid var(--edge);padding:0 0 10px}
+.rv-desk>footer{color:#a7b8c5;font-size:15px;letter-spacing:.065em;gap:20px;padding:9px 1px 0}
+.rv-desk>footer i{flex:1;height:1px;background:linear-gradient(90deg,#ddab6255,#ddab621a)}
+.rv-screen svg{display:block;pointer-events:none}
+.rv-screen p,.rv-screen h2,.rv-screen h3{margin:0}
+.rv-screen h2,.rv-screen h3,.rv-brand strong,.rv-caption,.rv-quote,.rv-stamp,.rv-volume b,.rv-book b,.rv-aboard strong,.rv-poem-btn,.rv-room-foot b{font-family:var(--serif)}
+.rv-screen h2{font-size:29px;line-height:1.32;letter-spacing:.03em;font-weight:600;color:#ffebbb}
+.rv-screen h3{font-size:23px;line-height:1.4;letter-spacing:.025em;color:#ffe7b3}
+.rv-screen p{font-size:18px;line-height:1.64}
+.rv-screen hr{width:100%;border:0;border-top:1px solid var(--edge);margin:5px 0}
+.rv-screen .rv-sub,.rv-screen .rv-mint{font-size:16px;color:var(--mist);line-height:1.55}
+.rv-screen .rv-mint{color:var(--jade)}
+.rv-screen .rv-quote{font-size:22px;line-height:1.65;color:#fff0d1;letter-spacing:.02em}
+.rv-kicker{display:block;font-size:15px;line-height:1.4;color:var(--amber);letter-spacing:.08em}
+.rv-stamp{border:1px solid #a1c4c048;color:#b4ddd7;background:#0a203380;padding:5px 9px;border-radius:4px;font-size:16px;white-space:nowrap}
+.rv-note{font:18px/1.65 var(--serif);color:#f1debd;background:linear-gradient(90deg,#9c6f3428,#9c6f3409);padding:12px 16px;border-left:2px solid #c49056}
+.rv-screen .rv-btn{flex-shrink:0;min-width:0;min-height:48px;line-height:1.4;padding:9px 16px;font-size:18px;white-space:normal;letter-spacing:.02em;color:#ede3cb;border:1px solid #b997695e;border-radius:6px;background:#243749;transition:background-color .14s,border-color .14s,transform .14s var(--nd-ease)}
+.rv-screen .rv-btn:disabled{opacity:.51}
+.rv-screen .rv-btn.rv-on{background:#224651;border-color:#82c6b9;color:#cdfff1}
+.rv-screen .rv-btn.rv-primary{border:1px solid #fbe6ac;background:linear-gradient(110deg,#d5a15d,#f9df9f 48%,#dfb16d);box-shadow:inset 0 0 0 3px #e6bd7e,inset 0 0 0 4px #7d502c66,0 4px 14px #03091244;color:#312015;font:600 20px/1.35 var(--serif);min-height:55px;padding:10px 18px;letter-spacing:.055em}
+.rv-screen .rv-battle{background:#4f3234;border-color:#d28767;color:#ffe2c0}
+.rv-screen .rv-danger{background:#582637;color:#ffd9c7;border-color:#b76962}
+.rv-screen .rv-quiet,.rv-screen .rv-tab,.rv-screen .rv-brand{background:transparent;border-color:transparent}
+.rv-screen .rv-quiet{font-size:16px;color:var(--jade);padding:5px 9px;min-height:43px}
+.rv-screen .rv-slim{padding:7px 14px;min-height:43px;font-size:16px;border-color:#bfac7f70;background:#142638}
+.rv-screen .rv-brand{gap:13px;padding:0 4px 0 0;justify-content:flex-start;min-width:265px}
+.rv-brand strong{color:#fee5b4;letter-spacing:.13em;font-size:27px;font-weight:500}
+.rv-brand em{font:22px var(--serif);padding:7px;border-radius:50%;border:1px solid #f3cc89;color:#f5cc85}
+.rv-nav{gap:4px}
+.rv-screen .rv-tab{min-width:100px;font-size:18px;letter-spacing:.1em;color:#c0c9cd;padding:9px 15px}
+.rv-screen .rv-tab.rv-on{background:linear-gradient(0deg,#b4763a2b,transparent);border-color:transparent;border-bottom-color:#f4c179;border-radius:0;color:#ffe5b3}
+.rv-aboard{gap:21px}
+.rv-aboard strong{font-size:23px}
+.rv-money{color:#efbf74;font-size:17px;letter-spacing:.055em;padding-left:4px}
+.rv-money:before{content:'✦';margin-right:7px}
+.rv-close{gap:20px;justify-content:flex-end;min-width:240px}
+.rv-inner{margin-top:18px;height:558px}
+.rv-split{display:grid;height:558px;grid-template-columns:800px 400px;gap:24px}
+.rv-split>*{min-width:0;min-height:0}
+.rv-split.rv-boat-split{grid-template-columns:812px 396px;gap:16px}
+.rv-inner>.rv-split:not(.rv-boat-split){animation:rv-unfold .24s var(--nd-ease) both}
+.rv-plate,.rv-case,.rv-popup,.rv-home,.rv-folio,.rv-board,.rv-memory{border-radius:9px;box-shadow:inset 0 0 0 1px var(--edge),inset 0 0 0 5px #1e283344,0 12px 22px #030c1938;background:linear-gradient(139deg,#1c3245,#122637 65%,#142030);position:relative}
+.rv-plate{display:flex;flex-direction:column;justify-content:flex-start;gap:12px;padding:23px 25px}
+.rv-side,.rv-scroll{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y;pointer-events:auto}
+.rv-side>*{flex-shrink:0}
+.rv-side::-webkit-scrollbar,.rv-scroll::-webkit-scrollbar{width:5px}
+.rv-side::-webkit-scrollbar-thumb,.rv-scroll::-webkit-scrollbar-thumb{background:#ba965f;border-radius:6px}
+.rv-side>.rv-btn,.rv-tail>.rv-btn{width:100%}
+.rv-tail{display:flex;flex-direction:column;gap:9px;margin-top:auto}
+.rv-between{justify-content:space-between}
+.rv-equal{gap:8px}
+.rv-screen .rv-equal>.rv-btn{flex:1;padding:9px 3px;font-size:17px}
+.rv-screen .rv-book{padding:0;justify-content:flex-start;position:relative;overflow:hidden;border-radius:5px;background:linear-gradient(90deg,#314759,#182838);width:100%;height:80px;gap:15px;border-color:#67869063}
+.rv-list{display:flex;flex-direction:column;gap:9px}
+.rv-mini{height:100%;width:111px;overflow:hidden;flex-shrink:0}
+.rv-mini svg,.rv-land>svg,.rv-memory>svg,.rv-wash>svg,.rv-ink>svg,.rv-board>svg,.rv-interior>svg,.rv-weathers svg{width:100%;height:100%}
+.rv-book span,.rv-volume span{display:block;min-width:0;flex:1;text-align:left}
+.rv-book b{font-size:22px;display:block;font-weight:600;line-height:1.47;letter-spacing:.07em}
+.rv-book .rv-kicker{font-size:13px;letter-spacing:0;white-space:nowrap}
+.rv-book i{font-style:normal;position:absolute;right:12px;bottom:16px;color:var(--jade);font-size:15px}
+.rv-home{overflow:hidden}
+.rv-interior{width:800px;height:474px;position:relative}
+.rv-interior:after,.rv-board:after,.rv-wash:after,.rv-land:after,.rv-memory:after,.rv-ink:after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;inset:0;border:1px solid #f9cf8596;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 5px #0a142a55}
+.rv-pin{position:absolute;transform:translate(-50%,-50%)}
+.rv-screen .rv-pin .rv-btn{min-height:47px;padding:7px 12px;gap:7px;font-size:16px;border-radius:24px;background:#121b27db;border-color:#e2b571a6;color:#e8d6b4;box-shadow:0 4px 17px #180e209c}
+.rv-pin i{width:8px;height:8px;border:1px solid #e6bc74;transform:rotate(45deg)}
+.rv-screen .rv-pin .rv-ready{color:#302216;background:#ffe5a9;border-color:#fff0c3}
+.rv-pin .rv-ready i{background:#bb5e31;animation:rv-pulse 2s ease-in-out infinite}
+.rv-pin .rv-done i{background:var(--jade);border-color:var(--jade)}
+.rv-screen .rv-pin .rv-done{color:#cef2e3;border-color:#b2d8c7}
+.rv-room-foot{height:84px;padding:0 23px;justify-content:space-between;gap:20px}
+.rv-room-foot span{color:#c6cfce;font-size:17px}
+.rv-room-foot b{font-size:21px;color:#ffe2a5}
+.rv-stack{display:flex;flex-direction:column;gap:14px}
+.rv-stack>.rv-plate{flex:1;justify-content:center}
+.rv-land,.rv-wash,.rv-memory,.rv-ink,.rv-weathers button{position:relative;overflow:hidden;border-radius:9px}
+.rv-land{height:310px;flex-shrink:0}
+.rv-land>div,.rv-wash>div,.rv-memory>div,.rv-ink>div{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;background:linear-gradient(90deg,#0b1828ec,#0d20338c 33%,transparent 75%);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:35px 48px;gap:12px;text-shadow:0 3px 8px #142336aa}
+.rv-screen .rv-land h2{font-size:44px;letter-spacing:.21em}
+.rv-land .rv-kicker,.rv-verse .rv-kicker{font-size:18px;color:#ffd897}
+.rv-screen .rv-caption{font-size:20px;letter-spacing:.09em;color:#d9e3df}
+.rv-screen .rv-letter{padding:20px 32px;gap:7px}
+.rv-letter>.rv-row{margin-top:7px}
+.rv-letter .rv-treasure{border:0;background:transparent;padding:0}
+.rv-treasure{border-top:1px solid var(--edge);padding:15px 0 2px;gap:16px}
+.rv-treasure b{font:600 22px/1.4 var(--serif)}
+.rv-leaf{width:113px;flex-shrink:0;border:1px solid #e5b779;border-radius:6px;overflow:hidden;box-shadow:0 6px 13px #06111b88}
+.rv-leaf svg,.rv-print svg{width:100%;height:auto}
+.rv-treasure h2{font-size:23px;margin:4px 0}
+.rv-treasure .rv-mint{font-size:15px}
+.rv-treasure .rv-kicker{font-size:14px}
+.rv-dock{gap:10px}
+.rv-screen .rv-weave{justify-content:space-between;min-height:58px;font:600 21px/1.3 var(--serif);background:linear-gradient(90deg,#69463288,#332c33);border-color:#e0ac6b94;color:#ffdfab}
+.rv-screen .rv-short{height:232px}
+.rv-screen .rv-english{justify-content:flex-start}
+.rv-english h2{font-family:Georgia,var(--serif);font-size:26px;line-height:1.4}
+.rv-screen .rv-english .rv-quote{font-size:19px}
+.rv-wash{height:348px}
+.rv-wash .rv-verse{background:linear-gradient(90deg,#101625ea,#121d31a8 40%,transparent 80%);gap:20px}
+.rv-verse strong{font:600 36px/1.68 var(--serif);letter-spacing:.17em}
+.rv-screen .rv-ask{padding:22px 32px;gap:6px}
+.rv-options{display:flex;flex-direction:column;gap:10px}
+.rv-screen .rv-options button{justify-content:flex-start;min-height:60px;text-align:left;padding:11px 14px;font-size:18px;line-height:1.4;gap:13px}
+.rv-screen .rv-options i{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex-shrink:0;border-radius:50%;border:1px solid #d4c09182;font:16px Georgia,serif;color:var(--amber)}
+.rv-screen .rv-options .rv-correct{border-color:#a4dcc3;color:#e4ffeb;background:#21524f;opacity:1}
+.rv-screen .rv-options .rv-incorrect{border-color:#d68977;background:#492936;opacity:.95}
+.rv-screen .rv-reading{gap:11px}
+/* 航图用单独的格层，移动只换行船位置与舵边信息，远景和水波持续。 */
+.rv-board{overflow:hidden}
+.rv-cells{width:784px;height:430px;position:absolute;left:14px;top:117px;display:grid;grid-template-columns:repeat(7,112px);grid-template-rows:repeat(5,86px)}
+.rv-path{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;filter:drop-shadow(0 1px 2px #0e2c36)}
+.rv-screen .rv-tile{width:112px;height:86px;padding:0;border:0;position:relative;background:transparent;overflow:visible}
+.rv-tile:before{content:'';position:absolute;top:4px;right:5px;bottom:4px;left:5px;inset:4px 5px;border-radius:19px;border:1px solid #dae1cb19;background:#0e324012;pointer-events:none}
+.rv-tile.rv-near:before{border-color:#9ae5da85;background:#5fc8c028;box-shadow:inset 0 0 14px #62cbbe20}
+.rv-tile.rv-here:before{border-color:#c1e2def2;background:#79b8be2a}
+.rv-tile.rv-aim:before{top:1px;right:3px;bottom:1px;left:3px;inset:1px 3px;background:#ffb84134;border:2px solid #ffdf8b;box-shadow:inset 0 0 17px #f7ae3c99,0 0 12px #f3d57055;animation:rv-pulse 1.75s ease-in-out infinite}
+.rv-tile>svg{width:86px;height:76px;position:relative;filter:drop-shadow(0 4px 3px #091b2e85)}
+.rv-tile>i{width:10px;height:4px;border-radius:50%;background:#d6ebe459}
+.rv-tile.rv-near>i{width:16px;height:7px;background:#d0ffec;box-shadow:0 0 16px 4px #a7f1e477}
+.rv-tile>em{position:absolute;font-style:normal;color:var(--jade);font-size:23px;top:15px}
+.rv-boat{position:absolute;margin:-47px 0 0 -52px;width:104px;height:83px;pointer-events:none;z-index:1}
+.rv-boat svg{width:100%;height:100%;animation:rv-float 3.4s ease-in-out infinite;transform-origin:50% 70%;filter:drop-shadow(0 3px 5px #0713228f)}
+.rv-rowing{animation:rv-stroke .33s cubic-bezier(.2,.72,.3,1) both}
+.rv-targets{gap:7px}
+.rv-screen .rv-targets .rv-btn{padding:4px 0;display:flex;flex-direction:column;gap:0;min-height:92px;flex:1;color:#f3e1c7;font-size:16px;background:#102634}
+.rv-screen .rv-targets svg{width:56px;height:51px}
+.rv-screen .rv-targets .rv-read{color:#9adecd;opacity:.74;border-color:#82c9b588}
+.rv-targets .rv-read svg{opacity:.52}
+.rv-screen .rv-navigation{gap:13px}
+.rv-tide{padding:14px 0;border-top:1px solid #e8b6793b;border-bottom:1px solid #e8b6793b}
+.rv-tide b{font-size:20px;color:#c6efe5;font-family:var(--serif)}
+.rv-tide .rv-kicker{margin-bottom:3px}
+.rv-directions{font-size:18px;color:#f3e7cf;line-height:1.6;min-height:59px}
+.rv-navigation .rv-tail{gap:5px}
+/* 馆藏、修缮与随身遗物 */
+.rv-screen .rv-work{gap:11px;padding:18px 22px}
+.rv-volumes{display:flex;flex-direction:column;gap:6px}
+.rv-screen .rv-volume{min-height:60px;justify-content:flex-start;gap:14px;text-align:left;padding:5px 13px;background:#101f31}
+.rv-volume i,.rv-volume em,.rv-verse-slot i{font:20px var(--serif);color:#c69861;flex-shrink:0}
+.rv-volume em{font-size:21px;color:#c09a6cc2}
+.rv-volume b{display:block;line-height:1.3;font-size:20px;font-weight:500;letter-spacing:.07em}
+.rv-volume .rv-kicker{font-size:14px;color:#a9c1c7;letter-spacing:.045em}
+.rv-volume.rv-on .rv-kicker{color:#a5e1d5}
+.rv-work .rv-row{gap:7px}
+.rv-work .rv-stamp{font-size:15px;padding:4px 7px}
+.rv-work .rv-tail{gap:6px}
+.rv-work h2{font-size:24px;margin-top:5px}
+.rv-folio{display:grid;grid-template-rows:352px 206px;overflow:hidden}
+.rv-ink{border-radius:7px 7px 0 0}
+.rv-ink>div{background:linear-gradient(90deg,#0d1c2cd9,#0c1e3296 42%,transparent 88%);padding:29px 44px;justify-content:flex-start;gap:6px}
+.rv-screen .rv-ink h2{letter-spacing:.22em;font-size:33px}
+.rv-columns{display:flex;flex-direction:row-reverse;gap:10px;margin-top:7px}
+.rv-screen .rv-columns button{padding:7px 6px;min-width:59px;height:203px;writing-mode:vertical-rl;display:block;white-space:nowrap;background:#101d2bab;font:23px/1.3 var(--serif);color:#f6eac6;letter-spacing:.14em;text-align:left}
+.rv-screen .rv-columns .rv-on{background:#ffe5ae;color:#533427;border-color:#ffda9e}
+.rv-screen .rv-comment{border-radius:0;padding:22px 29px;gap:7px;justify-content:center}
+.rv-screen .rv-comment .rv-quote{letter-spacing:.18em;font-size:24px}
+.rv-memory>div{background:linear-gradient(90deg,#101d2efa,#0d182cbb 48%,transparent 98%);gap:14px;padding:51px 64px}
+.rv-screen .rv-memory h2{font-size:39px;letter-spacing:.15em;margin-bottom:16px}
+.rv-verse-slot{display:flex;align-items:center;gap:18px;height:66px;width:394px;font:30px var(--serif);letter-spacing:.22em;border-bottom:1px solid #e8cc9357}
+.rv-verse-slot.rv-next{border-color:#ffe7a8;background:linear-gradient(90deg,transparent,#f8c07e2b,transparent)}
+.rv-screen .rv-options .rv-poem-btn{letter-spacing:.2em;font:22px var(--serif);justify-content:center}
+.rv-case{padding:33px 35px;display:flex;flex-direction:column;gap:24px;overflow-y:auto;touch-action:pan-y}
+.rv-object{gap:30px}
+.rv-object>div:last-child{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.rv-print{border:2px solid #e7b775;width:337px;flex-shrink:0;box-shadow:0 0 0 5px #28232c,0 0 0 6px #bb895c,0 10px 33px #060e1c}
+.rv-screen .rv-object h2{font-size:32px}
+.rv-screen .rv-object .rv-quote{font-size:20px}
+.rv-columns-2{align-items:flex-start;gap:38px}
+.rv-columns-2>div{flex:1;display:flex;flex-direction:column;gap:10px}
+.rv-columns-2>div+div{border-left:1px solid var(--edge);padding-left:23px}
+.rv-curtain{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;z-index:7;display:grid;place-items:center;background:#050c18b8}
+#overlay .rv-obscured button{pointer-events:none}
+.rv-popup{width:682px;max-height:650px;padding:30px 34px;display:flex;flex-direction:column;gap:15px;box-shadow:inset 0 0 0 1px #dfb87a,inset 0 0 0 5px #243244,0 15px 80px #0009;animation:rv-unfold .2s var(--nd-ease);overflow-y:auto;touch-action:pan-y}
+.rv-popup>*{flex-shrink:0}
+.rv-popup>.rv-btn{align-self:flex-end;min-width:138px}
+.rv-legend,.rv-weathers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rv-legend>.rv-row{background:#0f2132;padding:4px;border-radius:5px;gap:6px}
+.rv-legend svg{width:64px;height:55px}
+.rv-legend b{font:19px var(--serif);color:#fff0cd}
+.rv-legend span{display:block;font-size:14px;color:#b6c8cd}
+.rv-screen .rv-weathers button{height:161px;padding:0}
+.rv-screen .rv-weathers .rv-on{border:2px solid #a5fff2}
+.rv-weathers span{position:absolute;bottom:8px;left:10px;background:#071424bd;border-radius:4px;color:#ffe5af;font-size:18px;padding:5px 12px}
+@media(hover:hover) and (pointer:fine){
+  .rv-screen .rv-btn:hover:not(:disabled){border-color:#f0d398;filter:brightness(1.12)}
+  .rv-tile:hover:before{border-color:#ffe5ac;background:#f1bf6135}
+  .rv-screen .rv-book:hover .rv-mini svg{transform:scale(1.06)}
+  .rv-mini svg{transition:transform .25s var(--nd-ease)}
+}
+@keyframes rv-unfold{from{opacity:.26;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes rv-pulse{0%,100%{opacity:.69}50%{opacity:1}}
+@keyframes rv-stroke{from{transform:translate(var(--x0),var(--y0))}57%{transform:translate(var(--xm),var(--ym))}to{transform:none}}
+@keyframes rv-float{0%,100%{transform:translateY(0) rotate(-2deg)}52%{transform:translateY(-3px) rotate(2deg)}}
+@keyframes rv-wave{from{transform:translateX(-4px);opacity:.65}to{transform:translateX(5px);opacity:.98}}
+@keyframes rv-flurry{from{transform:translate(-6px,-13px);opacity:.48}to{transform:translate(4px,16px);opacity:.97}}
+@keyframes rv-breathe{50%{transform:scale(1.01,1.055)}}
+@keyframes rv-clink{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes rv-steam{from{transform:translateY(8px);opacity:.08}50%{opacity:.8}to{transform:translateY(-10px);opacity:0}}
+.rv-wave{animation:rv-wave 5.7s ease-in-out infinite alternate}
+.rv-flurry{animation:rv-flurry 7.8s ease-in-out infinite alternate}
+.rv-cat{animation:rv-breathe 3.2s ease-in-out infinite;transform-origin:50% 94%;transform-box:fill-box}
+.rv-chime{animation:rv-clink 2.6s ease-in-out infinite alternate;transform-origin:50% 0;transform-box:fill-box}
+.rv-steam{animation:rv-steam 4s ease-out infinite}
+.rv-mini .rv-flurry,.rv-mini .rv-wave,.rv-weathers .rv-flurry,.rv-weathers .rv-wave{animation:none}
+@media(prefers-reduced-motion:reduce){.rv-screen *,.rv-screen *:before{animation:none!important;transition:none!important}}
+#stage.nd-calm .rv-screen *:before{animation:none!important}
+/* 扉页上另插一张小船票，原有夜班与尖塔入口保持位置。 */
+.nd-cover .rv-invite{position:absolute;top:64px;right:66px;min-height:86px;min-width:316px;gap:14px;text-align:left;padding:8px 17px;border:1px solid #cfa568b8;border-radius:8px;color:#ffe1a7;background:linear-gradient(115deg,#0e2538ed,#142433e0);box-shadow:inset 0 0 0 4px #13203777,0 6px 24px #07112466}
+.rv-invite span{flex:1}
+.rv-invite b{display:block;font:600 23px/1.4 var(--serif);letter-spacing:.16em}
+.rv-invite small{display:block;font-size:15px;color:#d5e7e1;line-height:1.65}
+.rv-invite i svg{display:block;width:74px;height:64px;animation:rv-float 3.6s ease-in-out infinite}
+.rv-invite:hover{border-color:#fee3a7}
+.nd-journal .rv-journal-link{margin-left:auto;margin-right:22px;border:1px solid #ddb76f73;border-radius:6px;padding:8px 15px;background:#16293a}
+.rv-carry{display:flex;align-items:center;gap:10px;padding:12px 15px;border:1px solid #c7a36560;background:#192e3c;border-radius:6px;color:#f1dda7}
+.rv-carry>div{flex:1;min-width:0}
+.rv-carry small{display:block;color:#bad8d0;line-height:1.5;margin-top:3px}
+#river-vocab-list .vocab-row{flex-shrink:0}
+@media(prefers-reduced-motion:reduce){.rv-invite i svg{animation:none}}
+/* 借阅台沿用名录上的印版。上半页是客人的旧笺，下半页由守灯人回话。 */
+.rv-loan-slip{display:flex;flex-direction:column;border-radius:9px;overflow:hidden;background:#142739;box-shadow:0 12px 33px #07152955}
+.rv-letterhead{position:relative;min-height:255px;flex-shrink:0;gap:25px;color:#30364a;background:radial-gradient(ellipse at 15% 35%,#fff3cf,transparent 69%),#e8c994;padding:30px 31px 34px 40px;border-radius:8px 8px 0 0;box-shadow:inset 0 0 0 5px #e6c993,inset 0 0 0 6px #946b3859}
+.rv-letterhead:after{content:'';position:absolute;bottom:0;left:0;right:0;height:13px;background:radial-gradient(ellipse at 50% 100%,#142739 6px,transparent 7px);background-size:22px 14px}
+.rv-letterhead>div:first-child{flex:1;display:flex;flex-direction:column;gap:12px}
+.rv-screen .rv-letterhead h2{color:#352634;font-size:33px}
+.rv-screen .rv-letterhead .rv-quote{color:#423743;line-height:1.63;font-size:21px}
+.rv-letterhead .rv-kicker{color:#8a4b32;font-size:16px}
+.rv-signet{width:178px;transform:rotate(4deg)}
+.rv-signet svg{display:block;width:100%;height:auto}
+.rv-librarian{display:flex;flex:1;flex-direction:column;gap:16px;justify-content:center;padding:23px 36px 29px;box-shadow:inset 0 0 0 1px #8e724c6b}
+.rv-suggest{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.rv-screen .rv-suggest button{flex-direction:column;align-items:flex-start;padding:14px;min-height:93px;gap:5px;background:linear-gradient(110deg,#224456,#112739);border-left:4px solid #82a39b;border-radius:2px 7px 7px 2px}
+.rv-screen .rv-suggest .rv-on{border-color:#ffdb8c;background:#3a3e43}
+.rv-suggest b{font:600 22px/1.5 var(--serif)}
+.rv-suggest span{font-size:15px;color:#bacbcc}
+.rv-address .rv-volume em{font-size:17px;letter-spacing:.025em}
+.rv-address .rv-volume.rv-letter-ready em{color:#ffe4a2}
+.rv-address .rv-letter-ready em:before{content:'✦';margin-right:6px}
+.rv-address .rv-volume span b{font-size:19px;letter-spacing:.025em}
+.rv-screen .rv-work.rv-address{gap:9px}
+.rv-address .rv-tail{gap:2px}
+.rv-hats{display:flex;flex-wrap:wrap;gap:8px}
+.rv-screen .rv-hats button{font-size:16px}
+.rv-loan-link{margin-top:9px;border:1px solid #8c6b3d88;background:#e4ba7540;color:#733726;padding:9px 15px;border-radius:6px;font-weight:600;min-height:43px}
+.rv-screen .rv-nav .rv-btn{min-width:92px}
+.rv-screen .rv-librarian>.rv-btn{align-self:flex-start}
+.nd-file .nd-copy-here{color:#a7e3d6;font-size:15px;min-height:39px;margin:6px 0 -10px}
+.nd-files-window .nd-files{align-items:stretch}
+.nd-files-window .nd-file>div{height:auto;min-height:90px}
+.nd-files-window .nd-file .btn{flex-shrink:0}
+/* 雾灵手记 */
+.rv-notes{display:grid;grid-template-rows:320px 78px 134px;gap:13px}
+.rv-specimen{position:relative;background:#1e3042;overflow:hidden;border-radius:9px;border:1px solid #deb56d8f}
+.rv-specimen>svg{width:100%;height:100%;opacity:.75}
+.rv-specimen>canvas{position:absolute;right:0;top:0;width:430px;height:320px;pointer-events:none}
+.rv-specimen>div{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:495px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:13px;padding:28px 150px 28px 34px;background:linear-gradient(90deg,#0b192df0,#0b192dc7 60%,transparent)}
+.rv-screen .rv-specimen h2{font-size:34px;letter-spacing:.08em}
+.rv-screen .rv-specimen .rv-quote{font-size:20px;line-height:1.58}
+.rv-screen .rv-beasts .rv-btn{height:100%;gap:2px;flex-direction:column;background:#122436;border-radius:5px}
+.rv-screen .rv-beasts .rv-on{background:#25434d}
+.rv-beasts .rv-btn span{font:600 21px var(--serif)}
+.rv-beasts small{color:#c3c6be;font-size:15px}
+.rv-screen .rv-insight{gap:6px;justify-content:center;padding:16px 30px}
+.rv-foe-side .rv-beats{flex:1;min-height:120px;padding-right:6px}
+.rv-beats>div{display:flex;align-items:flex-start;gap:16px;padding:11px 0;border-bottom:1px solid #b18c5755}
+.rv-beats i{border:1px solid var(--edge);border-radius:50%;width:30px;height:30px;flex-shrink:0;font:18px/28px Georgia;text-align:center;color:#dfb677}
+.rv-beats b{display:block;color:var(--paper);font:600 20px/1.45 var(--serif)}
+.rv-foe-side .rv-beats .rv-sub,.rv-foe-side .rv-beats .rv-mint{font-size:15px}
+.rv-screen .rv-dock>.rv-row .rv-quiet{min-height:33px;padding:2px 8px}
+.rv-screen .rv-dock hr{margin:2px 0}
+.rv-screen .rv-dock .rv-row h3{flex:1;min-width:0}
+.rv-screen .rv-nav .rv-tab{min-width:83px;padding-left:11px;padding-right:11px}
+/* 航迹簿。江面保留给纸船，回看控件固定在岸上。 */
+.rv-chart .rv-cells{pointer-events:none}
+.rv-screen .rv-chart .rv-tile:disabled{opacity:1;filter:none}
+.rv-chart-head{position:absolute;top:0;right:0;bottom:auto;left:0;inset:0 0 auto;background:linear-gradient(#081727e8,#0b1b2aa6 68%,transparent);padding:21px 28px 29px;text-shadow:0 2px 3px #041222}
+.rv-chart-head h2{margin-top:3px}
+.rv-stops{gap:7px}
+.rv-screen .rv-stops .rv-slim{background:#081c2dcc;border-color:#e3c69585;padding:7px 12px}
+.rv-screen .rv-charts{gap:11px;padding:20px 23px}
+.rv-charts .rv-note{font-size:17px}
+#rv-steps{display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:132px;background:#091d2b99;border:1px solid #a1c4c030;padding:12px 13px;border-radius:6px}
+#rv-steps b{font-size:17px;font-weight:500}
+#rv-steps .rv-kicker{font-variant-numeric:tabular-nums;letter-spacing:normal}
+.rv-distance{height:5px;background:#415968;border-radius:5px;overflow:hidden}
+.rv-distance i{display:block;height:100%;background:linear-gradient(90deg,#65b7ab,#ffda8e);border-radius:5px}
+.rv-paint{gap:7px}
+.rv-screen .rv-paint h2{font-size:24px}
+.rv-hull{flex:none;width:85px;height:70px;background:radial-gradient(ellipse,#33999747,transparent 73%)}
+.rv-hull svg{width:100%;height:100%}
+.rv-screen .rv-charts .rv-tail{gap:6px}
+.rv-screen .rv-charts .rv-tail .rv-mint{text-align:center}
+.rv-screen .rv-nav .rv-tab{letter-spacing:.065em}
+.rv-screen .rv-nav .rv-tab[data-k=chart]{min-width:88px}
+.rv-screen .rv-letter .rv-slim{margin-left:auto}
+.rv-screen .rv-ticket{gap:10px;padding:18px 22px}
+
+.rv-race{position:absolute;top:-97px;left:9px;pointer-events:none;padding:8px 12px;border:1px solid #e7c99975;background:#081c2add;border-radius:7px;box-shadow:0 6px 16px #03152366}
+.rv-race .rv-stamp{padding:4px 10px}
+.rv-race .rv-stamp:last-child{color:#ffe7a8;background:#af834433;border-color:#d8a761}
+.rv-shade-boat{display:block;position:absolute;margin:-43px 0 0 6px;width:47px;height:39px;pointer-events:none;opacity:.88;z-index:2;filter:drop-shadow(0 0 4px #46dedc) drop-shadow(0 3px 2px #061328)}
+.rv-shade-boat svg{width:100%;height:100%}
+.rv-screen .rv-navigation{padding:18px 22px;gap:11px}
+.rv-screen .rv-navigation .rv-tail>.rv-row>.rv-btn{padding:8px 11px}
+
+.rv-invitation .rv-land{height:264px}
+.rv-screen .rv-invitation .rv-letter{gap:9px}
+.rv-screen .rv-invitation .rv-mint{border-top:1px solid var(--edge);padding-top:7px}
+
+/* 两页摊开的回笺合订册。脊线留在纸上，外侧是按卷分好的书签。 */
+.rv-spread{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:8px 7px 12px;border-radius:10px;background:#3d675f;border:1px solid #9eae89;box-shadow:inset 0 0 0 4px #294c46,0 4px 0 #10292d,0 17px 24px #0813206b}
+.rv-spread:after{position:absolute;content:'';left:50%;top:7px;bottom:11px;pointer-events:none;width:16px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#6d4e2e3d 36%,#74573d66 49%,#5435257d 51%,#563b233d 62%,transparent)}
+.rv-sheet{position:relative;display:flex;flex-direction:column;min-width:0;gap:12px;padding:24px 30px;background:radial-gradient(ellipse at 38% 14%,#fff4d5,transparent 65%),linear-gradient(90deg,#d6b788,#edcc9c 5%,#f0d29f 88%,#c29c69);border:1px solid #a07b58;border-radius:6px 12px 2px 5px;box-shadow:inset 0 0 0 7px #fce9bc66,inset 0 0 0 8px #946d3d59,0 3px 0 #aa8455,0 5px 0 #d5b385;color:#483227}
+.rv-sheet+.rv-sheet{background:radial-gradient(ellipse at 65% 65%,#fff4d5,transparent 77%),linear-gradient(90deg,#c5a36f,#edcc9c 11%,#f0d29f 95%,#d6b788);border-radius:12px 6px 5px 2px}
+.rv-sheet .rv-kicker{color:#7b4e2c;letter-spacing:.06em}
+.rv-sheet i{display:grid;place-items:center;width:39px;height:39px;transform:rotate(8deg);border:2px solid currentColor;border-radius:4px;font:600 23px var(--serif);color:#a03b2c;box-shadow:inset 0 0 0 2px #fbdda3,inset 0 0 0 3px #b7482acc}
+.rv-sheet+.rv-sheet i{transform:rotate(-7deg)}
+.rv-sheet.rv-unfilled i{color:#846e4f;box-shadow:none;border-style:dashed}
+.rv-vignette{height:142px;display:grid;place-items:center;flex:none}
+.rv-vignette svg{display:block;width:100%;height:142px;max-width:100%;filter:sepia(.15)}
+.rv-sheet+.rv-sheet .rv-vignette{box-shadow:0 0 0 2px #f3dbac,0 0 0 3px #a07d50;border-radius:3px;overflow:hidden}
+.rv-unfilled .rv-vignette svg{opacity:.63;filter:sepia(.9) saturate(.6)}
+.rv-screen .rv-sheet h3{color:#4b3126;font-size:26px;letter-spacing:.06em;line-height:1.48}
+.rv-screen .rv-sheet-copy{color:#422e2b;font:20px/1.73 var(--serif);letter-spacing:.03em;background:repeating-linear-gradient(transparent 0,transparent 33px,#8e6b4526 33px,#8e6b4526 34.6px)}
+.rv-screen .rv-unfilled .rv-sheet-copy{font-size:18px;line-height:1.82;color:#83603f;background:none}
+.rv-sheet footer{margin-top:auto;border-top:1px solid #8958294d;padding-top:11px;min-height:54px;display:flex;align-items:center}
+.rv-sheet footer>.rv-row{width:100%}
+.rv-screen .rv-sheet .rv-btn{background:#65413118;border-color:#845e40;color:#5a3b2a}
+.rv-screen .rv-sheet .rv-btn:hover:not(:disabled){background:#72472824;border-color:#8c4b29;filter:none}
+.rv-screen .rv-plate.rv-album-nav{padding:20px 23px;gap:11px}
+.rv-screen .rv-album-nav .rv-tail,.rv-screen .rv-colophon .rv-tail{gap:4px}
+.rv-screen .rv-album-nav .rv-quiet,.rv-screen .rv-colophon .rv-quiet{padding:5px 10px;min-height:39px}
+.rv-last-lit{width:100%;height:318px;position:relative;overflow:hidden;border:1px solid #d6a9719e;box-shadow:0 6px 20px #0003;border-radius:9px}
+.rv-last-lit svg{width:100%;height:100%}
+.rv-screen .rv-last-words{gap:8px;padding:20px 30px}
+.rv-screen .rv-plate.rv-colophon{padding:18px 23px;gap:9px}
+.rv-screen .rv-colophon .rv-note{font-size:19px;color:#ffe4ac;padding:10px 16px}
+.rv-screen .rv-colophon>.rv-btn{font-size:17px;min-height:45px}
+

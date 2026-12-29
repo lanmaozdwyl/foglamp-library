@@ -1,0 +1,49 @@
+/* 雾灯屿四夜信笺。阅读页保留上下文，单词只在落笔后揭晓。 */
+.fr-tickets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 15px}
+.fr-ticket{justify-content:flex-start;gap:14px;text-align:left;min-height:78px;padding:8px 11px;color:#313743;background:repeating-linear-gradient(105deg,#b68d43a1 0 3px,transparent 3px 6px) left / 5px 100% no-repeat,linear-gradient(110deg,#f8e6b9,#d6bd8a);border-radius:4px;border:1px solid #ecd098;box-shadow:inset 0 0 0 3px #f2e0b9,inset 0 0 0 4px #af904b70;transition:transform .12s var(--nd-ease),filter .15s var(--nd-ease)}
+.fr-stamp{width:62px;flex:none;color:#9c4132;transform:rotate(-6deg)}
+.fr-ticket:nth-child(2) .fr-stamp{color:#365b4f}
+.fr-ticket:nth-child(3) .fr-stamp{color:#34536c}
+.fr-ticket:nth-child(4) .fr-stamp{color:#884628}
+.fr-ticket span{min-width:0}
+.fr-ticket small{display:block;color:#775335;font-size:13px;margin-bottom:3px}
+.fr-ticket b{font:650 18px var(--serif);letter-spacing:.04em}
+.fr-ticket:disabled{filter:grayscale(.65)}
+.fr-window{width:1140px;height:634px;display:flex;flex-direction:column;padding:27px 34px 23px}
+.fr-window header .nd-choice{min-width:101px}
+.fr-window footer small{font-size:16px}
+.fr-spread{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:22px;margin:18px 0 0}
+.fr-spread>aside{display:flex;flex-direction:column;min-height:0;padding-right:3px}
+.fr-spread>aside>p,.fr-print p{font:18px/1.64 var(--serif);margin:12px 0 0;color:#ebdfc5}
+.fr-image{position:relative;height:216px;flex:none;background-color:#182e44;border:1px solid #d3aa66a6;border-radius:7px 7px 2px 2px;overflow:hidden}
+.fr-image img{width:100%;height:100%;object-fit:cover;display:block}
+.fr-image:after{content:'';position:absolute;top:8px;right:8px;bottom:8px;left:8px;inset:8px;border:1px solid #ffe8b57a;pointer-events:none}
+.fr-image .fr-stamp{position:absolute;bottom:16px;right:21px;width:80px;background:#ffeed0da;border-radius:3px;box-shadow:0 3px 9px #1b131c55}
+.fr-print{min-height:0;padding:4px 12px 8px 3px}
+.fr-print p[lang=en]{font:18px/1.43 Georgia,serif;color:#d4e6e7}
+.fr-print b{color:#f3ce89}
+.fr-print small{display:block;margin-top:11px;color:#e8cf99}
+.fr-paper{background:repeating-linear-gradient(to bottom,transparent 0 36px,#aa7d3720 36px 37px),linear-gradient(100deg,#ead1a3,#fff3d1 52%,#f3dfb3);border-radius:3px 8px 8px 3px;color:#303744;padding:22px 29px 18px 38px;box-shadow:inset 5px 0 #90652f57,inset 10px 0 #f2d19670,0 10px 25px #0004;min-height:0}
+.fr-paper>p,.fr-sentence{font:22px/1.53 Georgia,'Times New Roman',serif;margin:10px 0 4px;color:#223442}
+.fr-paper>p:first-child{margin-top:0}
+.fr-paper>p b,.fr-sentence b{color:#8f382c;font-weight:600;box-shadow:inset 0 -3px #ad563446}
+.fr-paper>div:not(.fr-options):not(.fr-sentence):not(.fr-answer){color:#714a32;font:17px/1.65 var(--serif)}
+.fr-paper .fr-signed{text-align:right;margin:18px 0 3px;letter-spacing:.12em}
+.fr-sentence{font-size:25px;min-height:128px;margin:2px 0 8px;line-height:1.46}
+.fr-options{display:flex;flex-wrap:wrap;align-items:stretch;gap:9px}
+.fr-option{flex:1 1 135px;min-height:55px;gap:8px;color:#213c48;border:1px solid #ab8a5e;background:#fff2cb;border-radius:5px;font:600 18px Georgia;padding:7px 11px;transition:background-color .13s var(--nd-ease),transform .12s var(--nd-ease)}
+.fr-option i{font:15px Georgia;color:#775b39}
+.fr-option.on,.fr-option.right{color:#fff5d1;background:#185652;border-color:#0d403f}
+.fr-option.wrong{color:#fff2d7;background:#914038;border-color:#743729}
+.fr-option.right i,.fr-option.on i,.fr-option.wrong i{color:inherit}
+.fr-option:disabled{opacity:.73}
+.fr-option.right:disabled,.fr-option.wrong:disabled{opacity:1}
+.fr-answer{font-size:16px;padding:13px 0 3px;margin-top:13px;border-top:1px solid #92734a66;color:#294653}
+.fr-answer b{font:600 21px Georgia;color:#93432d}
+.fr-answer p{font:18px/1.48 var(--serif);margin:7px 0;color:#231c1e}
+.fr-answer small,.fr-answer .nd-line{color:#724229;font-size:16px;white-space:normal}
+.fr-answer .nd-line{text-decoration:underline;text-underline-offset:4px}
+@media(hover:hover) and (pointer:fine){
+ .fr-option:hover:not(:disabled){border-color:#294b50;box-shadow:0 0 0 1px #334844}
+ .fr-ticket:hover:not(:disabled){filter:brightness(1.08)}
+}

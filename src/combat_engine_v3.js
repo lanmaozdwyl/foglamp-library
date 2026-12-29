@@ -514,15 +514,19 @@
       b.litSlot = -1;
 
       // 常驻能力牌回合开始光环
+      var powerExtraDraw = 0;
       for (i = 0; i < b.activePowers.length; i++) {
         var pw = b.activePowers[i];
         if (pw.power_turn_block) b.block += pw.power_turn_block;
         if (pw.power_turn_vigor) b.heroStatuses.vigor += pw.power_turn_vigor;
+        if (pw.power_turn_thorns) b.heroStatuses.thorns += pw.power_turn_thorns;
+        if (pw.power_turn_draw) powerExtraDraw += pw.power_turn_draw;
       }
 
       var baseDraw = (bundle.rules.base_hand_size || 4) +
         (b.turn === 1 ? b.derived.firstTurnExtraDraw : 0) +
-        (hasBlessing(b, 'blessing_pendulum_heart') ? 1 : 0);
+        (hasBlessing(b, 'blessing_pendulum_heart') ? 1 : 0) +
+        powerExtraDraw;
 
       // 已留存手牌占在手牌前部，再补抽至目标张数（但不低于至少抽 1 张除非满手）
       var needDraw = Math.max(0, baseDraw - b.hand.length);
@@ -701,7 +705,8 @@
     function evaluateTargetDamage(b, card, entry, enemy, energyAfter, borrowTriggered, inkConsumed, isThirdAttackFirstAlive) {
       var hits = card.hits || (card.damage > 0 ? 1 : 0);
       var isAtk = isAttackCard(card) && hits > 0;
-      var perHitBase = isAtk ? ((card.damage || 0) + b.derived.atkBonus + (b.heroStatuses.strength || 0)) : 0;
+      var cardDmg = (card.damage || 0) * ((card.kept_double_damage && entry.fromKept) ? 2 : 1);
+      var perHitBase = isAtk ? (cardDmg + b.derived.atkBonus + (b.heroStatuses.strength || 0)) : 0;
       var firstHitExtra = 0;
       if (isAtk) {
         if (b.heroStatuses.vigor > 0) firstHitExtra += b.heroStatuses.vigor;
@@ -744,7 +749,14 @@
       }
 
       var doomAdd = 0;
-      if (card.apply_doom) doomAdd += card.apply_doom + (b.perks.doomBonus || 0);
+      if (card.apply_doom) {
+        var baseDoom = card.apply_doom * ((card.ink_double_doom && inkConsumed) ? 2 : 1);
+        doomAdd += baseDoom + (b.perks.doomBonus || 0);
+      }
+      if (card.double_doom && enemy.statuses.doom > 0) {
+        var doomMult = Math.max(2, card.doom_mult || 2);
+        doomAdd += enemy.statuses.doom * (doomMult - 1);
+      }
       if (isThirdAttackFirstAlive) doomAdd += 8 + (b.perks.doomBonus || 0);
 
       var projectedDoom = (enemy.statuses.doom || 0) + doomAdd;
@@ -940,7 +952,14 @@
       if (card.gain_vigor) b.heroStatuses.vigor += card.gain_vigor;
       if (pv.addInk) b.ink += pv.addInk;
 
-      // 职业借光起手判定
+      // 职业借光起手判定 & 留存能力触发
+      var retainDrawBonus = 0;
+      if (entry.fromKept) {
+        for (var pki = 0; pki < b.activePowers.length; pki++) {
+          if (b.activePowers[pki].power_retain_vigor) b.heroStatuses.vigor += b.activePowers[pki].power_retain_vigor;
+          if (b.activePowers[pki].power_retain_draw) retainDrawBonus += b.activePowers[pki].power_retain_draw;
+        }
+      }
       if (b.roleId === 'lantern' && isGrd) b.openerDone = true;
       if (b.roleId === 'painter' && (card.id === 'precise_strike' || card.id === 'eighth_pier_scroll')) b.openerDone = true;
       if (b.roleId === 'clockmaker' && entry.fromKept) {
@@ -1079,7 +1098,11 @@
           name: card.name,
           upgraded: card.upgraded,
           power_turn_block: card.power_turn_block || 0,
-          power_turn_vigor: card.power_turn_vigor || 0
+          power_turn_vigor: card.power_turn_vigor || 0,
+          power_turn_thorns: card.power_turn_thorns || 0,
+          power_turn_draw: card.power_turn_draw || 0,
+          power_retain_vigor: card.power_retain_vigor || 0,
+          power_retain_draw: card.power_retain_draw || 0
         });
       } else if (card.exhaust) {
         b.exhaustPile.push(entry);
@@ -1098,21 +1121,22 @@
       addResonance(b, baseRes);
 
       // 观星（Scry）与过牌（Draw）
+      var totalDrawNow = pv.drawCount + retainDrawBonus;
       var scryResult = null;
       var drawnCards = [];
       if (pv.scryCount > 0) {
         if (opts.interactiveScry) {
           b.pendingScry = {
             count: pv.scryCount,
-            drawAfter: pv.drawCount,
+            drawAfter: totalDrawNow,
             cards: peekScry(b, pv.scryCount)
           };
         } else {
           scryResult = applyScryIndices(b, pv.scryCount, opts.scryDiscardIndices || []);
-          if (pv.drawCount > 0) drawnCards = drawCards(b, pv.drawCount);
+          if (totalDrawNow > 0) drawnCards = drawCards(b, totalDrawNow);
         }
-      } else if (pv.drawCount > 0) {
-        drawnCards = drawCards(b, pv.drawCount);
+      } else if (totalDrawNow > 0) {
+        drawnCards = drawCards(b, totalDrawNow);
       }
 
       if (checkBattleWin(b)) {

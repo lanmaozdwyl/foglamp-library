@@ -4,6 +4,24 @@ android_build/
 *.idsig
 *.keystore
 *.jks
+*.aab
+*.apks
+*.p12
+*.pfx
+local.properties
+.gradle/
+__pycache__/
+*.pyc
+
+# Local conversion helper depends on a private source cache. The four WebPs are in assets/.
+/work_packages_v110/cutout_to_webp.cjs
+
+# Only the relative-asset entry 打开游戏.html is checked in.
+/雾灯图书馆-守灯人的夜班-*.html
+/打开游戏-复验*.html
+/正式收口-v1.4.0/
+/修订34/
+/修订35/
 
 # Heavy local acceptance screenshots & reports (~230 MB)
 验收报告/

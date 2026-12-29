@@ -1,0 +1,52 @@
+/* 装订牌谱。左侧的装备增减相对于当前牌组，右侧费用按实际参战牌数。 */
+.nd-window.out-window{width:1188px;height:656px;display:flex;flex-direction:column;gap:15px;padding:21px 30px 23px}
+.out-window>header{padding-bottom:12px}
+.out-window>footer{min-height:52px;gap:14px;margin:0;padding:0;border:0}
+.out-window>footer small{font-size:16px;flex:1;max-width:740px;color:#d8d9c5}
+.out-window>footer button{min-width:139px}
+.out-window h3{margin:0;color:#ffdda6;font:600 23px/1.3 var(--serif)}
+.out-layout{display:grid;grid-template-columns:396px 313px 1fr;gap:15px;flex:1;min-height:0}
+.out-left,.out-meta{display:flex;flex-direction:column;gap:13px;min-height:0}
+.out-meta{background:linear-gradient(145deg,#102035e0,#081624b0);border:1px solid #a98d614d;border-radius:7px;padding:15px;flex:1}
+.out-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.out-tab{text-align:left;background:#112639;min-height:102px;padding:10px 9px;position:relative;border-radius:6px;border:1px solid #c5a3694f;justify-content:flex-start;align-items:flex-end}
+.out-tab i{position:absolute;top:7px;right:10px;font:italic 24px Georgia,serif;color:#d8b36a80}
+.out-tab b{font:600 21px/1.3 var(--serif);letter-spacing:.1em}
+.out-tab small{display:block;font-size:13px;margin-top:5px;white-space:nowrap}
+.out-tab.on{box-shadow:inset 0 0 0 3px #19293a,inset 0 0 0 4px #deb47552;background:#29454d;border-color:#e8c581;color:#ffe3ad}
+.out-tab.on i{color:#f3d488}
+.out-gear{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.out-slot{padding:9px 11px;background:#223347;border-radius:4px;min-height:79px;line-height:1.4}
+.out-slot span{display:block;color:#baa889;font-size:14px}
+.out-slot b{font:600 18px/1.5 var(--serif);color:#f2dfba}
+.out-slot.change{background:#23454b;box-shadow:inset 3px 0 0 #6fd3bf}
+.out-slot small{display:block;font-size:12px}
+.out-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:9px 5px;margin-top:auto;padding-top:8px;border-top:1px solid #daaa5b45}
+.out-stat span{color:#cccfc8;font-size:15px}
+.out-stat b{font:20px/1.4 Georgia,serif;color:#ffdc9c}
+.out-stat i{font:15px/1.5 Georgia,serif;padding-left:4px}
+.out-stat i.gain{color:#8fe4cc}
+.out-stat i.loss{color:#f29987}
+.out-meta .out-title{display:flex;justify-content:space-between;align-items:center}
+.out-title b{font:22px var(--serif);color:#ffdfad}
+#out-list{min-height:0;flex:1;padding-right:3px}
+#out-list button{min-height:50px}
+.out-info{align-items:center;gap:10px;overflow-y:auto;touch-action:pan-y}
+.out-info>*{flex-shrink:0}
+.out-info h3{margin-top:5px;font-size:25px}
+.out-info p{font-size:17px;line-height:1.55;margin:0;align-self:stretch;color:#ebe2d0}
+.out-info>div:not(.out-illustration){width:100%}
+.out-bars{display:flex;flex-direction:column;gap:4px;background:#0a1626;padding:10px 14px;border-radius:6px}
+.out-bars>div{display:grid;grid-template-columns:46px 1fr 25px;gap:9px;align-items:center;line-height:1.25}
+.out-bars span{color:#c6d4d3;font-size:14px}
+.out-bars i{height:7px;border-radius:4px;background:#27394c}
+.out-bars em{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#4e958e,#95decc)}
+.out-bars b{color:#f5dca7;font:17px Georgia,serif;text-align:right}
+.out-illustration{width:240px;height:151px;border:1px solid #bd9863;border-radius:8px;box-shadow:0 5px 12px #05101c;overflow:hidden}
+.out-illustration svg{display:block;width:100%;height:100%}
+.dc-window>footer small{flex:1;line-height:1.5}
+.dc-window>footer .btn{margin:0 16px;min-height:42px}
+.rv-screen .rv-ticket{gap:10px;padding:20px 24px}
+.rv-screen .rv-ticket .rv-treasure{padding-top:10px}
+.rv-screen .rv-dock{gap:8px}
+.rv-screen .rv-dock h3{font-size:21px}

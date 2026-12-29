@@ -504,6 +504,8 @@
       }
       var lx = Math.round(0.25 * a.x + 0.5 * cx + 0.25 * b.x);
       var ly = Math.round(0.25 * a.y + 0.5 * cy + 0.25 * b.y) - 6;
+      var pillW = ed.label.length * 12 + 10;
+      parts.push('<rect class="wm-edge-pill" x="' + Math.round(lx - pillW * 0.5) + '" y="' + (ly - 11) + '" width="' + pillW + '" height="15" rx="4" fill="rgba(8,17,30,0.84)"/>');
       parts.push('<text x="' + lx + '" y="' + ly + '" text-anchor="middle" fill="' + (ed.kind === 'secret' ? '#9be8ff' : '#d8c7a0') + '" font-size="11" font-family="serif">' + esc(ed.label) + '</text>');
     }
 

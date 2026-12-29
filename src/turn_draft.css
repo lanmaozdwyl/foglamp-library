@@ -1,0 +1,107 @@
+/* 纸上试排 · 横屏 720 逻辑高。记录可回翻，手牌、目标和确认键始终留在桌面。 */
+#stage .rp-shade{z-index:100;background:radial-gradient(ellipse at 30% 30%,#2c434cde,#050e1af2 76%)}
+#stage .rp-sheet{width:1196px;height:656px;padding:22px 26px 24px;display:grid;grid-template-rows:72px minmax(0,1fr);gap:16px;box-sizing:border-box;overflow:hidden}
+.rp-sheet>header{height:72px;display:flex;align-items:center;gap:15px}
+.rp-sheet>header h2{font-size:25px}
+.rp-sheet>header small{display:block;max-width:375px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.rp-warn{font-size:16px;letter-spacing:.03em;color:#c1d5d7}
+.rp-sheet nav{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.rp-sheet .rp-btn{font-family:inherit;font-size:17px;line-height:1.45;box-sizing:border-box;padding:8px 15px;min-width:0;min-height:46px;white-space:normal;border:1px solid #d1aa6b80;border-radius:6px;color:#fce6c2;background:#203345;transition:transform .12s cubic-bezier(.23,1,.32,1),border-color .16s,background-color .16s}
+.rp-sheet .rp-btn:active:not(:disabled){transform:scale(.98)}
+.rp-sheet .rp-btn:focus-visible,.combat-root .rp-open:focus-visible{outline:3px solid #ffe397;outline-offset:2px}
+.rp-sheet .rp-quiet{border:1px solid #86b6bc51;background:#08142385;color:#cee0df}
+.rp-spread{display:grid;grid-template-columns:minmax(0,1fr) 361px;gap:20px;min-height:0}
+.rp-left{display:grid;grid-template-rows:138px 50px 161px minmax(0,1fr);gap:11px;min-height:0;min-width:0}
+.rp-board{display:grid;grid-template-columns:206px minmax(0,1fr);gap:15px;min-height:0}
+.rp-foes{display:flex;align-items:stretch;gap:7px;min-width:0}
+.rp-sheet .rp-enemy,.rp-lead{background:#152739;flex:1;padding:9px 6px;border-color:#7d9d9d80;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;font-size:16px;line-height:1.37}
+.rp-sheet .rp-enemy b,.rp-lead b{font:600 19px/1.4 var(--serif);color:#ffe5b0;letter-spacing:.02em}
+.rp-sheet .rp-enemy b,.rp-enemy small{width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-sheet .rp-enemy strong{color:#ffdeb7;letter-spacing:.01em;font:600 17px/1.4 var(--serif)}
+.rp-enemy small,.rp-lead span{color:#e0e7e2;font-size:15px;line-height:1.4}
+.rp-enemy .rp-mod{color:#e8ba91}
+.rp-board em{color:#fff0b7;font-weight:600;font-style:normal}
+.rp-sheet .rp-btn.rp-enemy:disabled:not(.rp-gone){opacity:1}
+.rp-sheet .rp-lead{border:1px solid #adcebc70;background:linear-gradient(145deg,#233f4e,#162a3b);flex-direction:row;padding:0 8px 0 0;border-radius:7px;overflow:hidden;gap:0}
+.rp-lead>i{display:block;width:105px;height:129px;position:relative;overflow:hidden;flex:1}
+.rp-lead svg{position:absolute;left:-16px;top:6px;width:126px;height:117px}
+.rp-lead>div{display:grid;gap:4px;min-width:95px}
+.rp-lead b{color:#b9f2e0}
+.rp-tools,.rp-palm{display:flex;gap:8px;align-items:center;min-width:0}
+.rp-sheet .rp-tools .rp-tool{padding:8px 12px;font-size:16px;white-space:nowrap;min-width:0}
+.rp-sheet .rp-tools .rp-round{margin-left:auto}
+.rp-sheet .rp-tool.rp-lit{background:#624433;color:#ffe5a4;border-color:#e3b671}
+.rp-palm{justify-content:center;padding:2px 2px 0;gap:8px}
+.rp-sheet .rp-card{padding:6px 6px 7px;display:flex;flex-direction:column;gap:4px;background:linear-gradient(140deg,#364358,#1a2c3d);color:#ffe0a5;height:156px;max-width:151px;position:relative;flex:1;overflow:hidden;box-shadow:inset 0 0 0 2px #132132}
+.rp-card i{display:block;width:100%;height:83px;border-radius:3px;overflow:hidden;background:#162437}
+.rp-card svg{display:block;width:100%;height:100%}
+.rp-card b{font:600 17px/1.4 var(--serif);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.rp-card small{font-size:15px;line-height:1.45;color:#e3ebe3;white-space:nowrap}
+.rp-size-7 .rp-card small,.rp-size-6 .rp-card small{font-size:14px}
+.rp-size-7 .rp-card b{font-size:15px}
+.rp-card em{display:grid;place-items:center;position:absolute;left:5px;top:5px;width:31px;height:31px;font:600 20px/1 var(--serif);color:#c3f8e9;background:#19414c;border-radius:5px;border:1px solid #8ec9bf}
+.rp-sheet .rp-btn.rp-on{color:#ddfff2;background:#1f494d;border-color:#98dbc9;box-shadow:inset 0 0 0 2px #75d8c236}
+.rp-sheet .rp-card.rp-on{transform:translateY(-3px);box-shadow:0 0 0 1px #93d9c1,0 6px 12px #030e1e66}
+.rp-sheet .rp-card.rp-drop{background:#61323b;color:#ffc7ae;border:1px dashed #efb09c;box-shadow:none}
+.rp-costly em{border-color:#ffbca5;color:#ffddac;background:#713732}
+.rp-info,.rp-finish{position:relative;display:flex;gap:16px;align-items:stretch;min-height:0;min-width:0;padding:13px 16px;border:1px solid #a3936e78;border-radius:6px;background:linear-gradient(100deg,#14263b,#112235)}
+.rp-info>div{flex:1;min-width:0;min-height:0;padding-right:6px}
+.rp-info b,.rp-finish b{font:600 20px/1.35 var(--serif);color:#ffdd9f}
+.rp-info p{font-size:16px;line-height:1.54;color:#eff0e6;margin:6px 0}
+.rp-info small{display:block;color:#a0e0ca;font-size:15px;line-height:1.45}
+.rp-info small.rp-danger{color:#ffb29c}
+.rp-info aside{width:151px;display:flex;justify-content:center;flex-direction:column;gap:6px}
+.rp-info aside button{width:100%}
+.rp-sheet .rp-primary{color:#33251d;background:linear-gradient(110deg,#e2ae66,#ffe2a8 54%,#e9b678);border-color:#fff3c5;font-weight:650}
+.rp-finish{align-items:center;justify-content:center;gap:7px;flex-direction:column;text-align:center;background:repeating-linear-gradient(45deg,#d7ac6106 0 2px,transparent 2px 5px),linear-gradient(130deg,#233c4a,#102038)}
+.rp-finish small{color:#bad6d7;font-size:16px}
+.rp-finish svg{width:35px;height:35px;color:#f5c471}
+.rp-paper{position:relative;display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0;padding:19px 20px 18px 26px;color:#442f2a;border:1px solid #dcbe8d;border-radius:6px 11px 11px 6px;background:repeating-linear-gradient(90deg,#88592705 0 1px,transparent 1px 4px),linear-gradient(105deg,#e1bf90,#faebc8 17%,#f7e9cc 66%,#e9ce9e);box-shadow:inset 0 0 0 5px #e9cda7,inset 0 0 0 6px #ae8659,0 8px 14px #030a1642}
+.rp-paper:before{content:'';position:absolute;left:14px;top:14px;bottom:14px;border-left:2px dotted #9b704670}
+.rp-forecast{display:flex;flex-direction:column;gap:5px;flex-shrink:0;background:#22504e;color:#e1ffe9;border-radius:5px;padding:11px 14px}
+.rp-forecast.danger{background:#6f3637;color:#fff0d7}
+.rp-forecast small{font-size:15px;color:inherit;opacity:.9}
+.rp-forecast div{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.rp-forecast strong{font:600 20px/1.4 var(--serif)}
+.rp-forecast b{font:600 19px/1.4 var(--serif)}
+.rp-steps{flex:1;position:relative;display:flex;flex-direction:column;gap:5px;min-height:0;padding:0 4px 2px;scrollbar-color:#b79260 transparent}
+.rp-sheet .rp-step{flex-shrink:0;justify-content:flex-start;text-align:left;color:#452e2a;border:1px solid transparent;border-bottom-color:#82512d45;gap:10px;min-height:60px;width:100%;padding:7px 6px;background:transparent;line-height:1.45}
+.rp-step i{display:grid;place-items:center;min-width:28px;height:28px;border-radius:50%;border:1px solid #896342;color:#704224;font:600 17px/1 var(--serif)}
+.rp-step span{flex:1}
+.rp-step small{display:block;font-size:14px;color:#6d4933;margin-top:2px}
+.rp-sheet .rp-step.now{background:#e3bd87a6;border-color:#af6d3d}
+.rp-step.now i{background:#8d3929;color:#ffe2ac;border-color:#843c25}
+.rp-step.future{border:1px dashed #876243aa;color:#745747}
+.rp-paper footer{display:flex;flex-direction:column;gap:9px;flex-shrink:0}
+.rp-paper footer>small{color:#6c4730;font-size:15px;line-height:1.45}
+.rp-sheet .rp-btn.rp-pin{width:100%;background:#833426;color:#ffebbe;border-color:#75271b;min-height:51px;box-shadow:inset 0 0 0 3px #883b2d,inset 0 0 0 4px #e6b77d9e;font-weight:600}
+.rp-sheet .rp-btn.rp-pin:disabled{opacity:1;background:#705142;color:#ead8ba;box-shadow:none;border-color:#7f5e49}
+@media(hover:hover) and (pointer:fine){
+  .rp-sheet .rp-btn:hover:not(:disabled){border-color:#efc984}
+  .rp-sheet .rp-step:hover{background:#af7c4630;border-color:#a37d5b}
+  .rp-sheet .rp-pin:hover:not(:disabled){background:#933d2c}
+}
+@media(prefers-reduced-motion:reduce){.rp-sheet .rp-btn{transition:none}}
+
+
+/* 真正的战斗界面只在已有控件上做标记。 */
+.combat-root .rp-open{width:169px;min-height:52px;max-height:78px;padding:7px 8px;border:1px solid #e1c07891;border-radius:8px;background:linear-gradient(125deg,#283a4bf5,#17283ff5);color:#f8deac;gap:7px;font:600 18px/1.36 var(--serif);text-shadow:0 1px 2px #0e1428}
+.combat-root .rp-open svg{width:24px;height:24px;color:#e9bf7a;flex-shrink:0}
+.combat-root .rp-open.guided{flex-direction:column;gap:3px;min-height:65px;border-color:#a0dcc8;background:linear-gradient(130deg,#21474bf5,#162f41fa)}
+.combat-root .rp-open small{font:14px/1.3 var(--sans, sans-serif);color:#b6ebd8}
+.combat-root .rp-open strong{display:block;font-size:16px;line-height:1.35;max-width:100%;letter-spacing:0}
+#stage .combat-root .rp-marked{outline:2px solid #95e3d0;outline-offset:2px;box-shadow:0 0 10px #92e4c743,inset 0 0 3px #8ce5bc66}
+#stage .combat-root .card.rp-marked{border-color:#f8dea4;z-index:8}
+.rp-ribbon,.rp-goal{position:absolute;z-index:9;pointer-events:none;white-space:nowrap;border:1px solid #99e0cb;background:#134346;color:#d7ffe7;font-size:13px;font-weight:600;line-height:1.35;top:18px;left:50%;transform:translateX(-50%);padding:2px 9px;border-radius:4px}
+.rp-goal{top:-28px;box-shadow:0 3px 9px #10212a66}
+.lethal-pill:not([hidden])+.rp-goal{top:-52px}
+#stage .fighter-plate.enemy.rp-aimed{border-color:#8edebb;box-shadow:0 0 0 1px #67ba9c,0 4px 18px #03121d99}
+.rp-scry-note{color:#b4eed8;font-size:18px}
+.combat-root .card-mini-badge.rp-lack{background:#703831;color:#ffebbc;border-color:#88443c}
+.nd-window .rp-notes-actions .nd-choice[aria-pressed=true],.nd-window .rp-idea{background:#1a424b;border-color:#8cd2c48a;color:#c4f6e8}
+.tn-book.tn-inspect header>div:first-child{min-width:0}
+.tn-book.tn-inspect header h2{max-width:348px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tn-book.tn-inspect header>.row{gap:7px;flex-shrink:0}
+.tn-book.tn-inspect header .nd-choice{padding:0 14px}
+@media(hover:hover) and (pointer:fine){.combat-root .rp-open:hover{border-color:#ffe5a4}}
+

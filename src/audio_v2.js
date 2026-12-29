@@ -19,12 +19,17 @@
     var traceLog = opts.trace ? [] : null;
 
     var melodies = {
+      lullaby: root.PierSong ? root.PierSong.cover : [62,64,66,0,69,0,66,64],
+      summit: [69,0,76,0,78,0,74,0,71,69,0,66,0,64,0,0,66,0,69,0,71,0,73,0,74,0,69,0,0,0,0,0],
+      estuary: [62,0,69,0,0,71,0,74,76,0,74,0,0,69,0,0,64,0,71,0,0,74,0,76,78,0,76,0,0,69,0,0],
       street: [74,0,69,71,0,66,0,64,62,0,66,0,69,0,0,0,71,0,78,76,0,74,69,0,66,0,64,0,62,0,0,0],
       corridor: [62,0,65,0,69,0,67,0,64,0,62,0,57,0,0,0,69,0,72,0,70,0,69,0,65,0,64,0,62,0,0,0],
       combat: [62,62,69,0,65,67,69,0,74,0,72,69,67,65,64,0,62,62,74,0,72,70,69,0,67,65,64,62,64,0,62,0],
       reunion: [74,0,78,81,0,76,0,74,71,0,69,0,74,0,0,0,76,0,78,81,0,83,0,81,78,0,74,0,74,0,0,0]
     };
     var basses = {
+      lullaby: [50,47,43,45,47,43,45,50],
+      summit: [50,47,45,50], estuary: [43,50,45,47],
       street: [50,43,47,45],
       corridor: [45,41,43,40],
       combat: [38,38,41,43],
@@ -81,15 +86,21 @@
 
     function tick() {
       if (!ctx || ctx.state !== 'running' || paused || !enabled) return;
+      if (mode === 'listening') return;
       if (nextAt < ctx.currentTime) nextAt = ctx.currentTime + 0.04;
       var lead = melodies[mode] || melodies.street;
       var bass = basses[mode] || basses.street;
-      var step = mode === 'combat' ? 0.24 : 0.44;
+      var step = { combat:0.24, lullaby:0.345, summit:0.55, estuary:0.38 }[mode] || 0.44;
       while (nextAt < ctx.currentTime + 0.30) {
         var i = beat % lead.length;
         var k = bass[Math.floor(i / 8) % bass.length];
         var dt = nextAt - ctx.currentTime;
-        if (lead[i]) tone(lead[i], mode === 'combat' ? 0.55 : 1.85, mode === 'combat' ? 0.075 : 0.082, 'sine', dt, true, 1);
+        if (lead[i]) {
+          if (mode === 'lullaby') musicBox(lead[i],dt);
+          else tone(lead[i], mode === 'combat' ? 0.55 : 1.85, mode === 'combat' ? 0.075 : 0.082, 'sine', dt, true, 1);
+        }
+        if (mode === 'summit' && i % 16 === 6) tone(k+19,3.8,.028,'sine',dt+.05,true,1);
+        if (mode === 'estuary' && i % 8 === 3) tone(k+24,1.2,.048,'triangle',dt,false,1);
         if (i % 4 === 0) tone(k, mode === 'combat' ? 0.85 : 2.6, 0.06, 'triangle', dt, false, 1);
         nextAt += step;
         beat++;
@@ -195,7 +206,14 @@
       tone(78, 0.28, 0.10, 'sine', 0.14, true, 1);
     }
 
+    function musicBox(key, delaySec) {
+      tone(key,1.48,.115,'sine',delaySec,true,1);
+      tone(key+12,.62,.058,'sine',delaySec+.008,false,1.002);
+      tone(key+19,.32,.023,'triangle',delaySec+.006,false,.997);
+      noiseBurst(.055,.021,2300,delaySec,2);
+    }
     function sfx(id, payload) {
+      if (id === 'music_box') { musicBox((payload && payload.key) || 62,0); return; }
       var p = payload || {};
       if (id === 'combo_hit') { playComboHit(p.hitIndex || 0, p); return; }
       if (id === 'armor_hit' || id === 'block_hit') { playArmorHit(p); return; }
@@ -205,6 +223,17 @@
       if (id === 'doom_execute') { playDoomExecute(); return; }
       if (id === 'potion_drink') { playPotionDrink(); return; }
 
+      if (id === 'oar') {
+        noiseBurst(.23,.057,610,0,.76); noiseBurst(.22,.024,1470,.085,1.2);
+        toneFreq(276,.088,.026,'sine',.115,false,1); return;
+      }
+      if (id === 'tide') {
+        noiseBurst(.48,.063,354,0,.76); noiseBurst(.32,.049,847,.09,1.05); return;
+      }
+      if (id === 'purr') {
+        for (var j=0;j<11;j++) {noiseBurst(.084,.034,186,j*.049,1.5);toneFreq(65,.066,.026,'sine',j*.049,false,1);}
+        return;
+      }
       if (id === 'step_walk') { noiseBurst(0.055, 0.042, 460, 0); return; }
       if (id === 'step_run') { noiseBurst(0.06, 0.075, 680, 0); tone(42, 0.05, 0.04, 'triangle', 0, false, 1); return; }
       if (id === 'slash') { playComboHit(p.hitIndex || 0, p); return; }
@@ -236,7 +265,11 @@
       }
     }
 
-    function setMode(m) { mode = m || 'street'; }
+    function setMode(m) {
+      m=m || 'street';
+      if(m===mode) return;
+      mode=m; beat=0; nextAt=ctx ? ctx.currentTime+.09 : 0;
+    }
     function setMute(off) {
       enabled = !off;
       if (enabled) unlock();

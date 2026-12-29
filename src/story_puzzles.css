@@ -1,0 +1,61 @@
+/* 木刻机关，控制区和图形区不重叠。 */
+.fp-shade{background:radial-gradient(ellipse at center,#192b3bcc,#040a16ee)}
+.fp-case{width:1164px;height:644px;display:flex;flex-direction:column;padding:25px 35px 22px;background:radial-gradient(ellipse at 0 0,#273f50,transparent 50%),linear-gradient(135deg,#14263b,#0b192c);border:1px solid #e4b66f;border-radius:13px;box-shadow:0 14px 42px #0009,inset 0 0 0 6px #151f2b,inset 0 0 0 7px #b59b6761;color:#ffedca;pointer-events:auto}
+.fp-case header,.fp-case footer,.fp-layout,.fp-align,.fp-pair,.fp-rhythm,.fp-destinations{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.fp-case header{padding-bottom:15px;border-bottom:1px solid #d5aa6255}
+.fp-case header small{font-size:14px;letter-spacing:.15em;color:#d7b67a}
+.fp-case h2{font:600 29px/1.25 var(--serif);margin:5px 0 0;letter-spacing:.12em}
+.fp-case footer{border-top:1px solid #d5aa6255;padding-top:14px;color:#d2e1e0;font-size:16px}
+.fp-case button{font:600 17px var(--serif);min-height:51px;color:#ffebc7;border:1px solid #deb97380;border-radius:6px;background:#0b1b2d;box-shadow:inset 0 1px 3px #edeac018}
+.fp-case .fp-gold{color:#39260f;border-color:#ffecc2;background:linear-gradient(115deg,#dca550,#ffe5a8 50%,#e3b363);box-shadow:inset 0 -2px 0 #9a652b50;min-height:59px;font-size:19px}
+.fp-layout{flex:1;min-height:0;align-items:stretch;padding:17px 0 19px;gap:22px}
+.fp-machine{position:relative;display:grid;place-items:center;flex-shrink:0;width:636px;background:radial-gradient(ellipse at 50% 35%,#21415a,#0a1d30 72%);border:1px solid #d1a86670;box-shadow:inset 0 0 0 6px #0616279e,inset 0 0 0 7px #f1d79744;border-radius:7px}
+.fp-layout aside{flex:1;display:flex;flex-direction:column;justify-content:center;padding:8px 16px 8px 9px}
+.fp-layout h3{font:600 23px/1.5 var(--serif);margin:0}
+.fp-layout aside p{min-height:62px;color:#d2e2e2;font:18px/1.6 var(--serif);margin:12px 0 17px}
+.fp-controls{display:flex;flex-direction:column;gap:12px}
+.fp-align{gap:5px;margin:0 0 12px}
+.fp-align span{flex:1;text-align:center;padding:10px 0;font-size:15px;background:#071526b8;color:#c9d4d6;border-bottom:2px solid #967552;border-radius:6px}
+.fp-align .ok{color:#a7f5d8;border-color:#98e4c9}
+.fp-pieces{display:flex;position:relative;width:552px;height:402px;align-items:center}
+.fp-piece{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;height:100%}
+.fp-case .fp-adjust{width:90%;min-height:52px;background:linear-gradient(#293e4f,#172b3f);border:1px solid #c8964fbd;color:#f2ce89}
+.fp-piece.aligned .fp-adjust{border-color:#8fdfc385;color:#a6e4d0}
+.fp-plank,.fp-ledger{width:184px;height:282px;position:relative;overflow:hidden}
+.fp-plank{background:linear-gradient(90deg,#0513287d,transparent 8%,transparent 94%,#040d20aa),repeating-linear-gradient(87deg,#12294199 0 4px,#10233888 4px 8px),linear-gradient(180deg,#0e3045,#28616c);box-shadow:inset 0 0 0 1px #d1ad6263}
+.fp-board-art{display:block;width:100%;height:100%}
+.fp-guide{position:absolute;top:268px;height:2px;left:-18px;right:-18px;border-top:1px dashed #ffdd8fa3;pointer-events:none}
+.fp-guide:before,.fp-guide:after{content:'';width:11px;height:11px;position:absolute;top:-6px;background:#ffdc8d;box-shadow:0 0 10px #f7be6680;transform:rotate(45deg)}
+.fp-guide:before{left:-5px}.fp-guide:after{right:-5px}
+.fp-ledger{display:flex;align-items:center;justify-content:center}
+.fp-leaf{position:relative;width:168px;height:236px;text-align:center;padding:15px;background:linear-gradient(100deg,#d6b681,#ffedc2 20%,#e5c797);box-shadow:inset 0 0 0 5px #e1c395,inset 0 0 0 6px #89633485,3px 5px 8px #0005;color:#503626;transition:transform .14s var(--nd-ease)}
+.fp-leaf small{font:14px var(--serif);display:block;margin-bottom:7px}
+.fp-leaf b{font:600 22px var(--serif)}
+.fp-written{margin-top:9px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.fp-written i{display:block;height:19px;background:repeating-linear-gradient(transparent 1px 4px,#644b3759 4px 5px)}
+.fp-signed{font:600 24px 'Kaiti SC','STKaiti',var(--serif);color:#81372c;letter-spacing:.12em;padding:10px 0}
+.fp-hole{position:absolute;width:16px;height:16px;border-radius:50%;background:#162435;top:144px;left:76px;box-shadow:0 1px 0 #ffeab5,inset 0 2px 4px #0009}
+.fp-piece.aligned .fp-hole{background:#ffe796;box-shadow:0 0 0 2px #7f4924,0 0 13px 4px #ffcf6b}
+.fp-note{position:absolute;bottom:16px;width:100%;left:0;font:14px var(--serif);color:#874a35}
+.fp-sheets .fp-guide,.sheets .fp-guide{top:235px}
+.fp-tissue{position:absolute;top:108px;left:11px;height:60px;width:162px;display:grid;place-items:center;background:#fff9e5e6;box-shadow:0 2px 11px #69452d38;transform:rotate(-1deg)}
+.fp-tissue.marked{color:#96584278;font:600 24px var(--serif);letter-spacing:.12em;transform:rotate(2deg) scaleX(-1);filter:blur(.7px)}
+.fp-pipes{position:relative;width:590px;height:374px;overflow:hidden}
+.fp-pipes>svg{display:block;width:100%;height:100%}
+.fp-destinations{position:absolute;top:0;left:0;right:0;gap:12px}
+.fp-case .fp-destination{flex:1;height:106px;flex-direction:column;gap:7px;font-size:17px}
+.fp-window{display:block;width:44px;height:46px;border-radius:22px 22px 3px 3px;border:3px double #b47d40;background:linear-gradient(90deg,transparent 45%,#654624 45% 55%,transparent 55%),linear-gradient(0deg,transparent 47%,#654624 47% 53%,transparent 53%),#3c4757}
+.fp-destination.chosen{background:radial-gradient(ellipse at 50% 45%,#5b5034,#192c3e);border-color:#ffdd87}
+.fp-destination.chosen .fp-window{background-color:#ffe09a;box-shadow:0 0 23px #ffcf7b88}
+.fp-case .fp-turn{position:absolute;top:213px;width:79px;height:63px;font-size:33px}
+.fp-prev{left:139px}.fp-next{right:139px}
+.fp-pair button{flex:1}
+.fp-rhythm{height:60px;padding:0 24px;justify-content:center;gap:18px;border:1px solid #e8c68b40;border-radius:6px;background:#061321}
+.fp-rhythm i{display:grid;place-items:center;min-width:36px;height:36px;font:600 16px var(--serif);border:1px solid #ffe9a8a1;border-radius:20px;color:#f2dfbd}
+.fp-rhythm i:not(.empty){background:#ffda83;color:#472c12;box-shadow:0 0 18px #ffcb7170}
+.fp-rhythm .long{width:95px}
+.fp-rhythm.demo i{animation:fp-beat .38s var(--nd-ease) both}
+.fp-rhythm.demo i:nth-child(2){animation-delay:.32s}
+.fp-rhythm.demo i:nth-child(3){animation-delay:.64s;animation-duration:.7s}
+@keyframes fp-beat{from{opacity:.12;transform:scale(.9)}40%{opacity:1;transform:scale(1.09)}to{opacity:1;transform:scale(1)}}
+@media(hover:hover) and (pointer:fine){.fp-case button:not(:disabled):hover{border-color:#fff2c4;filter:brightness(1.12)}}

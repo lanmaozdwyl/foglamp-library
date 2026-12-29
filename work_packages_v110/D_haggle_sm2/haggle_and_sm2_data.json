@@ -1,0 +1,266 @@
+{
+  "schema_version": "foglamp.haggle_sm2.v1",
+  "source_bank_id": "english_bank_v2",
+  "source_enchant_schema": "foglamp.word_enchant.v1",
+  "merchant_haggle": {
+    "discount_pct": 30,
+    "max_attempts_per_shop": 1,
+    "allow_full_price_on_fail": true,
+    "receipt_prefix": "haggle/",
+    "prefer_question_types": [
+      "reading_choice",
+      "context_choice",
+      "definition_choice"
+    ],
+    "preferred_schools": [
+      "gilded",
+      "swift"
+    ],
+    "trade_priority_by_tier": {
+      "L1": [
+        "en_v2_l1_005",
+        "en_v2_l1_002",
+        "en_v1_l1_001",
+        "en_v1_l1_007",
+        "en_v2_l1_003",
+        "en_v2_l1_001",
+        "en_v1_l1_019",
+        "en_v2_l1_008",
+        "en_v2_l1_012",
+        "en_v2_l1_019",
+        "en_v2_l1_020",
+        "en_v2_l1_011"
+      ],
+      "L2": [
+        "en_v2_l2_003",
+        "en_v2_l2_009",
+        "en_v2_l2_005",
+        "en_v2_l2_001",
+        "en_v1_l2_001",
+        "en_v1_l2_005",
+        "en_v1_l2_019",
+        "en_v2_l2_008",
+        "en_v2_l2_010",
+        "en_v2_l2_019",
+        "en_v2_l2_004",
+        "en_v2_l2_020"
+      ],
+      "L3": [
+        "en_v2_l3_011",
+        "en_v2_l3_012",
+        "en_v1_l3_015",
+        "en_v2_l3_005",
+        "en_v2_l3_013",
+        "en_v1_l3_007",
+        "en_v2_l3_001",
+        "en_v1_l3_016",
+        "en_v2_l3_002",
+        "en_v1_l3_013",
+        "en_v1_l3_026",
+        "en_v1_l3_006"
+      ]
+    },
+    "ui_copy": {
+      "title_zh": "游商英文砍价试炼",
+      "title_en": "Merchant's Bargain Trial",
+      "prompt_zh": "提灯游商合上黄铜算盘：答对这则纯英文商贸情景题，本次书摊全部卡牌、灵油与删牌服务立享 7 折（30% OFF）！",
+      "win_zh": "成交！游商笑着盖下 7 折火漆折扣券，本次书摊全场享 30% OFF！",
+      "fail_zh": "差一点谈成——这页词义已收进单词本并附精讲，书摊仍照常按原价为你敞开。"
+    }
+  },
+  "tablet_riddles": [
+    {
+      "id": "riddle_bell_inscription",
+      "title_zh": "钟楼铭文石碑",
+      "title_en": "The Belfry Inscription Tablet",
+      "zone_hint": "corridor / spire_lower",
+      "lore_zh": "青石碑面刻着半段被雾气浸润的英文铭文。读通碑文真意，碑顶沉睡的共鸣火漆印便会自行落入掌心。",
+      "lore_en": "Half-weathered English script glimmers across the belfry stone. Read the inscription truly and the dormant wax seal of resonance will wake.",
+      "question_pools_by_tier": {
+        "L1": [
+          "en_v1_l1_003",
+          "en_v1_l1_002",
+          "en_v1_l1_027",
+          "en_v2_l1_018"
+        ],
+        "L2": [
+          "en_v1_l2_011",
+          "en_v1_l2_022",
+          "en_v1_l2_025",
+          "en_v2_l2_017"
+        ],
+        "L3": [
+          "en_v1_l3_025",
+          "en_v1_l3_018",
+          "en_v2_l3_017",
+          "en_v2_l3_020"
+        ]
+      },
+      "reward_on_correct": {
+        "type": "grant_seal_and_shards",
+        "grantSeal": "resonant",
+        "upgradeRandomCard": false,
+        "shardsDelta": 25,
+        "label_zh": "共鸣真言火漆印 ×1 + ✦25 星页残卷"
+      },
+      "on_wrong": {
+        "record_to_wrong_queue": true,
+        "shardsDelta": 10,
+        "label_zh": "碑文暂未点亮，词条已自动收录错题本附详尽精讲，拾得 ✦10 残卷。"
+      }
+    },
+    {
+      "id": "riddle_harbor_ledger",
+      "title_zh": "旧港契约石碑",
+      "title_en": "The Harbor Ledger Tablet",
+      "zone_hint": "bridge / spire_mid",
+      "lore_zh": "旧码头石柱嵌着一块黄铜账目碑，记载着最后一班渡轮的契约条款。解开这则英文航运谜题，即可借碑火免费精炼牌组。",
+      "lore_en": "A brass ledger plate set into the pier records the terms of the last ferry. Solve its English clause to temper one card for free.",
+      "question_pools_by_tier": {
+        "L1": [
+          "en_v2_l1_004",
+          "en_v2_l1_007",
+          "en_v2_l1_001",
+          "en_v2_l1_005"
+        ],
+        "L2": [
+          "en_v2_l2_002",
+          "en_v2_l2_003",
+          "en_v2_l2_009",
+          "en_v2_l2_001"
+        ],
+        "L3": [
+          "en_v2_l3_001",
+          "en_v2_l3_011",
+          "en_v1_l3_015",
+          "en_v2_l3_005"
+        ]
+      },
+      "reward_on_correct": {
+        "type": "free_upgrade_and_seal",
+        "grantSeal": "gilded",
+        "upgradeRandomCard": true,
+        "shardsDelta": 20,
+        "label_zh": "免费将 1 张卡牌升格为「+」+ 鎏金真言火漆印 ×1 + ✦20 星页残卷"
+      },
+      "on_wrong": {
+        "record_to_wrong_queue": true,
+        "shardsDelta": 10,
+        "label_zh": "契约碑文已拓印进错题本附详尽精讲，另拾得 ✦10 残卷。"
+      }
+    },
+    {
+      "id": "riddle_clock_archive",
+      "title_zh": "钟盘密档石碑",
+      "title_en": "The Clockwork Archive Tablet",
+      "zone_hint": "clock_back / spire_upper",
+      "lore_zh": "钟盘背面立着一块焦边黑石碑，封存着前任守灯人留下的高阶英文密档。直面其中险峻词义，可唤出稀世狂热禁言火漆印。",
+      "lore_en": "Behind the brass dial stands a scorched archive stone etched by the former keeper. Unravel its sharper English riddle to claim a rare Corrupted seal.",
+      "question_pools_by_tier": {
+        "L1": [
+          "en_v1_l1_024",
+          "en_v1_l1_026",
+          "en_v2_l1_006",
+          "en_v1_l1_021"
+        ],
+        "L2": [
+          "en_v1_l2_017",
+          "en_v2_l2_015",
+          "en_v1_l2_008",
+          "en_v1_l2_016"
+        ],
+        "L3": [
+          "en_v2_l3_002",
+          "en_v1_l3_011",
+          "en_v2_l3_018",
+          "en_v2_l3_014"
+        ]
+      },
+      "reward_on_correct": {
+        "type": "rare_seal_and_upgrade",
+        "grantSeal": "corrupted",
+        "upgradeRandomCard": true,
+        "shardsDelta": 35,
+        "label_zh": "稀有狂热禁言火漆印 ×1 + 免费升「+」+ ✦35 星页残卷"
+      },
+      "on_wrong": {
+        "record_to_wrong_queue": true,
+        "shardsDelta": 15,
+        "label_zh": "密档已收入错题本并附精讲，另获 ✦15 星页残卷。"
+      }
+    }
+  ],
+  "sm2_config": {
+    "day_ms": 86400000,
+    "default_ease": 2.5,
+    "min_ease": 1.3,
+    "max_ease": 3,
+    "ease_bonus_correct": 0.1,
+    "ease_penalty_wrong": 0.25,
+    "ease_penalty_streak_wrong": 0.1,
+    "initial_intervals_days": [
+      1,
+      3
+    ],
+    "max_interval_days": 60,
+    "mastery_streak_threshold": 2,
+    "long_term_mastery_interval_days": 7,
+    "proficiency_bands": [
+      {
+        "id": "new",
+        "label_zh": "未见新词",
+        "label_en": "Unseen"
+      },
+      {
+        "id": "struggling",
+        "label_zh": "错题待巩固",
+        "label_en": "Needs Review"
+      },
+      {
+        "id": "familiar",
+        "label_zh": "初识学习中",
+        "label_en": "Learning"
+      },
+      {
+        "id": "proficient",
+        "label_zh": "近期已掌握",
+        "label_en": "Proficient"
+      },
+      {
+        "id": "mastered",
+        "label_zh": "长期牢固掌握",
+        "label_en": "Long-Term Mastered"
+      }
+    ],
+    "daily_grades": [
+      {
+        "grade": "S",
+        "min_mastery_pct": 60,
+        "min_reviewed_today": 5,
+        "title_zh": "夜班首席词匠",
+        "summary_zh": "词库稳健推进，今日精读与间隔复习节奏极佳！"
+      },
+      {
+        "grade": "A",
+        "min_mastery_pct": 30,
+        "min_reviewed_today": 3,
+        "title_zh": "明灯精读者",
+        "summary_zh": "掌握率稳步攀升，错题正在迅速转化为真言火漆印。"
+      },
+      {
+        "grade": "B",
+        "min_mastery_pct": 10,
+        "min_reviewed_today": 1,
+        "title_zh": "循光记读者",
+        "summary_zh": "已经点亮多组真言词根，清掉到期复习即可再获火漆印。"
+      },
+      {
+        "grade": "C",
+        "min_mastery_pct": 0,
+        "min_reviewed_today": 0,
+        "title_zh": "初执夜灯人",
+        "summary_zh": "翻开第一页英文书卷或前往游商砍价，开启你的词库成长吧！"
+      }
+    ]
+  }
+}

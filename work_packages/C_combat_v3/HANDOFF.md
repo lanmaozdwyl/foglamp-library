@@ -1,6 +1,6 @@
 # v1.0 第一阶段 · C 组交付交接单（尖塔 1/2 深度战斗引擎 × 通用直观 RPG 属性）
 
-2026 年 12 月 24 日 · 隔离工作包目录：`/Users/lanmao/Documents/Codex/游戏开发/雾灯图书馆成熟模版/work_packages/C_combat_v3/`
+2026 年 12 月 24 日 · 隔离工作包目录：`work_packages/C_combat_v3/`
 
 未改动外层 `src/`、`data/`、`打开游戏.html`、`0.11.0.apk` 或其他组工作包，严格遵守阶段一零冲突隔离规范。
 
@@ -10,10 +10,10 @@
 
 | 文件 | 用途说明 | SHA-256 |
 | --- | --- | --- |
-| [progression_v2.json](/Users/lanmao/Documents/Codex/游戏开发/雾灯图书馆成熟模版/work_packages/C_combat_v3/progression_v2.json) | 通用五维属性（`atk/def/vit/spd/lck`）定义、迁移映射表、三角色新初始属性、12 件装备（10 旧 ID 全兼容 + 2 新增）与更新版前置手册 | `362cd5542524d5672fb1c7d91e43608aba976a5e26204e59724c7470f57766d5` |
-| [combat_bundle_v3.json](/Users/lanmao/Documents/Codex/游戏开发/雾灯图书馆成熟模版/work_packages/C_combat_v3/combat_bundle_v3.json) | `foglamp.combat.v3` 完整战斗数据：30 张牌（含全部 `+` 强化版升级参数）、6 种单卡附魔、3 种手牌灾厄、8 种敌人与 5 组 `1v2/1v3` 前后排编队、3 角色换阵战吼 VC、4 种雾灯灵油、6 项 Boss 古籍圣物 | `7c8f5ead53bd4e3f78d9d6d72d8f5bbd14fe66427cc236c2969fdca0d7f72965` |
-| [combat_engine_v3.js](/Users/lanmao/Documents/Codex/游戏开发/雾灯图书馆成熟模版/work_packages/C_combat_v3/combat_engine_v3.js) | Android WebView 87 兼容（ES5 安全语法）的第三代战斗引擎，含 `migrateSaveStats`、`migrateSaveData`、`computeDerivedStats` 与 `createCombatEngineV3` | `5b1914dde338033fd8b4fba85767605841de3f76f54d2fc4d6e66d1ec92c985f` |
-| [verify_combat_v3.js](/Users/lanmao/Documents/Codex/游戏开发/雾灯图书馆成熟模版/work_packages/C_combat_v3/verify_combat_v3.js) | 离线全覆盖验收测试套件（8 大测试组 + 165 场全自动模拟对战 + WebView 87 禁令语法静态扫描） | `92fdc6046cb741af52d9b6481c69dc28b325ad4e730757710bc533c1477d4098` |
+| [progression_v2.json](progression_v2.json) | 通用五维属性（`atk/def/vit/spd/lck`）定义、迁移映射表、三角色新初始属性、12 件装备（10 旧 ID 全兼容 + 2 新增）与更新版前置手册 | `362cd5542524d5672fb1c7d91e43608aba976a5e26204e59724c7470f57766d5` |
+| [combat_bundle_v3.json](combat_bundle_v3.json) | `foglamp.combat.v3` 完整战斗数据：30 张牌（含全部 `+` 强化版升级参数）、6 种单卡附魔、3 种手牌灾厄、8 种敌人与 5 组 `1v2/1v3` 前后排编队、3 角色换阵战吼 VC、4 种雾灯灵油、6 项 Boss 古籍圣物 | `7c8f5ead53bd4e3f78d9d6d72d8f5bbd14fe66427cc236c2969fdca0d7f72965` |
+| [combat_engine_v3.js](combat_engine_v3.js) | Android WebView 87 兼容（ES5 安全语法）的第三代战斗引擎，含 `migrateSaveStats`、`migrateSaveData`、`computeDerivedStats` 与 `createCombatEngineV3` | `5b1914dde338033fd8b4fba85767605841de3f76f54d2fc4d6e66d1ec92c985f` |
+| [verify_combat_v3.js](verify_combat_v3.js) | 离线全覆盖验收测试套件（8 大测试组 + 165 场全自动模拟对战 + WebView 87 禁令语法静态扫描） | `92fdc6046cb741af52d9b6481c69dc28b325ad4e730757710bc533c1477d4098` |
 
 ---
 
@@ -67,7 +67,8 @@ var end = engine.endTurn(b, keepSlot);              // 敌方行动 + 终焉墨�
 
 复现命令：
 ```sh
-cd "/Users/lanmao/Documents/Codex/游戏开发/雾灯图书馆成熟模版/work_packages/C_combat_v3"
+# 从仓库根目录执行
+cd "work_packages/C_combat_v3"
 node --check combat_engine_v3.js && node --check verify_combat_v3.js && node verify_combat_v3.js
 ```
 

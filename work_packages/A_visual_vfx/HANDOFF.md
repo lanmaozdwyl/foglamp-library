@@ -1,7 +1,7 @@
 # 《雾灯图书馆》v1.0 第一阶段 · A 组视觉特效与箱庭视差工作包交接
 
 **交付日期**：2026 年 12 月 24 日  
-**隔离交付目录**：`/Users/lanmao/Documents/Codex/游戏开发/雾灯图书馆成熟模版/work_packages/A_visual_vfx/`  
+**隔离交付目录**：`work_packages/A_visual_vfx/`
 **兼容基线**：Android WebView 87（零外链、零 `?.` / `??` / `replaceAll` / `.at()` / `Object.hasOwn` / `structuredClone`）
 
 ---
@@ -37,7 +37,8 @@
 
 运行命令：
 ```sh
-cd "/Users/lanmao/Documents/Codex/游戏开发/雾灯图书馆成熟模版/work_packages/A_visual_vfx"
+# 从仓库根目录执行
+cd "work_packages/A_visual_vfx"
 node --check combat_vfx_v2.js parallax_decor.js status_oil_icons.js audio_v2.js verify_visual_vfx.js
 node verify_visual_vfx.js
 ```

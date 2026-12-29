@@ -65,6 +65,7 @@
 3. **C 组战斗结算联调**：在出牌/命中/击杀节点调用 `wordForge.resolveEnchantTrigger(card.enchant, cardDef)` 即可直接获取 `{ draw, applyVulnerable, bonusBlock, resonanceGain, killShardBonus, damageMultiplier, selfHpCost }` 结构化增量。
 4. **离线复跑验收命令**：
    ```sh
-   cd /Users/lanmao/Documents/Codex/游戏开发/雾灯图书馆成熟模版/work_packages/D_word_enchant
+   # 从仓库根目录执行
+   cd work_packages/D_word_enchant
    node --check word_forge_rules.js && node --check verify_word_enchant.js && node verify_word_enchant.js
    ```

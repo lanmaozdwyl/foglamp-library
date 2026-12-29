@@ -1,0 +1,82 @@
+[
+  {
+    "title": "再借一个晚上", "from": "摊布底下，一张孩子写的便条", "signed": "等结局的人", "art": "hidden_vault_pier",
+    "lead": "有三个字掉到海里去了。帮他把这一页读完，纸鲸就能靠岸。",
+    "end": "他把「明早」两个字描了三遍。天还没亮，约定就还算数。",
+    "L1": [
+      ["borrow", "May I ___ the whale book for one more night?", "lend", "sell", "我可以把小鲸那本书再借一晚吗？", "孩子想从图书馆借来书。借入用 borrow，把书借给别人才用 lend。"],
+      ["cover", "I wrapped it in my coat to keep its blue ___ dry.", "queue", "entrance", "我用外套包着它，免得蓝色封面淋湿。", "这里的蓝色部分包住整本书，指的是封面。"],
+      ["return", "I will ___ it to the library before you open tomorrow.", "fold", "borrow", "明天开门前，我就把它还给图书馆。", "先借来，再还到原处。把书还到某处可以说 return it to …。"]
+    ],
+    "L2": [
+      ["postpone", "Could we ___ the end of the story until tomorrow?", "inspect", "exceed", "我们能把故事的结尾留到明天吗？", "until tomorrow 指向更晚的时间，孩子想推迟结局。"],
+      ["intact", "All seven paper boats are still ___, even the one with the tiny sail.", "unanimous", "reluctant", "七只纸船都完好无损，连小帆船也没坏。", "没有撕破，没有缺角，所以纸船依然完好。"],
+      ["legible", "I wrote the new date in big letters. Is it ___ now?", "voluntary", "frugal", "我把新日期写得很大。这回看得清吗？", "问的是字迹是否清楚，能不能看清和读出。"]
+    ],
+    "L3": [
+      ["brittle", "The last page is so ___ that one more fold might snap it in two.", "resilient", "lucid", "最后一页已经发脆，再折一次可能就断了。", "折一下就可能断裂，说明这页很脆。resilient 反而强调恢复能力。"],
+      ["defer", "Could we ___ the ending until the glue has dried?", "evoke", "expedite", "能等胶干了再讲结尾吗？", "孩子想往后推一推。expedite 是加快，方向相反。"],
+      ["poignant", "The last line is especially ___ now. It says the whale still sets a place for his mother.", "obsolete", "meticulous", "最后一句现在格外让人鼻酸。小鲸吃饭时，还会给妈妈摆一副碗筷。", "仍然摆好的碗筷让人感到一阵心酸。poignant 常写这样打动人心的细节。"]
+    ]
+  },
+  {
+    "title": "炉边多一只碗", "from": "修灯铺灶台，门铃下面的油单", "signed": "正在挑葱的学徒", "art": "workshop_interior",
+    "lead": "铜管响了两下。门里的学徒一手托着汤，一手递来一张被油打湿的纸。",
+    "end": "他把第三只碗摆上桌，又往旁边挪了挪。那儿明明已经够坐了。",
+    "L1": [
+      ["repair", "The bell is broken. Can you ___ it before supper?", "borrow", "invite", "铃坏了。你能在晚饭前修好吗？", "broken 道出了问题，学徒请你把铃修好。"],
+      ["turn", "To open the door, ___ the brass key to the left.", "fold", "share", "把黄铜钥匙向左拧，就能开门。", "钥匙在锁眼里转动。方向是 to the left，向左。"],
+      ["spare", "We have one more guest. Is there a ___ bowl on the shelf?", "heavy", "late", "多来了一位客人。架子上还有多余的碗吗？", "多来一位客人，需要的是能拿出来再用的一只碗。"]
+    ],
+    "L2": [
+      ["inspect", "Before you light the stove, ___ the pipe for cracks.", "conceal", "omit", "生火前，先检查管子有没有裂缝。", "inspect something for … 表示查看某物有没有问题。"],
+      ["rotate", "To line up the two marks, ___ the brass ring half a turn.", "transfer", "estimate", "把铜环转半圈，让两个记号对齐。", "half a turn 是半圈，动作是让环绕着中心转动。"],
+      ["reserve", "Please ___ the seat by the fire for whoever fixed the bell.", "refund", "contradict", "请把炉边的座位留给修好门铃的人。", "reserve a seat for someone 就是替某人留座。"]
+    ],
+    "L3": [
+      ["intricate", "Inside the bell is an ___ network of springs, each no thicker than a hair.", "obsolete", "ambiguous", "铃里密密地交织着弹簧，每根只有头发丝那么细。", "许多细小部件彼此相连，intricate 描写这种复杂精巧的结构。"],
+      ["inadvertently", "I meant to oil the hinge, but I ___ tipped the whole bottle into my apron.", "meticulously", "deliberately", "我本想给铰链上油，结果一不小心把整瓶油倒进了围裙。", "本想做一件事，却无意间做了另一件。deliberately 则是故意。"],
+      ["forgo", "I can ___ my own supper, but please keep a bowl warm for our guest.", "corroborate", "decipher", "我这顿可以不吃，请给客人热着一碗。", "学徒甘愿放弃自己的晚饭。forgo 后面可以直接接放弃的事物。"]
+    ]
+  },
+  {
+    "title": "三份签收纸", "from": "钟背的暗格，一本拆了线的公簿", "signed": "上一任守灯人", "art": "clock_back_former",
+    "lead": "把纸举到灯前。透过三个针孔，你看见了他没来得及说完的那句话。",
+    "end": "纸上只有一道折痕，却有三双手曾经把它展平。",
+    "L1": [
+      ["missing", "I count three coats, but only two names. One name is ___.", "nearby", "polite", "三件外套，却只有两个名字。少了一个。", "本应该有三个名字。少掉的那个可以用 missing 来说。"],
+      ["fold", "Please ___ this long sheet in half so it will fit in your pocket.", "repair", "lock", "请把这张长纸对折，好放进口袋。", "fold … in half 是把一样东西对折。"],
+      ["carry", "Will you ___ these slips to the three houses for me?", "borrow", "wait", "能替我把这些纸条带到那三户人家吗？", "把一样东西带到另一个地方，动作是 carry，后面跟目的地。"]
+    ],
+    "L2": [
+      ["omit", "There is a gap in the list. Did I ___ a name when I copied it?", "conserve", "illuminate", "名单空了一格。我誊写时漏掉了一个名字吗？", "空白是线索，omit 指无意或有意地漏掉。"],
+      ["attach", "Use the red thread to ___ one slip to each book.", "allocate", "hinder", "用红线把一张纸条系在每本书上。", "attach A to B 表示把 A 固定在 B 上。"],
+      ["verify", "Ask each family to ___ the spelling before they sign.", "postpone", "emerge", "每户签字前，都请他们核对一下名字的拼法。", "签字以前要确认字母有没有写对，所以要核实拼写。"]
+    ],
+    "L3": [
+      ["discrepancy", "There is a ___ between the two records. One lists three visitors, the other only two.", "concession", "retrospect", "两份记录对不上。一份写着三位访客，另一份只有两位。", "两处记录本该相同却有出入，叫作 a discrepancy。"],
+      ["decipher", "Hold the paper up to the light to ___ the faded handwriting.", "alleviate", "curtail", "把纸举到灯前，辨认褪色的字迹。", "费些功夫才能读出难认的文字，可以用 decipher。"],
+      ["corroborate", "Three neighbours remember the same knock. Their accounts ___ each other.", "disperse", "avert", "三个邻居都记得同一种敲门声。他们的讲述彼此印证。", "几份独立讲述提供了相互支持的证据，corroborate 在这里表示印证。"]
+    ]
+  },
+  {
+    "title": "写给早班的人", "from": "灯塔最上一层，夹在值夜簿背面", "signed": "刚刚下班的人", "art": "dawn",
+    "lead": "他睡着了。日光下有一小行英文，写给明早第一位摸到灯塔钥匙的人。",
+    "end": "背面还有一句铅笔字。「明早来叫我吧，别让我错过早饭。」",
+    "L1": [
+      ["ferry", "The first ___ across the bay leaves the pier at six.", "entrance", "shelf", "清晨第一班过海的渡船六点离开码头。", "从码头出发，把人送到海湾对岸的是渡船。"],
+      ["lantern", "If it is still dark, light the little ___ by the door.", "ticket", "corner", "天还没亮的话，就点起门边的小灯。", "这里的 light 是动词，意思是点亮。可以点亮的是那盏提灯。"],
+      ["shelf", "Put my book on the lowest ___ so the child can reach it.", "ferry", "pair", "把我的书放在最矮的一层书架上，让孩子够得着。", "书架上横着的一层就是 a shelf。"]
+    ],
+    "L2": [
+      ["conserve", "To ___ the last of the oil, put out the lamp at sunrise.", "allocate", "exceed", "为省下最后一点油，日出时请熄灯。", "熄灯是为了节省有限的灯油。"],
+      ["illuminate", "The rising sun will ___ the steps all the way down to the pier.", "contradict", "refund", "升起的太阳会照亮一路通到码头的台阶。", "illuminate 这里取字面意思，让光落到台阶上。"],
+      ["available", "Leave the book where it will be ___ to even our youngest readers.", "reluctant", "unanimous", "把书放在连年纪最小的读者也能取到的地方。", "be available to 表示某些人也能得到或使用。"]
+    ],
+    "L3": [
+      ["abate", "Wait for the gale to ___ before you take the steps down to the pier.", "corroborate", "evoke", "等大风减弱了，再下台阶去码头。", "这里需要表达风势减弱。abate 可以直接跟在风暴等事物后面。"],
+      ["scarce", "Oil is so ___ that the last bottle has to last us all winter.", "pervasive", "redundant", "灯油这样短缺，最后一瓶要撑过整个冬天。", "只剩最后一瓶，说明供应不足。"],
+      ["retrace", "If you get lost, ___ your steps until you see the first lamp again.", "expedite", "deteriorate", "要是迷路了，就沿原路折返，直到再次看见第一盏灯。", "retrace your steps 是沿着来时的路往回走。"]
+    ]
+  }
+]

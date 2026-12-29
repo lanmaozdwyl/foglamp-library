@@ -18,6 +18,7 @@ function createWorldRenderer(canvas, imgs, rigAnim, audioHook) {
   var NaturalNav = window.NaturalNav;
   var keeperRenderer = (Side && imgs.keeper) ? Side.renderer(imgs.keeper, makeCanvas) : null;
   var parallax = (typeof window.createParallaxDecor === 'function') ? window.createParallaxDecor() : null;
+  var organicFx = (typeof window.createExploreOrganicFx === 'function') ? window.createExploreOrganicFx() : null;
   var vfx = (typeof window.createCombatVfxV2 === 'function')
     ? window.createCombatVfxV2({ width: W, height: H, onAudio: audioHook })
     : null;
@@ -225,7 +226,68 @@ function createWorldRenderer(canvas, imgs, rigAnim, audioHook) {
     }
   };
 
-  function getZone(id) { return ZONES[id] || ZONES.street; }
+  var MAP_THEMES = {
+    hall_entry: { bg: 'hall_night', zone: 'hall', outdoor: false, music: 'street', tint: '' },
+    hall_annex: { bg: 'return_slot', zone: 'hall', outdoor: false, music: 'street', tint: 'rgba(12,24,44,0.12)' },
+    street_west: { bg: 'night', zone: 'street', outdoor: true, music: 'street', tint: '' },
+    street_east: { bg: 'night', zone: 'street', outdoor: true, music: 'street', tint: 'rgba(18,22,42,0.12)' },
+    clocktower_plaza: { bg: 'night', zone: 'street', outdoor: true, music: 'street', tint: 'rgba(10,20,40,0.16)' },
+    corridor_front: { bg: 'corridor_walk', zone: 'corridor', outdoor: false, music: 'corridor', tint: '' },
+    corridor_mid: { bg: 'corridor_walk', zone: 'corridor', outdoor: false, music: 'corridor', tint: 'rgba(12,28,50,0.16)' },
+    corridor_deep: { bg: 'corridor_deep', zone: 'corridor', outdoor: false, music: 'corridor', tint: '' },
+    vault_gallery: { bg: 'hidden_vault_pier', zone: 'vault', outdoor: false, music: 'reunion', tint: 'rgba(10,28,52,0.18)' },
+    vault_pier: { bg: 'hidden_vault_pier', zone: 'vault', outdoor: false, music: 'reunion', tint: '' },
+    binder_shop: { bg: 'bookbinder_night3', zone: 'bookbinder', outdoor: true, music: 'reunion', tint: '' },
+    binder_attic: { bg: 'bookbinder_night3', zone: 'bookbinder', outdoor: false, music: 'reunion', tint: 'rgba(28,16,42,0.22)' },
+    clock_back: { bg: 'clock_back_former', zone: 'bookbinder', outdoor: false, music: 'reunion', tint: '' },
+    bridge_upper: { bg: 'bridge_night', zone: 'bridge', outdoor: true, music: 'corridor', tint: '' },
+    bridge_under: { bg: 'bridge_night', zone: 'bridge', outdoor: true, music: 'corridor', tint: 'rgba(8,36,56,0.28)' },
+    workshop_indoor: { bg: 'workshop_interior', zone: 'bridge', outdoor: false, music: 'corridor', tint: '' },
+    river_flat: { bg: 'bridge_night', zone: 'bridge', outdoor: true, music: 'corridor', tint: 'rgba(12,48,66,0.26)' },
+    river_culvert: { bg: 'bridge_night', zone: 'bridge', outdoor: false, music: 'corridor', tint: 'rgba(6,24,44,0.34)' },
+    highland_path: { bg: 'night', zone: 'street', outdoor: true, music: 'corridor', tint: 'rgba(18,36,68,0.24)' },
+    highland_gate: { bg: 'night', zone: 'bookbinder', outdoor: true, music: 'corridor', tint: 'rgba(20,38,76,0.28)' },
+    highland_ridge: { bg: 'dawn', zone: 'street', outdoor: true, music: 'reunion', tint: 'rgba(22,38,68,0.32)' },
+    highland_shrine: { bg: 'dawn', zone: 'bookbinder', outdoor: true, music: 'reunion', tint: 'rgba(44,30,22,0.20)' },
+    lighthouse_stair: { bg: 'clock_back_former', zone: 'corridor', outdoor: false, music: 'corridor', tint: 'rgba(12,26,52,0.20)' },
+    lighthouse_top: { bg: 'hidden_vault_pier', zone: 'vault', outdoor: true, music: 'reunion', tint: 'rgba(28,36,52,0.12)', beacon: true },
+    wharf_yard: { bg: 'bridge_night', zone: 'bridge', outdoor: true, music: 'street', tint: 'rgba(38,24,14,0.18)' },
+    wharf_loft: { bg: 'workshop_interior', zone: 'bridge', outdoor: false, music: 'street', tint: 'rgba(16,24,42,0.20)' },
+    corridor_of_light: { bg: 'corridor_deep', zone: 'corridor', outdoor: false, music: 'reunion', tint: 'rgba(54,40,12,0.16)' },
+    algae_canal: { bg: 'hidden_vault_pier', zone: 'vault', outdoor: true, music: 'reunion', tint: 'rgba(6,52,58,0.28)' },
+    algae_grotto: { bg: 'hidden_vault_pier', zone: 'vault', outdoor: false, music: 'reunion', tint: 'rgba(4,42,58,0.36)' }
+  };
+
+  function getMapTheme(mapId, timeOfDay) {
+    var base = MAP_THEMES[mapId] || MAP_THEMES.street_west;
+    var bg = base.bg;
+    if (mapId === 'street_west' || mapId === 'street_east' || mapId === 'clocktower_plaza') {
+      if (timeOfDay === 'dawn') bg = 'dawn';
+      else if (timeOfDay === 'day') bg = 'street_day';
+    }
+    return { bg: bg, zone: base.zone, outdoor: base.outdoor, music: base.music, tint: base.tint, beacon: !!base.beacon };
+  }
+
+  function routeYInterp(route, wx) {
+    var pts = route && route.groundPoints;
+    if (!pts || !pts.length) return 780;
+    if (pts.length === 1 || wx <= pts[0][0]) return pts[0][1];
+    if (wx >= pts[pts.length - 1][0]) return pts[pts.length - 1][1];
+    for (var i = 0; i < pts.length - 1; i++) {
+      var a = pts[i], b = pts[i + 1];
+      if (wx >= a[0] && wx <= b[0]) {
+        if (b[0] === a[0]) return b[1];
+        return a[1] + ((wx - a[0]) / (b[0] - a[0])) * (b[1] - a[1]);
+      }
+    }
+    return pts[pts.length - 1][1];
+  }
+
+  function getZone(id) {
+    if (ZONES[id]) return ZONES[id];
+    var alias = id === 'binder' ? 'bookbinder' : (id === 'riverside' || id === 'wharf' ? 'bridge' : (id === 'waterway' ? 'vault' : (id === 'trial' ? 'corridor' : 'street')));
+    return ZONES[alias] || ZONES.street;
+  }
 
   function setViewport(vw, vh) {
     W = Math.max(1280, Math.round(vw || 1280));
@@ -238,6 +300,7 @@ function createWorldRenderer(canvas, imgs, rigAnim, audioHook) {
   }
 
   function resetCamera() {
+    if (window.RiverCompanion) window.RiverCompanion.reset();
     smoothCamX = null;
     camLead = 0;
     dustPuffs = [];
@@ -287,7 +350,7 @@ function createWorldRenderer(canvas, imgs, rigAnim, audioHook) {
     ctx.drawImage(img, sx, sy, sw, sh, ox, oy, tw, th);
   }
 
-  function drawLanternRig(rigState, x, y, z, wearingCloak) {
+  function drawLanternRig(rigState, x, y, z, wearingCloak, gear) {
     if (!Side || !keeperRenderer) return;
     var p = Side.pose(rigState);
     ctx.save();
@@ -301,14 +364,16 @@ function createWorldRenderer(canvas, imgs, rigAnim, audioHook) {
       blob(ft.sole[0], 2, 34 + ft.sole[1], 7, ft.planted ? 'rgba(20,12,26,0.84)' : 'rgba(18,12,30,0.40)');
     }
     blob(light[0], light[1], 112, 114, 'rgba(249,153,36,0.48)');
-    keeperRenderer(ctx, p, !!wearingCloak);
+    if (gear) window.RiverCompanion.ornament(ctx,p,rigState,gear,true);
+    keeperRenderer(ctx, p, !!wearingCloak && !(gear && gear.cloak === 'cloak_reed_snow'));
+    if (gear) window.RiverCompanion.ornament(ctx,p,rigState,gear,false);
     ctx.globalCompositeOperation = 'lighter';
     blob(light[0], light[1], 46, 48, 'rgba(246,172,67,0.46)');
     blob(light[0], light[1], 18, 19, 'rgba(255,205,99,0.54)');
     ctx.restore();
   }
 
-  function drawCompanionRig(roleId, rigState, x, y, z, wearingCloak) {
+  function drawCompanionRig(roleId, rigState, x, y, z, wearingCloak, gear) {
     if (!Side || !Companions || !rigAnim || !rigAnim.rig) return;
     var id = roleId === 'painter' ? 1 : 2;
     var key = id === 1 ? 'painter' : 'clock';
@@ -324,13 +389,15 @@ function createWorldRenderer(canvas, imgs, rigAnim, audioHook) {
       var ft = p.feet[fi];
       blob(p.mirror * ft.sole[0], 2, 32 + ft.sole[1], 6, ft.planted ? 'rgba(18,12,26,0.84)' : 'rgba(16,12,30,0.38)');
     }
-    Companions.draw(ctx, img, imgs.keeper, rigAnim.rig[key], p, !!wearingCloak);
+    if (gear) window.RiverCompanion.ornament(ctx,p,rigState,gear,true);
+    Companions.draw(ctx, img, imgs.keeper, rigAnim.rig[key], p, !!wearingCloak && !(gear && gear.cloak === 'cloak_reed_snow'));
+    if (gear) window.RiverCompanion.ornament(ctx,p,rigState,gear,false);
     ctx.restore();
   }
 
-  function drawHeroRig(roleId, rigState, x, y, z, wearingCloak) {
-    if (roleId === 'lantern') drawLanternRig(rigState, x, y, z, wearingCloak);
-    else drawCompanionRig(roleId, rigState, x, y, z, wearingCloak);
+  function drawHeroRig(roleId, rigState, x, y, z, wearingCloak, gear) {
+    if (roleId === 'lantern') drawLanternRig(rigState, x, y, z, wearingCloak, gear);
+    else drawCompanionRig(roleId, rigState, x, y, z, wearingCloak, gear);
   }
 
   function drawChildRig(x, y, z, clip, t) {
@@ -533,21 +600,12 @@ function createWorldRenderer(canvas, imgs, rigAnim, audioHook) {
     }
 
     if (npc.kind === 'portal') {
-      // 接地黄铜门槛暖光垫 + 精致贴地方向路牌（不再悬浮于半空）
-      blob(0, 2, 62 * zScale, 12 * zScale, 'rgba(255,212,124,' + (0.34 * pulse).toFixed(3) + ')');
-      ctx.strokeStyle = 'rgba(244,205,124,' + (0.68 * pulse).toFixed(3) + ')';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.ellipse(0, 2, 42 * zScale, 8 * zScale, 0, 0, Math.PI * 2);
-      ctx.stroke();
-      // 贴地小石柱灯标
-      ctx.fillStyle = 'rgba(18,28,46,0.88)';
-      ctx.strokeStyle = 'rgba(244,205,124,0.75)';
-      ctx.lineWidth = 1.6;
-      ctx.fillRect(-5 * zScale, -44 * zScale, 10 * zScale, 44 * zScale);
-      ctx.strokeRect(-5 * zScale, -44 * zScale, 10 * zScale, 44 * zScale);
-      blob(0, -48 * zScale, 22 * zScale, 22 * zScale, 'rgba(255,222,138,' + (0.48 * pulse).toFixed(3) + ')');
-      star(0, -48 * zScale, 7.5 * zScale, '#fff3c4');
+      if (organicFx) {
+        organicFx.drawOrganicPortalGlow(ctx, 0, 0, zScale, t, npc.doorKind || npc.kind);
+      } else {
+        blob(0, 2, 62 * zScale, 12 * zScale, 'rgba(255,212,124,' + (0.34 * pulse).toFixed(3) + ')');
+        star(0, -48 * zScale, 7.5 * zScale, '#fff3c4');
+      }
       ctx.restore();
       return;
     }
@@ -560,6 +618,14 @@ function createWorldRenderer(canvas, imgs, rigAnim, audioHook) {
   }
 
   function drawNpcEntity(npc, x, groundY, zScale, t, dt, heroX) {
+    if(npc.sprite==='shadow_booth') {
+      window.FogShadowBooth.paint(ctx,x,groundY,zScale,t,npc.show);
+      return;
+    }
+    if(npc.sprite==='river_stall') {
+      window.RiverCompanion.stall(ctx,x,groundY,zScale,npc.quiet?0:t,npc.river,npc.mail);
+      return;
+    }
     var bob = Math.sin(t * 2.1 + x * 0.01) * 1.6;
     if (npc.isFear || npc.isRoaming) {
       // 可见巡逻怪与《另一个伊甸》FEAR 高危精英压迫气场
@@ -586,15 +652,51 @@ function createWorldRenderer(canvas, imgs, rigAnim, audioHook) {
         ctx.scale(-1, 1);
         ctx.translate(-x, 0);
       }
-      if (npc.sprite === 'moth' || npc.sprite === 'ink_moth') {
+      var fearSpriteKey = null;
+      if (npc.isFear) {
+        if (npc.id === 'fear_bridge_sentinel' || npc.sprite === 'fear_tidelock_hound') fearSpriteKey = 'fear_tidelock_hound';
+        else if (npc.id === 'fear_corridor_warden' || npc.id === 'fear_clock_phantom' || npc.sprite === 'fear_archive_specter') fearSpriteKey = 'fear_archive_specter';
+      }
+      if (window.FogTideArt.draw(ctx, npc.sprite, x, groundY, zScale * (npc.isFear ? 1.08 : .88), t, 0, false)) {
+        ctx.restore(); return;
+      }
+      if (fearSpriteKey && imgs[fearSpriteKey] && imgs[fearSpriteKey].naturalWidth) {
+        var fImg = imgs[fearSpriteKey];
+        var fh = (fearSpriteKey === 'fear_tidelock_hound' ? 236 : 272) * zScale;
+        var fw = fh * (fImg.naturalWidth / fImg.naturalHeight);
+        blob(x, groundY + 4, 78 * zScale, 12 * zScale, 'rgba(6,10,24,0.76)');
+        ctx.drawImage(fImg, x - fw * 0.5, groundY - fh * 0.95 + bob, fw, fh);
+      } else if (npc.sprite === 'moth' || npc.sprite === 'ink_moth' || npc.sprite === 'mist_wick_moth') {
         blob(x, groundY + 3, 60 * zScale, 10 * zScale, 'rgba(6,10,24,0.68)');
         drawMothRig(x, groundY, zScale * (npc.isFear ? 1.02 : 0.84), t);
-      } else if (npc.sprite === 'fog_wisp') {
-        drawFogWispUnit(ctx, x, groundY, zScale * 0.92, t, false);
+      } else if (npc.sprite === 'fog_wisp' || npc.sprite === 'fog_lantern_wisp' || npc.sprite === 'ink_tide_jelly') {
+        if (imgs.fog_wisp && imgs.fog_wisp.naturalWidth) {
+          var fwh = 204 * zScale, fww = fwh * (imgs.fog_wisp.naturalWidth / imgs.fog_wisp.naturalHeight);
+          blob(x, groundY + 3, 56 * zScale, 9 * zScale, 'rgba(6,10,24,0.62)');
+          ctx.drawImage(imgs.fog_wisp, x - fww * 0.5, groundY - fwh * 0.98 + bob * 1.4, fww, fwh);
+        } else {
+          drawFogWispUnit(ctx, x, groundY, zScale * 0.92, t, false);
+        }
+      } else if (npc.sprite === 'escort_page' || npc.sprite === 'reed_paper_heron') {
+        if (imgs.escort_page && imgs.escort_page.naturalWidth) {
+          var eph = 196 * zScale, epw = eph * (imgs.escort_page.naturalWidth / imgs.escort_page.naturalHeight);
+          blob(x, groundY + 3, 54 * zScale, 9 * zScale, 'rgba(6,10,24,0.62)');
+          ctx.drawImage(imgs.escort_page, x - epw * 0.5, groundY - eph * 0.98 + bob * 1.3, epw, eph);
+        } else {
+          drawEscortPageUnit(ctx, x, groundY, zScale * 0.92, t, false);
+        }
       } else if (npc.sprite === 'boss_bellbeast' && imgs.boss_bellbeast && imgs.boss_bellbeast.naturalWidth) {
         var bbh = 250 * zScale, bbw = bbh * (imgs.boss_bellbeast.naturalWidth / imgs.boss_bellbeast.naturalHeight);
         ctx.drawImage(imgs.boss_bellbeast, x - bbw * 0.5, groundY - bbh * 0.96 + bob, bbw, bbh);
-      } else if (npc.sprite === 'lamp_puppet' && imgs.lamp_puppet && imgs.lamp_puppet.naturalWidth) {
+      } else if ((npc.sprite === 'mist_tide_warden' || npc.sprite === 'former_keeper_boss') && imgs.former_keeper_boss && imgs.former_keeper_boss.naturalWidth) {
+        var fkh = 278 * zScale, fkw = fkh * (imgs.former_keeper_boss.naturalWidth / imgs.former_keeper_boss.naturalHeight);
+        blob(x, groundY + 4, 72 * zScale, 12 * zScale, 'rgba(6,10,24,0.74)');
+        ctx.drawImage(imgs.former_keeper_boss, x - fkw * 0.5, groundY - fkh * 0.95 + bob, fkw, fkh);
+      } else if ((npc.sprite === 'paper_tide_shadow' || npc.sprite === 'tide_page_crab') && imgs.fear_tidelock_hound && imgs.fear_tidelock_hound.naturalWidth) {
+        var thh = 236 * zScale, thw = thh * (imgs.fear_tidelock_hound.naturalWidth / imgs.fear_tidelock_hound.naturalHeight);
+        blob(x, groundY + 4, 72 * zScale, 12 * zScale, 'rgba(6,10,24,0.74)');
+        ctx.drawImage(imgs.fear_tidelock_hound, x - thw * 0.5, groundY - thh * 0.95 + bob, thw, thh);
+      } else if ((npc.sprite === 'lamp_puppet' || npc.sprite === 'rust_lamp_puppet') && imgs.lamp_puppet && imgs.lamp_puppet.naturalWidth) {
         var lph = 262 * zScale, lpw = lph * (imgs.lamp_puppet.naturalWidth / imgs.lamp_puppet.naturalHeight);
         ctx.drawImage(imgs.lamp_puppet, x - lpw * 0.5, groundY - lph * 0.95 + bob, lpw, lph);
       } else if (imgs.paper_sentry && imgs.paper_sentry.naturalWidth) {
@@ -686,8 +788,344 @@ function createWorldRenderer(canvas, imgs, rigAnim, audioHook) {
     return 'main';
   }
 
+  var smoothCamY = null;
+
+  function renderExploreV3(state, entities, t, dt) {
+    var m = state.mapV3;
+    var theme = getMapTheme(m.id, state.timeOfDay);
+    var ratio = W / H;
+    var worldW = Math.max(1280, m.worldW || 1900);
+    var allRoutes = [];
+    var routeMap = {};
+    var gr = Array.isArray(m.groundRoutes) ? m.groundRoutes : [];
+    var maxRouteY = 810;
+    for (var ri = 0; ri < gr.length; ri++) {
+      allRoutes.push(gr[ri]);
+      routeMap[gr[ri].id] = gr[ri];
+      var gPts = gr[ri].groundPoints || [];
+      for (var gi = 0; gi < gPts.length; gi++) if (gPts[gi][1] > maxRouteY) maxRouteY = gPts[gi][1];
+    }
+    var hps = Array.isArray(m.hiddenPaths) ? m.hiddenPaths : [];
+    for (var hi = 0; hi < hps.length; hi++) {
+      if (hps[hi].route) {
+        allRoutes.push(hps[hi].route);
+        routeMap[hps[hi].route.id] = hps[hi].route;
+        var hPts = hps[hi].route.groundPoints || [];
+        for (var hgi = 0; hgi < hPts.length; hgi++) if (hPts[hgi][1] > maxRouteY) maxRouteY = hPts[hgi][1];
+      }
+    }
+    var worldH = Math.max(900, maxRouteY + 42);
+    var viewH = Math.min(668, worldW / ratio);
+    var viewW = viewH * ratio;
+    var camMax = Math.max(0, worldW - viewW);
+    var sprinting = !!(state.sprinting && state.speed > 0.05);
+    var targetLead = !state.reduceMotion && state.speed > 0.05 ? state.dir * (sprinting ? 64 : 18) : 0;
+    camLead += (targetLead - camLead) * (1 - Math.exp(-4.5 * dt));
+    var targetCamX = Math.max(0, Math.min(camMax, state.x + camLead - viewW * 0.48));
+    var targetTopY = Math.max(0, Math.min(worldH - viewH, (typeof state.camY === 'number' ? state.camY : 780) - viewH * 0.84));
+    if (smoothCamX === null || lastZoneKey !== m.id) {
+      smoothCamX = targetCamX;
+      smoothCamY = targetTopY;
+      camLead = 0;
+      lastZoneKey = m.id;
+    } else {
+      smoothCamX += (targetCamX - smoothCamX) * (1 - Math.exp(-9 * dt));
+      smoothCamY += (targetTopY - smoothCamY) * (1 - Math.exp(-8 * dt));
+    }
+    var camX = Math.max(0, Math.min(camMax, smoothCamX));
+    var topY = Math.max(0, Math.min(worldH - viewH, smoothCamY));
+    var scale = H / viewH;
+    var heroRouteId = state.routeId || 'main';
+    var heroRoute = routeMap[heroRouteId] || gr[0] || { id: 'main', level: 1, scale: 0.6, groundPoints: [[0, 780], [worldW, 780]] };
+    var heroGroundY = typeof state.y === 'number' ? state.y : routeYInterp(heroRoute, state.x);
+    var heroScaleNow = typeof heroRoute.scale === 'number' ? heroRoute.scale : 0.6;
+    var getY = function (wx, rid) { return routeYInterp(routeMap[rid] || heroRoute, wx); };
+    var getScale = function (rid) { var rt = routeMap[rid]; return (rt && typeof rt.scale === 'number') ? rt.scale : 0.6; };
+
+    if (Side && heroRig) {
+      var dx = typeof state.dx === 'number' ? state.dx : 0;
+      Side.advance(heroRig, dt, dx * (sprinting ? 0.84 : 0.96), state.speed > 0.05 ? state.dir : 0, false, sprinting ? 1 : 0);
+    }
+    var partyList = Array.isArray(state.partyMembers) ? state.partyMembers : [];
+    for (var pmi = 0; pmi < partyList.length; pmi++) {
+      var pm = partyList[pmi];
+      var tr = trainRigs[pm.roleId];
+      if (Side && tr) {
+        var pmMoving = pm.speed > 0.05 && !pm.settled;
+        var pmStep = pmMoving ? (pm.dir * (pm.sprinting ? 280 : 150) * dt) : 0;
+        Side.advance(tr, dt, pmStep * (pm.sprinting ? 0.84 : 0.96), pmMoving ? pm.dir : 0, false, pm.sprinting ? 1 : 0);
+      }
+    }
+
+    ctx.fillStyle = '#07121f';
+    ctx.fillRect(0, 0, W, H);
+    ctx.save();
+    ctx.scale(scale, scale);
+    ctx.translate(-camX, -topY);
+
+    var bgImg = imgs[theme.bg] || imgs.night;
+    if (bgImg && bgImg.naturalWidth) ctx.drawImage(bgImg, 0, 0, worldW, worldH);
+    if (theme.tint) {
+      ctx.fillStyle = theme.tint;
+      ctx.fillRect(camX - 10, topY - 10, viewW + 20, viewH + 20);
+    }
+    window.FogIsland.paint(ctx, m, camX, topY, viewW, viewH, state.reduceMotion ? 1 : t, getY, state.timeOfDay, state.trialWave);
+    if (theme.beacon) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      var bx = 900, by = 382;
+      var sweep = state.reduceMotion ? 1.29 : Math.sin(t * 0.42) * 1.45;
+      ctx.translate(bx, by);
+      ctx.rotate(sweep);
+      var bGrad = ctx.createLinearGradient(0, 0, 0, 680);
+      bGrad.addColorStop(0, 'rgba(255,232,148,0.28)');
+      bGrad.addColorStop(1, 'rgba(255,232,148,0)');
+      ctx.fillStyle = bGrad;
+      ctx.beginPath();
+      ctx.moveTo(-28, 0);
+      ctx.lineTo(28, 0);
+      ctx.lineTo(260, 680);
+      ctx.lineTo(-260, 680);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+    if (imgs.mist && theme.outdoor) {
+      ctx.save();
+      ctx.globalAlpha = 0.24;
+      ctx.globalCompositeOperation = 'screen';
+      ctx.drawImage(imgs.mist, -40 + Math.sin(0.14 * t) * 34, topY - 12, worldW + 120, viewH + 24);
+      ctx.restore();
+    }
+
+    // 灯光氛围
+    var lamps = (m.ambient && Array.isArray(m.ambient.lamps)) ? m.ambient.lamps : [];
+    var showCones = !(theme.bg === 'street_day');
+    var lampAlpha = showCones ? 0.16 : 0.06;
+    for (var li = 0; li < lamps.length; li++) {
+      var lpt = lamps[li];
+      if (lpt[0] < camX - 180 || lpt[0] > camX + viewW + 180) continue;
+      var flick = 0.04 * Math.sin(t * 2.5 + lpt[0]);
+      if (showCones) {
+        var lgy = routeYInterp(routeMap.main || heroRoute, lpt[0]);
+        var cg = ctx.createLinearGradient(lpt[0], lpt[1], lpt[0], lgy + 12);
+        cg.addColorStop(0, 'rgba(255,204,108,' + (0.10 + flick * 0.35).toFixed(3) + ')');
+        cg.addColorStop(1, 'rgba(255,190,92,0)');
+        ctx.fillStyle = cg;
+        ctx.beginPath();
+        ctx.moveTo(lpt[0] - 20, lpt[1] + 6);
+        ctx.lineTo(lpt[0] + 20, lpt[1] + 6);
+        ctx.lineTo(lpt[0] + 92, lgy + 12);
+        ctx.lineTo(lpt[0] - 92, lgy + 12);
+        ctx.closePath();
+        ctx.fill();
+      }
+      blob(lpt[0], lpt[1], 48, 56, 'rgba(254,173,60,' + (lampAlpha + flick).toFixed(3) + ')');
+    }
+
+    // 绘制多条可见折线微光石阶/暗道萤火引路（零生硬调试虚线）
+    for (var vri = 0; vri < gr.length; vri++) {
+      var vr = gr[vri];
+      if (vr.level === 1) continue;
+      var vp = vr.groundPoints || [];
+      if (vp.length >= 2) {
+        ctx.save();
+        ctx.strokeStyle = vr.level >= 2 ? 'rgba(255,222,148,0.28)' : 'rgba(128,224,235,0.28)';
+        ctx.lineWidth = vr.level >= 2 ? 3.5 : 4;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(vp[0][0], vp[0][1] + 2);
+        for (var vpi = 1; vpi < vp.length; vpi++) ctx.lineTo(vp[vpi][0], vp[vpi][1] + 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+    var flagsMap = state.flags || {};
+    for (var hpi = 0; hpi < hps.length; hpi++) {
+      var hp = hps[hpi];
+      var isDisc = !!(flagsMap[hp.flag] || state.hiddenActive === hp.id);
+      if (organicFx && hp.route && hp.route.groundPoints && isDisc) {
+        organicFx.drawSecretFireflyTrail(ctx, hp.route.groundPoints, t, state.hiddenActive === hp.id);
+      }
+      var cueX = hp.entry.x;
+      var cueY = getY(cueX, hp.entry.route);
+      var cueSc = getScale(hp.entry.route);
+      var cueKind = (hp.cue && hp.cue.kind) || 'moths';
+      drawNaturalLandmark({ secretCue: cueKind === 'ribbon' ? 'red_ribbon_ladder' : (cueKind === 'moths' ? 'moth_crack' : 'step_glow') }, cueX, cueY, cueSc, t);
+    }
+
+    // 绘制全部当前图 auto 出口（接地箭头 / 门廊 / 楼梯 / 渡船 / 锁环，零悬空球）
+    var allExits = (m.exits || []).slice();
+    if (state.hiddenActive) {
+      for (var hx2 = 0; hx2 < hps.length; hx2++) {
+        if (hps[hx2].id === state.hiddenActive && Array.isArray(hps[hx2].exits)) {
+          allExits = allExits.concat(hps[hx2].exits);
+        }
+      }
+    }
+    for (var exi = 0; exi < allExits.length; exi++) {
+      var ex = allExits[exi];
+      if (ex.route !== heroRouteId && routeMap[ex.route] && routeMap[ex.route].hidden) continue;
+      var exX = ex.pos[0], exY = ex.pos[1], exSc = getScale(ex.route);
+      var locked = !!(ex.requiresFlag && !flagsMap[ex.requiresFlag]);
+      var epulse = 0.55 + 0.45 * Math.sin(t * 3.1 + exi);
+      if (ex.kind === 'edge') {
+        blob(exX, exY + 2, 48, 11, 'rgba(255,216,128,' + (0.28 * epulse).toFixed(3) + ')');
+        ctx.save();
+        ctx.translate(exX + (ex.side === 'left' ? 14 : -14), exY - 8);
+        ctx.fillStyle = 'rgba(255,232,164,' + (0.78 * epulse).toFixed(3) + ')';
+        for (var chv = 0; chv < 2; chv++) {
+          var cxOff = (ex.side === 'left' ? -1 : 1) * chv * 12;
+          ctx.beginPath();
+          ctx.moveTo(cxOff + (ex.side === 'left' ? -8 : 8), 0);
+          ctx.lineTo(cxOff, -6);
+          ctx.lineTo(cxOff, 6);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+      } else {
+        if (organicFx) organicFx.drawOrganicPortalGlow(ctx, exX, exY, exSc, t, ex.kind);
+        if (locked) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(244,186,104,0.72)';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.arc(exX, exY - 46 * exSc, 11 * exSc, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        } else if (ex.toRoute && (ex.side === 'up' || ex.side === 'down')) {
+          ctx.save();
+          ctx.fillStyle = 'rgba(255,240,180,' + (0.85 * epulse).toFixed(3) + ')';
+          var dirUp = ex.side === 'up' ? -1 : 1;
+          ctx.beginPath();
+          ctx.moveTo(exX, exY - 44 * exSc + dirUp * 11);
+          ctx.lineTo(exX - 8, exY - 44 * exSc - dirUp * 4);
+          ctx.lineTo(exX + 8, exY - 44 * exSc - dirUp * 4);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+    }
+
+    // 奔跑扬尘
+    if (wasSprinting && !sprinting && state.speed < 0.05) {
+      for (var bi = 0; bi < 5; bi++) {
+        dustPuffs.push({ x: state.x + state.dir * (10 + bi * 7), y: heroGroundY + 3, vx: state.dir * (48 + bi * 18), vy: -(18 + Math.random() * 26), r: 6 + Math.random() * 6, life: 0.38, maxLife: 0.38 });
+      }
+    }
+    wasSprinting = sprinting;
+    if (sprinting) {
+      puffTimer -= dt;
+      if (puffTimer <= 0) {
+        puffTimer = 0.11;
+        dustPuffs.push({ x: state.x - state.dir * 26, y: heroGroundY + 2, vx: -state.dir * (42 + Math.random() * 38), vy: -(18 + Math.random() * 26), r: 7 + Math.random() * 6, life: 0.44, maxLife: 0.44 });
+      }
+    } else puffTimer = 0;
+    for (var pi = dustPuffs.length - 1; pi >= 0; pi--) {
+      var pf = dustPuffs[pi];
+      pf.life -= dt;
+      if (pf.life <= 0) { dustPuffs.splice(pi, 1); continue; }
+      pf.x += pf.vx * dt; pf.y += pf.vy * dt; pf.r += 16 * dt;
+      blob(pf.x, pf.y, pf.r * 1.4, pf.r * 0.85, 'rgba(235,222,196,' + ((pf.life / pf.maxLife) * 0.42).toFixed(3) + ')');
+    }
+
+    // 按 level 2 -> 1 -> 0（由远及近）分层绘制全部实体、同伴与主角
+    var sortedRoutes = allRoutes.slice().sort(function (a, b) { return (b.level || 0) - (a.level || 0); });
+    for (var sr = 0; sr < sortedRoutes.length; sr++) {
+      var curRt = sortedRoutes[sr];
+      var rid = curRt.id;
+      var rtScale = typeof curRt.scale === 'number' ? curRt.scale : 0.6;
+      var isHeroHere = (rid === heroRouteId);
+      var rtAlpha = curRt.hidden ? (isHeroHere ? 0.96 : 0.42) : (isHeroHere ? 1 : 0.82);
+      ctx.save();
+      ctx.globalAlpha = rtAlpha;
+      for (var ei = 0; ei < entities.length; ei++) {
+        var e = entities[ei];
+        var eRid = e.route || e.routeId || 'main';
+        if (eRid !== rid) continue;
+        if (e.x < camX - 240 || e.x > camX + viewW + 240) continue;
+        var ey = typeof e.y === 'number' ? e.y : getY(e.x, rid);
+        drawNpcEntity(e, e.x, ey, rtScale, t, dt, isHeroHere ? state.x : -9999);
+      }
+      for (var pfi = partyList.length - 1; pfi >= 0; pfi--) {
+        var pm = partyList[pfi];
+        if ((pm.routeId || pm.lane || 'main') !== rid) continue;
+        var trp = trainRigs[pm.roleId];
+        if (trp) drawHeroRig(pm.roleId, trp, pm.x, pm.y + 4, pm.scale || rtScale, false);
+      }
+      if (isHeroHere) {
+        if (typeof state.walkTargetX === 'number') {
+          var wPulse = (t * 2.2) % 1;
+          var wtY = getY(state.walkTargetX, rid);
+          ctx.save();
+          ctx.translate(state.walkTargetX, wtY + 5);
+          ctx.scale(1, 0.34);
+          ctx.strokeStyle = 'rgba(255,226,146,' + (0.85 * (1 - wPulse)).toFixed(3) + ')';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.arc(0, 0, 14 + wPulse * 34, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+        var floorGlowCol = state.hero === 'painter' ? 'rgba(125,212,255,0.22)' : (state.hero === 'clockmaker' ? 'rgba(255,216,124,0.24)' : 'rgba(255,184,78,0.34)');
+        blob(state.x + state.dir * 38, heroGroundY + 6, 118, 22, floorGlowCol);
+        drawHeroRig(state.hero, heroRig, state.x, heroGroundY + 4, heroScaleNow, state.wearingCloak, state.equippedGear);
+        window.RiverCompanion.follow(ctx,state,heroRoute,getY,heroScaleNow,t,dt);
+      }
+      ctx.restore();
+
+      // 暗道柔化前景遮挡幕（常态 0.62 -> 进入暗道后由 occluderAlpha 缓动至 0.35）
+      if (curRt.hidden && curRt.groundPoints && curRt.groundPoints.length >= 2) {
+        var hx0 = curRt.groundPoints[0][0], hx1 = curRt.groundPoints[curRt.groundPoints.length - 1][0];
+        var hyBase = curRt.yBase || 840;
+        var occA = isHeroHere ? (typeof state.occluderAlpha === 'number' ? state.occluderAlpha * 0.45 : 0.16) : 0.34;
+        var og = ctx.createLinearGradient(0, hyBase - 130, 0, hyBase + 20);
+        og.addColorStop(0, 'rgba(6,16,32,0)');
+        og.addColorStop(0.55, 'rgba(8,22,40,' + occA.toFixed(3) + ')');
+        og.addColorStop(1, 'rgba(4,12,24,' + (occA * 1.1).toFixed(3) + ')');
+        ctx.fillStyle = og;
+        ctx.fillRect(hx0 - 20, hyBase - 130, (hx1 - hx0) + 40, 150);
+      }
+    }
+
+    ctx.restore();
+
+    if (parallax && theme.outdoor) {
+      parallax.renderMidFarLayer(ctx, theme.zone, camX, W, H, t, { timeOfDay: state.timeOfDay });
+      parallax.renderForegroundLayer(ctx, theme.zone, camX, state.x, scale, W, H, t, dt);
+    }
+    if (imgs.leaf && (theme.zone === 'street' || theme.zone === 'bookbinder') && theme.outdoor) {
+      ctx.save();
+      ctx.globalAlpha = 0.48;
+      ctx.drawImage(imgs.leaf, -75 - camX * 0.16 + 3 * Math.sin(t * 0.5), -26, W + 210, H + 26);
+      ctx.restore();
+    }
+    if (organicFx) {
+      organicFx.drawZoneAmbientParticles(ctx, theme.zone, camX, W, H, t, dt, { timeOfDay: state.timeOfDay, indoor: !theme.outdoor });
+    }
+    drawAtmosphere(t, camX, theme.bg === 'street_day');
+
+    return {
+      camX: camX,
+      topY: topY,
+      viewW: viewW,
+      viewH: viewH,
+      scale: scale,
+      zone: getZone(m.zoneId),
+      heroGroundY: heroGroundY,
+      getGroundY: getY,
+      getLaneScale: getScale,
+      worldToScreen: function (wx, wy) {
+        return { x: (wx - camX) * scale, y: (wy - topY) * scale };
+      }
+    };
+  }
+
   function renderExplore(state, entities, t, dt) {
     dt = Math.min(0.05, Math.max(0.001, dt || 0.016));
+    if (state && state.mapV3) return renderExploreV3(state, entities, t, dt);
     var z = getZone(state.zone);
     var subStage = resolveSubStage(state);
     var zoneKey = state.zone + ':' + subStage;
@@ -785,22 +1223,20 @@ function createWorldRenderer(canvas, imgs, rigAnim, audioHook) {
       ctx.restore();
     }
 
-    // 柔和绘制《另一个伊甸》后景暗道路径微光带（若当前处于后景或已发现隐藏暗路）
+    // 柔和绘制《另一个伊甸》后景暗道青金萤火引路（零生硬调试虚线）
     if (NaturalNav && mapV2) {
       var backCfg = NaturalNav.getLaneConfig(mapV2, state.zone, 'back', subStage);
       if (backCfg && Array.isArray(backCfg.groundPoints) && (heroLane === 'back' || state.hasDiscoveredSecretInZone)) {
-        ctx.save();
-        ctx.strokeStyle = heroLane === 'back' ? 'rgba(136,236,228,0.34)' : 'rgba(232,198,128,0.16)';
-        ctx.lineWidth = heroLane === 'back' ? 4 : 2.5;
-        ctx.setLineDash([10, 8]);
-        ctx.beginPath();
-        for (var bpx = backCfg.minX; bpx <= backCfg.maxX; bpx += 24) {
-          var bpy = NaturalNav.getGroundY(mapV2, state.zone, 'back', bpx, subStage);
-          if (bpx === backCfg.minX) ctx.moveTo(bpx, bpy + 2);
-          else ctx.lineTo(bpx, bpy + 2);
+        var backPts = [];
+        for (var bpx = backCfg.minX; bpx <= backCfg.maxX; bpx += 52) {
+          backPts.push([bpx, NaturalNav.getGroundY(mapV2, state.zone, 'back', bpx, subStage) - 6]);
         }
-        ctx.stroke();
-        ctx.restore();
+        if (backPts.length < 2 || backPts[backPts.length - 1][0] < backCfg.maxX) {
+          backPts.push([backCfg.maxX, NaturalNav.getGroundY(mapV2, state.zone, 'back', backCfg.maxX, subStage) - 6]);
+        }
+        if (organicFx) {
+          organicFx.drawSecretFireflyTrail(ctx, backPts, t, heroLane === 'back');
+        }
       }
 
       // 边缘无缝自然过图贴地箭头路引（替代突兀传送球）
@@ -999,7 +1435,7 @@ function createWorldRenderer(canvas, imgs, rigAnim, audioHook) {
         ctx.fill();
       }
       ctx.restore();
-    } else if (state.zone === 'bridge' && !state.indoorWorkshop) {
+    } else if (state.zone === 'bridge' && !state.indoorWorkshop && !organicFx) {
       ctx.save();
       ctx.strokeStyle = 'rgba(182,216,245,0.20)';
       ctx.lineWidth = 1.25;
@@ -1012,7 +1448,7 @@ function createWorldRenderer(canvas, imgs, rigAnim, audioHook) {
         ctx.stroke();
       }
       ctx.restore();
-    } else if (state.zone === 'vault') {
+    } else if (state.zone === 'vault' && !organicFx) {
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       for (var vs = 0; vs < 14; vs++) {
@@ -1064,6 +1500,12 @@ function createWorldRenderer(canvas, imgs, rigAnim, audioHook) {
       ctx.restore();
     }
 
+    if (organicFx) {
+      organicFx.drawZoneAmbientParticles(ctx, state.zone, camX, W, H, t, dt, {
+        timeOfDay: state.timeOfDay,
+        indoor: !!(state.indoorWorkshop || state.atClockBack)
+      });
+    }
     drawAtmosphere(t, camX, state.zone === 'street' && state.timeOfDay === 'day');
 
     return {
@@ -1085,11 +1527,11 @@ function createWorldRenderer(canvas, imgs, rigAnim, audioHook) {
     };
   }
 
-  function renderCover(heroRole, wearingCloak, t, dt) {
+  function renderCover(heroRole, wearingCloak, t, dt, finished, gear) {
     dt = Math.min(0.05, Math.max(0.001, dt || 0.016));
     ctx.fillStyle = '#050b14';
     ctx.fillRect(0, 0, W, H);
-    drawCoverImage(imgs.night, 0, 0, W, H);
+    drawCoverImage(finished && imgs.dawn ? imgs.dawn : imgs.night, 0, 0, W, H);
     if (imgs.mist) {
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
@@ -1097,12 +1539,17 @@ function createWorldRenderer(canvas, imgs, rigAnim, audioHook) {
       drawCoverImage(imgs.mist, -30 + Math.sin(t * 0.22) * 24, 0, W + 90, H);
       ctx.restore();
     }
+    if (finished) {
+      ctx.save(); ctx.translate(W * .25,72);
+      window.FogIsland.shot(ctx,'paper_pier',W,480,4,t);
+      ctx.restore();
+    }
     if (Side && coverHeroRig) {
       Side.advance(coverHeroRig, dt, 0, -1, false, 0);
       var narrow = W <= 1320;
-      var cx = W * (narrow ? 0.535 : 0.57), cy = H * 0.875;
+      var cx = W * (narrow ? 0.693 : 0.68), cy = H * 0.875;
       blob(cx - 24, cy - 175, 195, 225, 'rgba(129,194,239,0.26)');
-      drawHeroRig(heroRole || 'lantern', coverHeroRig, cx, cy, narrow ? 1.12 : 1.18, wearingCloak !== false);
+      drawHeroRig(heroRole || 'lantern', coverHeroRig, cx, cy, narrow ? 1.12 : 1.18, wearingCloak !== false, gear);
     }
     if (imgs.leaf) {
       ctx.save();
@@ -1182,7 +1629,9 @@ function createWorldRenderer(canvas, imgs, rigAnim, audioHook) {
     var spk = sceneInfo.speakerFace || '';
     var heroRole = sceneInfo.hero || 'lantern';
 
-    if (sc === 'drop_book') {
+    if (sc === 'receipt_holes' || sc === 'tower_beam' || sc === 'knock') {
+      window.FogIsland.shot(ctx, sc, W, H, age, t);
+    } else if (sc === 'drop_book') {
       ctx.save();
       ctx.strokeStyle = 'rgba(182,216,245,0.22)';
       ctx.lineWidth = 1.4;
@@ -1251,6 +1700,7 @@ function createWorldRenderer(canvas, imgs, rigAnim, audioHook) {
       drawChildRig(kidX, 444, 0.62, 'answer', t);
       drawHeroRig(heroRole, cineRigs[heroRole], W * 0.58, 448, 0.80, false);
     } else if (sc === 'paper_pier') {
+      window.FogIsland.shot(ctx, sc, W, H, age, t);
       for (var li = 0; li < 7; li++) {
         var lx = W * 0.16 + li * (W * 0.113) + Math.sin(t * 0.9 + li) * 14;
         var ly = 328 + Math.sin(t * 1.6 + li * 0.9) * 10 + (li % 2) * 18;
@@ -1317,9 +1767,12 @@ function createWorldRenderer(canvas, imgs, rigAnim, audioHook) {
     var bgKey = 'hall';
     if (primaryId === 'ember_keeper' || primaryId === 'page_beast') bgKey = 'bell';
     else if (primaryId === 'former_keeper') bgKey = 'clock_back_former';
-    else if (primaryId === 'lamp_puppet') bgKey = 'bridge_night';
-    else if (primaryId === 'paper_sentry') bgKey = 'corridor_deep';
-    drawCoverImage(imgs[bgKey] || imgs.hall, -16, -16, W + 32, H + 32);
+    else if (primaryId === 'lamp_puppet' || primaryId === 'rust_lamp_puppet' || primaryId === 'paper_tide_shadow' || primaryId === 'tide_page_crab') bgKey = 'bridge_night';
+    else if (primaryId === 'mist_tide_warden' || primaryId === 'ink_tide_jelly') bgKey = 'hidden_vault_pier';
+    else if (primaryId === 'paper_sentry' || primaryId === 'fog_lantern_wisp') bgKey = 'corridor_deep';
+    if (!window.RiverArt || !window.RiverArt.battle(ctx,primaryId,W,H,t)) {
+      drawCoverImage(imgs[bgKey] || imgs.hall, -16, -16, W + 32, H + 32);
+    }
 
     var heroBaseX = Math.round(W * 0.24), floorY = Math.round(H * 0.52);
     blob(heroBaseX, floorY + 2, 128, 22, 'rgba(8,14,26,0.72)');
@@ -1379,7 +1832,7 @@ function createWorldRenderer(canvas, imgs, rigAnim, audioHook) {
     ctx.translate(heroX, heroY);
     ctx.rotate(pose.lean || 0);
     ctx.scale(pose.scaleX || 1, pose.scaleY || 1);
-    drawHeroRig(battle.roleId, battleHeroRig, 0, 0, 0.78, wearingCloak);
+    drawHeroRig(battle.roleId, battleHeroRig, 0, 0, 0.78, wearingCloak, battle.wornAtStart);
     ctx.restore();
 
     // 右侧 1~3 名敌方编队（按后排到前排顺序渲染保证正确遮挡）
@@ -1444,6 +1897,9 @@ function createWorldRenderer(canvas, imgs, rigAnim, audioHook) {
       if (sq > 0) ctx.scale((1 - 0.15 * sq) * eScale, (1 + 0.15 * sq) * eScale);
       else ctx.scale((1 - 0.014 * breathe) * eScale, (1 + 0.020 * breathe) * eScale);
 
+      if (window.FogTideArt.draw(ctx, foe.id, 0, 0, eCount >= 3 ? .81 : eCount === 2 ? .89 : 1, t + idx * .7, sq, foe.inPhase2)) {
+        ctx.restore(); continue;
+      }
       if (foe.id === 'ink_moth') {
         drawMothRig(0, -12, 0.90, t + idx * 0.4);
         if (sq > 0 && imgs.moth && imgs.moth.naturalWidth) {
@@ -1458,7 +1914,7 @@ function createWorldRenderer(canvas, imgs, rigAnim, audioHook) {
           ctx.drawImage(flashCanvas, -180, -330);
           ctx.restore();
         }
-      } else if (foe.id === 'escort_page') {
+      } else if (foe.id === 'escort_page' && !(imgs.escort_page && imgs.escort_page.naturalWidth)) {
         drawEscortPageUnit(ctx, 0, 0, 0.92, t + idx, false);
         if (sq > 0) {
           ctx.save();
@@ -1466,7 +1922,7 @@ function createWorldRenderer(canvas, imgs, rigAnim, audioHook) {
           drawEscortPageUnit(ctx, 0, 0, 0.92, t + idx, true);
           ctx.restore();
         }
-      } else if (foe.id === 'fog_wisp') {
+      } else if (foe.id === 'fog_wisp' && !(imgs.fog_wisp && imgs.fog_wisp.naturalWidth)) {
         drawFogWispUnit(ctx, 0, 0, 0.92, t + idx, false);
         if (sq > 0) {
           ctx.save();
@@ -1479,14 +1935,30 @@ function createWorldRenderer(canvas, imgs, rigAnim, audioHook) {
           paper_sentry: 'paper_sentry',
           ember_keeper: 'warden',
           lamp_puppet: 'lamp_puppet',
+          rust_lamp_puppet: 'lamp_puppet',
           page_beast: 'boss_bellbeast',
-          former_keeper: 'former_keeper_boss'
+          former_keeper: 'former_keeper_boss',
+          mist_tide_warden: 'former_keeper_boss',
+          paper_tide_shadow: 'fear_tidelock_hound',
+          tide_page_crab: 'fear_tidelock_hound',
+          escort_page: 'escort_page',
+          reed_paper_heron: 'escort_page',
+          fog_wisp: 'fog_wisp',
+          fog_lantern_wisp: 'fog_wisp',
+          ink_tide_jelly: 'fog_wisp',
+          fear_tidelock_hound: 'fear_tidelock_hound',
+          fear_archive_specter: 'fear_archive_specter'
         }[foe.id] || 'paper_sentry';
         if (imgs[eKey] && imgs[eKey].naturalWidth) {
           var eiImg = imgs[eKey];
-          var eh = eCount >= 3 ? 206 : (eCount === 2 ? 222 : 240);
+          var isSmallHover = (eKey === 'escort_page' || eKey === 'fog_wisp');
+          var eh = isSmallHover
+            ? (eCount >= 3 ? 182 : (eCount === 2 ? 196 : 210))
+            : (eCount >= 3 ? 206 : (eCount === 2 ? 222 : 240));
           var ew = eh * (eiImg.naturalWidth / eiImg.naturalHeight);
-          var floatY = Math.sin(t * 2.4 + idx) * 4.5;
+          var floatY = isSmallHover ? (Math.sin(t * 3.1 + idx) * 9 - 22) : (Math.sin(t * 2.4 + idx) * 4.5);
+          if (foe.id === 'fog_wisp') blob(0, -eh * 0.52 + floatY, 82, 86, 'rgba(128,214,255,0.28)');
+          else if (foe.id === 'escort_page') blob(0, -eh * 0.48 + floatY, 74, 74, 'rgba(255,214,132,0.24)');
           ctx.drawImage(eiImg, -ew * 0.5, -eh + floatY, ew, eh);
           if (sq > 0) {
             flashCtx.globalCompositeOperation = 'source-over';

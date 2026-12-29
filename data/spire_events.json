@@ -1,0 +1,630 @@
+{
+  "schemaVersion": "foglamp.spire_events.v1",
+  "title": "钟楼尖塔 · 雾夜奇遇事件库",
+  "webviewTarget": "Android WebView 87",
+  "effectSchema": [
+    "hpDelta",
+    "shardsDelta",
+    "addCard",
+    "upgradeRandomCard",
+    "grantOil",
+    "grantSeal",
+    "grantBlessing",
+    "triggerEnglishRiddle",
+    "startBattle",
+    "outcomeText"
+  ],
+  "riddleCatalog": {
+    "riddle_stele_lighthouse": {
+      "riddleId": "riddle_stele_lighthouse",
+      "theme": "voyage_light",
+      "tier": "L1",
+      "title": "潮雾灯塔石碑",
+      "promptHint": "以海雾、渡口与归途为主题的情景英文谜题"
+    },
+    "riddle_stele_ledger": {
+      "riddleId": "riddle_stele_ledger",
+      "theme": "memory_oath",
+      "tier": "L2",
+      "title": "无名公簿誓碑",
+      "promptHint": "以誓言、借阅与记忆为主题的英文词义谜题"
+    },
+    "riddle_stele_clockwork": {
+      "riddleId": "riddle_stele_clockwork",
+      "theme": "time_watch",
+      "tier": "L2",
+      "title": "逆针齿轮铭碑",
+      "promptHint": "以时间、节拍与守望为主题的英文阅读谜题"
+    }
+  },
+  "events": [
+    {
+      "id": "event_blood_lantern_altar",
+      "title": "血色油灯祭坛",
+      "subtitle": "借光者，以温热换星海",
+      "category": "sacrifice",
+      "minFloor": 2,
+      "maxFloor": 9,
+      "illustrationKey": "altar_lantern",
+      "atmosphere": "钟楼夹层的石龛里摆着一盏干涸的古铜灯。底座刻着一行被指腹磨亮的细字：夜行人不交姓名，便留下一点温热。",
+      "choices": [
+        {
+          "id": "altar_offer_blood_blessing",
+          "label": "倾注血温点亮铜灯（生命 -12，获圣物「星轨墨羽」）",
+          "riskTag": "高风险 · 古籍圣物",
+          "requires": { "minHp": 15 },
+          "effects": {
+            "hpDelta": -12,
+            "grantBlessing": "blessing_astral_quill",
+            "outcomeText": "灯芯骤然燃起一簇青金火苗。寒意顺指尖退散，一枚温热的「星轨墨羽」缓缓落入掌心。"
+          }
+        },
+        {
+          "id": "altar_offer_warmth_card",
+          "label": "借半盏灯火拓下传说牌（生命 -8，获「星海灯塔」与 +25 残卷）",
+          "riskTag": "中风险 · 传说卡牌",
+          "requires": { "minHp": 10 },
+          "effects": {
+            "hpDelta": -8,
+            "addCard": "star_beacon",
+            "shardsDelta": 25,
+            "outcomeText": "火焰短暂吞没了指背的疲惫，书页上浮现出完整的「星海灯塔」绘纹，灯座下还滚出几片星页残卷。"
+          }
+        },
+        {
+          "id": "altar_rest_warmth",
+          "label": "只烤片刻余温便离开（回复 6 点生命）",
+          "riskTag": "稳妥",
+          "effects": {
+            "hpDelta": 6,
+            "outcomeText": "你没有触碰灯芯，只借着石龛残留的暖意搓热了手掌，脚步稳健地继续登楼。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "event_anvil_of_borrowed_pages",
+      "title": "余烬铸字台",
+      "subtitle": "旧锤尚暖，落铁有声",
+      "category": "upgrade",
+      "minFloor": 1,
+      "maxFloor": 9,
+      "illustrationKey": "forge_anvil",
+      "atmosphere": "工坊暗梯尽头留着一座便携铜铸台，炉灰深处还有几点余烬在呼吸。台边放着两柄大小不一的铜锤。",
+      "choices": [
+        {
+          "id": "anvil_double_forge",
+          "label": "双锤急锻（生命 -7，免费随机升级 2 张卡牌）",
+          "riskTag": "以血换强 · 双重升格",
+          "requires": { "minHp": 10 },
+          "effects": {
+            "hpDelta": -7,
+            "upgradeRandomCard": 2,
+            "outcomeText": "溅起的火星灼红了袖口，但两张书页在重敲下镀上了锋利的金边，气息焕然一新！"
+          }
+        },
+        {
+          "id": "anvil_steady_forge",
+          "label": "慢火精敲（免费随机升级 1 张卡牌）",
+          "riskTag": "稳健强化",
+          "effects": {
+            "upgradeRandomCard": 1,
+            "outcomeText": "你顺着余烬的节拍敲了两短一长，一张出战卡牌稳稳完成「+」升格。"
+          }
+        },
+        {
+          "id": "anvil_salvage_oil",
+          "label": "翻找炉边旧箱（获 +75 残卷与「琥珀火油」）",
+          "riskTag": "补给收益",
+          "effects": {
+            "shardsDelta": 75,
+            "grantOil": "oil_amber_spark",
+            "outcomeText": "工具箱夹层里藏着一袋星页残卷和一瓶封口完好的「琥珀火油」。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "event_wax_seal_altar",
+      "title": "真言火漆祭坛",
+      "subtitle": "六色蜡印，择一而烙",
+      "category": "seal",
+      "minFloor": 2,
+      "maxFloor": 9,
+      "illustrationKey": "wax_altar",
+      "atmosphere": "丝绒长案上排着六枚黄铜火漆印模，烛泪顺着桌面流成细细的星河。每一枚印模都压着半张写满英文词根的便签。",
+      "choices": [
+        {
+          "id": "wax_take_corrupted",
+          "label": "以热蜡灼指，取「狂热」真言火漆（生命 -6，获狂热火漆与 +60 残卷）",
+          "riskTag": "高爆发词缀",
+          "requires": { "minHp": 8 },
+          "effects": {
+            "hpDelta": -6,
+            "grantSeal": "corrupted",
+            "shardsDelta": 60,
+            "outcomeText": "暗红火漆烫得指尖发麻，但那股直破迷雾的狂热词力已经牢牢印进了你的印匣。"
+          }
+        },
+        {
+          "id": "wax_buy_piercing",
+          "label": "投入残卷换「洞穿」火漆（残卷 -45，获洞穿火漆并随机升级 1 张牌）",
+          "riskTag": "交易 · 易伤附魔",
+          "requires": { "minShards": 45 },
+          "effects": {
+            "shardsDelta": -45,
+            "grantSeal": "piercing",
+            "upgradeRandomCard": 1,
+            "outcomeText": "残卷化作蓝金微尘落入烛火，案上浮出一枚冷冽的「洞穿」真言火漆，连带一张手牌也隐隐发亮。"
+          }
+        },
+        {
+          "id": "wax_take_hardened",
+          "label": "只带走案角温润的「坚韧」火漆（无代价，获坚韧火漆）",
+          "riskTag": "零风险",
+          "effects": {
+            "grantSeal": "hardened",
+            "outcomeText": "这枚青铜色火漆手感沉稳，像老馆员合上大门时落下的那道门闩。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "event_stele_lighthouse",
+      "title": "古老英文石碑 · 潮雾灯塔",
+      "subtitle": "海盐漫过的蓝字碑文",
+      "category": "riddle",
+      "minFloor": 1,
+      "maxFloor": 8,
+      "illustrationKey": "stele_lighthouse",
+      "atmosphere": "螺旋石阶旁立着一块被潮气浸润的英文石碑，刻痕里闪着与纸码头相同的浅蓝荧光，似乎在等待能读懂它的人。",
+      "choices": [
+        {
+          "id": "stele_lighthouse_solve",
+          "label": "拂去海盐，破译英文石碑谜题（答对获「共鸣」火漆 + 随机升级 1 张牌 + 45 残卷）",
+          "riskTag": "英文谜题 · 高回报",
+          "effects": {
+            "triggerEnglishRiddle": {
+              "riddleId": "riddle_stele_lighthouse",
+              "theme": "voyage_light",
+              "tier": "L1",
+              "onSuccess": {
+                "grantSeal": "resonant",
+                "upgradeRandomCard": 1,
+                "shardsDelta": 45,
+                "outcomeText": "石碑应声亮起七点蓝光！碑底弹出一枚「共鸣」真言火漆，一道暖流替你升级了 1 张卡牌。"
+              },
+              "onFail": {
+                "hpDelta": -4,
+                "shardsDelta": 20,
+                "outcomeText": "潮雾微微刺痛了眼角（生命 -4），但错题已记入单词本，碑角仍滚出 20 片星页残卷作慰问。"
+              }
+            },
+            "outcomeText": "你俯身贴近蓝光浮动的石碑，开始逐词辨认上面的英文铭文。"
+          }
+        },
+        {
+          "id": "stele_lighthouse_rubbing",
+          "label": "拓印石碑边纹带走（获 +55 星页残卷）",
+          "riskTag": "稳妥收益",
+          "effects": {
+            "shardsDelta": 55,
+            "outcomeText": "你小心拓下碑边的海浪纹样，整理出 55 片值钱的星页残卷。"
+          }
+        },
+        {
+          "id": "stele_lighthouse_rest",
+          "label": "靠碑小憩片刻（回复 5 点生命）",
+          "riskTag": "恢复",
+          "effects": {
+            "hpDelta": 5,
+            "outcomeText": "石碑透出淡淡的海风气息，让你紧绷的肩膀松弛了下来。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "event_stele_ledger",
+      "title": "古老英文石碑 · 无名公簿",
+      "subtitle": "被小刀刮平的誓言末行",
+      "category": "riddle",
+      "minFloor": 3,
+      "maxFloor": 9,
+      "illustrationKey": "stele_ledger",
+      "atmosphere": "暗廊深处嵌着一块刻满古老借阅誓词的英文碑。最末一行本该写姓名的地方却空无一物，只留下三枚细小的针孔。",
+      "choices": [
+        {
+          "id": "stele_ledger_solve",
+          "label": "校勘英文誓词谜题（答对获「洞穿」火漆 + 110 残卷 +「终焉蓝油」）",
+          "riskTag": "英文谜题 · 进阶回报",
+          "effects": {
+            "triggerEnglishRiddle": {
+              "riddleId": "riddle_stele_ledger",
+              "theme": "memory_oath",
+              "tier": "L2",
+              "onSuccess": {
+                "grantSeal": "piercing",
+                "shardsDelta": 110,
+                "grantOil": "oil_doom_ink",
+                "outcomeText": "三枚针孔透出银光！暗格打开，里面整齐放着「洞穿」火漆、「终焉蓝油」与 110 星页残卷。"
+              },
+              "onFail": {
+                "hpDelta": -5,
+                "shardsDelta": 25,
+                "outcomeText": "誓碑发出低沉嗡鸣震退了你（生命 -5），生词已收录进单词本，缝隙里掉出 25 片残卷。"
+              }
+            },
+            "outcomeText": "你举灯照亮三枚针孔，凝神核对碑面上的英文词句。"
+          }
+        },
+        {
+          "id": "stele_ledger_oil",
+          "label": "取走碑座旁遗落的护油（获「星屑护油」）",
+          "riskTag": "直接补给",
+          "effects": {
+            "grantOil": "oil_star_shield",
+            "outcomeText": "一瓶清澈的「星屑护油」正静静立在碑脚，拿起来时瓶身还带着余温。"
+          }
+        },
+        {
+          "id": "stele_ledger_bow",
+          "label": "合掌致意后离去（回复 6 点生命）",
+          "riskTag": "恢复",
+          "effects": {
+            "hpDelta": 6,
+            "outcomeText": "没有惊动沉睡的字迹，你在静默中喘匀了气息。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "event_stele_clockwork",
+      "title": "古老英文石碑 · 逆针齿轮",
+      "subtitle": "齿拍之间的双语格言",
+      "category": "riddle",
+      "minFloor": 4,
+      "maxFloor": 9,
+      "illustrationKey": "stele_clockwork",
+      "atmosphere": "巨型铜钟摆的阴影里悬着一块黄铜铭碑。每逢齿轮咬合半拍，碑面便闪出一行关于守望与时间的英文箴言。",
+      "choices": [
+        {
+          "id": "stele_clockwork_solve",
+          "label": "跟上齿拍破译英文谜题（答对获「迅捷」火漆 +「怀表清鸣」+ 随机升级 1 张牌，新牌也可抽中）",
+          "riskTag": "英文谜题 · 过牌强卡",
+          "effects": {
+            "triggerEnglishRiddle": {
+              "riddleId": "riddle_stele_clockwork",
+              "theme": "time_watch",
+              "tier": "L2",
+              "onSuccess": {
+                "grantSeal": "swift",
+                "addCard": "pocket_chime",
+                "upgradeRandomCard": 1,
+                "outcomeText": "清脆的表鸣在钟楼回荡！你赢得「迅捷」真言火漆、0 费强卡「怀表清鸣」，并强化了 1 张卡牌。"
+              },
+              "onFail": {
+                "hpDelta": -5,
+                "shardsDelta": 30,
+                "outcomeText": "错拍的齿轮震落几片碎铜擦伤了肩头（生命 -5），但错题已收入复习本，并拾得 30 残卷。"
+              }
+            },
+            "outcomeText": "你屏息听准钟摆的滴答节拍，细细读出铜板上的英文。"
+          }
+        },
+        {
+          "id": "stele_clockwork_pry_seal",
+          "label": "撬下齿轮边松动的「鎏金」火漆（生命 -4，获鎏金火漆）",
+          "riskTag": "轻伤换印",
+          "requires": { "minHp": 6 },
+          "effects": {
+            "hpDelta": -4,
+            "grantSeal": "gilded",
+            "outcomeText": "指背被铜齿划出一道细口，但你稳稳取下了那枚泛着金光的「鎏金」真言火漆。"
+          }
+        },
+        {
+          "id": "stele_clockwork_breathe",
+          "label": "伴着钟摆调息回神（回复 8 点生命）",
+          "riskTag": "恢复",
+          "effects": {
+            "hpDelta": 8,
+            "outcomeText": "有规律的摆动让人心安，疲惫随着呼吸散去了大半。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "event_nameless_gamble_table",
+      "title": "雾夜无名赌桌",
+      "subtitle": "三只铜碗，不问来客姓名",
+      "category": "gamble",
+      "minFloor": 2,
+      "maxFloor": 9,
+      "illustrationKey": "gamble_table",
+      "atmosphere": "回廊拐角支着一张覆着旧摊布的小木桌，三只倒扣的铜碗轻轻晃动。桌角压着一张歪扭纸条：「只赌一局，敢掀就有赏。」",
+      "choices": [
+        {
+          "id": "gamble_center_legendary",
+          "label": "押 60 残卷掀开中央铜碗（残卷 -60，生命 -5，获传说牌「逆时怀表」与「鎏金」火漆）",
+          "riskTag": "豪赌 · 传说 0 费神牌",
+          "requires": { "minShards": 60, "minHp": 7 },
+          "effects": {
+            "shardsDelta": -60,
+            "hpDelta": -5,
+            "addCard": "rewind_watch",
+            "grantSeal": "gilded",
+            "outcomeText": "铜碗掀开的瞬间爆出一记冷烟擦伤掌心，烟散后竟躺着传说神牌「逆时怀表」与「鎏金」火漆！"
+          }
+        },
+        {
+          "id": "gamble_side_shards_oil",
+          "label": "以 5 点体力搏边碗暗格（生命 -5，获 +135 残卷与「炽灯战油」）",
+          "riskTag": "小风险 · 大额残卷",
+          "requires": { "minHp": 7 },
+          "effects": {
+            "hpDelta": -5,
+            "shardsDelta": 135,
+            "grantOil": "oil_crimson_amber",
+            "outcomeText": "机关弹针轻刺指尖，但碗底涌出整袋 135 星页残卷与一瓶珍稀「炽灯战油」！"
+          }
+        },
+        {
+          "id": "gamble_flip_table_battle",
+          "label": "直接掀翻作弊赌桌（迎战「双生灯影傀儡」，胜后获 +160 残卷与「鎏金公簿」）",
+          "riskTag": "战斗夺宝 · 圣物",
+          "effects": {
+            "startBattle": {
+              "encounterGroupId": "twin_puppets",
+              "rewardShards": 160,
+              "rewardBlessing": "blessing_gilded_ledger"
+            },
+            "outcomeText": "摊布下果然藏着两具牵线作弊的灯影傀儡！拔灯迎战，赢下桌上全部筹码！"
+          }
+        },
+        {
+          "id": "gamble_walk_away",
+          "label": "拾走桌沿遗落的零散残卷离开（获 +30 残卷）",
+          "riskTag": "零风险",
+          "effects": {
+            "shardsDelta": 30,
+            "outcomeText": "你不打算和雾里的把戏纠缠，顺手收起桌脚散落的 30 片残卷转身就走。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "event_former_keeper_pages",
+      "title": "前任守灯人的旧页",
+      "subtitle": "焦边日记与留给后来者的灯",
+      "category": "lore",
+      "minFloor": 3,
+      "maxFloor": 9,
+      "illustrationKey": "former_pages",
+      "atmosphere": "窗台下搁着一盏早已冷却的铜灯，灯底压着三页烤焦边角的手记——笔锋竟与夜班公簿上那个被划去的名字一模一样。",
+      "choices": [
+        {
+          "id": "former_take_pendulum",
+          "label": "接过压在日记下的圣物「停摆钟心」（生命 -10，获「停摆钟心」）",
+          "riskTag": "钟影反噬 · 顶级圣物",
+          "requires": { "minHp": 13 },
+          "effects": {
+            "hpDelta": -10,
+            "grantBlessing": "blessing_pendulum_heart",
+            "outcomeText": "冰冷的记忆洪流掠过胸口，你咬牙握紧那枚仍在微微跳动的「停摆钟心」，自此每回合多抽一牌。"
+          }
+        },
+        {
+          "id": "former_copy_scroll",
+          "label": "临摹旧页背面的秘绘（生命 -4，获传说牌「第八码头绘卷」）",
+          "riskTag": "轻伤 · 终焉传说牌",
+          "requires": { "minHp": 6 },
+          "effects": {
+            "hpDelta": -4,
+            "addCard": "eighth_pier_scroll",
+            "outcomeText": "指尖沾满焦墨的刺痛感还未褪去，一卷完整的「第八码头绘卷」已跃然纸上。"
+          }
+        },
+        {
+          "id": "former_leave_respect",
+          "label": "把旧页折回灯底静静告别（回复 12 生命，获 +40 残卷）",
+          "riskTag": "温情恢复",
+          "effects": {
+            "hpDelta": 12,
+            "shardsDelta": 40,
+            "outcomeText": "灯芯虽熄，纸页间却仍留着让人安心的暖意。你收下夹在封底的 40 片星页残卷，精神振作了许多。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "event_lost_blue_bookstall",
+      "title": "失落的蓝皮书摊",
+      "subtitle": "缺了第七码头的旧绘本",
+      "category": "story",
+      "minFloor": 1,
+      "maxFloor": 8,
+      "illustrationKey": "blue_bookstall",
+      "atmosphere": "钟楼中段的窗檐下不知谁摆了一只蓝白条纹的小书箱，里面码着几本缺了最后一页的蓝皮绘本和半截削尖的铅笔。",
+      "choices": [
+        {
+          "id": "bookstall_draw_whale",
+          "label": "投 50 残卷替绘本续画鲸尾（残卷 -50，获史诗牌「墨鲸吞潮」+ 随机升级 1 张牌，新牌也可抽中）",
+          "riskTag": "强力 AOE 构筑",
+          "requires": { "minShards": 50 },
+          "effects": {
+            "shardsDelta": -50,
+            "addCard": "ink_whale_surge",
+            "upgradeRandomCard": 1,
+            "outcomeText": "笔尖落下，纸上的小鲸摆尾激起三道蓝墨浪潮——「墨鲸吞潮」加入你的牌库，一张牌焕发光彩。"
+          }
+        },
+        {
+          "id": "bookstall_take_ward",
+          "label": "取走箱底夹着的能力牌与护油（获「星屑庇护」与「星屑护油」）",
+          "riskTag": "零代价 · 防守补给",
+          "effects": {
+            "addCard": "starlight_ward",
+            "grantOil": "oil_star_shield",
+            "outcomeText": "书箱底层的棉布包着一张温润的能力牌「星屑庇护」与一瓶「星屑护油」。"
+          }
+        },
+        {
+          "id": "bookstall_write_note",
+          "label": "在扉页写下一句给孩子的晚安（回复 10 生命，获「迅捷」火漆）",
+          "riskTag": "恢复 + 词缀",
+          "effects": {
+            "hpDelta": 10,
+            "grantSeal": "swift",
+            "outcomeText": "合上蓝皮书时，页缝间滑出一枚轻盈的「迅捷」真言火漆，仿佛远处有人替你点亮了回家的灯。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "event_clocktower_hourglass",
+      "title": "钟楼逆流漏沙",
+      "subtitle": "向上坠落的金色沙粒",
+      "category": "time",
+      "minFloor": 3,
+      "maxFloor": 9,
+      "illustrationKey": "hourglass_spire",
+      "atmosphere": "拱廊中央悬着一只一人高的黄铜漏沙，里面的细沙竟逆着重力徐徐向上飘升，在玻璃壁上敲出细碎的节拍。",
+      "choices": [
+        {
+          "id": "hourglass_freeze_second",
+          "label": "伸手按停玻璃壁（生命 -8，获史诗牌「停摆刹那」+ 随机升级 1 张牌，新牌也可抽中）",
+          "riskTag": "中风险 · 控拍强化",
+          "requires": { "minHp": 10 },
+          "effects": {
+            "hpDelta": -8,
+            "addCard": "frozen_second",
+            "upgradeRandomCard": 1,
+            "outcomeText": "时间反冲令手臂微微发麻，但沙粒凝固成了一张史诗卡「停摆刹那」，同时淬炼了你牌库中的一张牌。"
+          }
+        },
+        {
+          "id": "hourglass_trade_blessing",
+          "label": "以 70 残卷换取沙心圣物（残卷 -70，获「回响提灯」）",
+          "riskTag": "交易 · 换阵核心圣物",
+          "requires": { "minShards": 70 },
+          "effects": {
+            "shardsDelta": -70,
+            "grantBlessing": "blessing_echo_lantern",
+            "outcomeText": "残卷化作金色细沙融进漏斗，铜座缓缓吐出古籍圣物「回响提灯」——同伴换阵战吼将更加迅捷！"
+          }
+        },
+        {
+          "id": "hourglass_nap",
+          "label": "借倒流的片刻闭目养神（回复 14 点生命）",
+          "riskTag": "高额回复",
+          "effects": {
+            "hpDelta": 14,
+            "outcomeText": "仿佛只眨了一次眼，伤口却已悄然愈合了大半，精力大增。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "event_whispering_bookbinder",
+      "title": "雾中补书匠",
+      "subtitle": "红线篮与台阶上的巡影",
+      "category": "combat_or_craft",
+      "minFloor": 2,
+      "maxFloor": 9,
+      "illustrationKey": "whispering_binder",
+      "atmosphere": "装订铺的老人提着红线篮蹲在石阶旁借灯补书，不远处却传来纸甲摩擦的咔哒声——巡逻小队正朝这边逼近。",
+      "choices": [
+        {
+          "id": "binder_defend_battle",
+          "label": "挺身迎战巡逻小队（开战「长廊巡逻小队」，胜后获 +150 残卷与「铁脊装帧」）",
+          "riskTag": "精英战斗 · 防御圣物",
+          "effects": {
+            "startBattle": {
+              "encounterGroupId": "corridor_patrol",
+              "rewardShards": 150,
+              "rewardBlessing": "blessing_iron_binding"
+            },
+            "outcomeText": "你跨前一步护住红线篮，正面迎向冲来的纸影巡卫与墨蚀蛾！"
+          }
+        },
+        {
+          "id": "binder_stitch_upgrade",
+          "label": "付 65 残卷请她用红线精装牌组（残卷 -65，随机升级 2 张卡牌）",
+          "riskTag": "稳定双升级",
+          "requires": { "minShards": 65 },
+          "effects": {
+            "shardsDelta": -65,
+            "upgradeRandomCard": 2,
+            "outcomeText": "老人穿针引线快得像一阵风，眨眼间便把你两张主力卡牌缝制成「+」精装版。"
+          }
+        },
+        {
+          "id": "binder_buy_power",
+          "label": "付 80 残卷买下私藏能力牌（残卷 -80，获史诗牌「破晓双灯」）",
+          "riskTag": "交易 · 史诗能力牌",
+          "requires": { "minShards": 80 },
+          "effects": {
+            "shardsDelta": -80,
+            "addCard": "dawn_twin_lamp",
+            "outcomeText": "老人从针线篮底层抽出一张烫金能力牌「破晓双灯」交到你手里：『走夜路，两盏灯总比一盏稳。』"
+          }
+        },
+        {
+          "id": "binder_quiet_pass",
+          "label": "帮她吹熄灯焰一同避过巡影（回复 6 点生命）",
+          "riskTag": "零风险",
+          "effects": {
+            "hpDelta": 6,
+            "outcomeText": "你们在石柱阴影里屏息等巡影走远，老人笑着塞给你一颗暖喉糖。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "event_seven_lamp_reflection",
+      "title": "七灯水镜",
+      "subtitle": "纸码头在水洼里的倒影",
+      "category": "shrine",
+      "minFloor": 4,
+      "maxFloor": 9,
+      "illustrationKey": "seven_lamp_mirror",
+      "atmosphere": "一段被雾雨打湿的石廊积起浅水，水面竟倒映出七盏漂浮的暖金纸灯。伸手触碰涟漪时，水底隐约沉着发亮的书页与灯芯。",
+      "choices": [
+        {
+          "id": "mirror_draw_legendary",
+          "label": "探手捞取水底传说牌（生命 -9，获「千窗留灯」与「终焉蓝油」）",
+          "riskTag": "寒水刺骨 · 传说群攻",
+          "requires": { "minHp": 12 },
+          "effects": {
+            "hpDelta": -9,
+            "addCard": "borrowed_dawn",
+            "grantOil": "oil_doom_ink",
+            "outcomeText": "冰冷的积水冻得手腕生疼，但你捞起了闪耀的传说卡牌「千窗留灯」与一瓶「终焉蓝油」！"
+          }
+        },
+        {
+          "id": "mirror_take_wick",
+          "label": "以温热换取水镜中的「永燃灯芯」（生命 -11，获圣物「永燃灯芯」）",
+          "riskTag": "高风险 · 每回合 +1 能量",
+          "requires": { "minHp": 14 },
+          "effects": {
+            "hpDelta": -11,
+            "grantBlessing": "blessing_endless_wick",
+            "outcomeText": "水波熄灭了一半体温，换来一枚永不熄灭的「永燃灯芯」——你的每回合最大能量跃升至 4！"
+          }
+        },
+        {
+          "id": "mirror_take_supplies",
+          "label": "只收下水边暖灯照着的补给（回复 6 生命，获 +50 残卷与「琥珀火油」）",
+          "riskTag": "稳健补给",
+          "effects": {
+            "hpDelta": 6,
+            "shardsDelta": 50,
+            "grantOil": "oil_amber_spark",
+            "outcomeText": "暖金灯影拂去一身寒湿，你带着「琥珀火油」与 50 星页残卷从容迈向下一层。"
+          }
+        }
+      ]
+    }
+  ]
+}
