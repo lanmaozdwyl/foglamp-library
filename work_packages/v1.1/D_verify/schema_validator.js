@@ -38,8 +38,8 @@
     hatch: ['enter', 'dive'],
     boat: ['row']
   };
-  // 契约 §1.4：triggerMargin 建议（edge 36 / stairs 26 / 其他 30），偏离仅告警
-  var MARGIN_DEFAULTS = { edge: 36, stairs: 26, slope: 30, ladder: 30, door: 30, hatch: 30, boat: 30 };
+  // §1.4 与 B 包一致。暗道返回也走 toRoute，楼梯和坡道都可能跨图。
+  var EDGE_MARGIN = 36, ROUTE_MARGIN = 26, MAP_MARGIN = 30;
   var OPPOSITE_SIDE = { left: 'right', right: 'left', up: 'down', down: 'up' };
 
   var CUE_KINDS = ['crack', 'moths', 'glow', 'shadow', 'ripple'];
@@ -55,9 +55,12 @@
   var Y_HARD_MAX = 1500;
   var Y_SOFT_MIN = 400;             // viewH=720 下建议地面带
   var Y_SOFT_MAX = 1000;
-  var WORLDW_HARD_MIN = 1800;       // 契约 §1.2：支线图 ≥1800
-  var WORLDW_SOFT_MIN = 2000;       // 契约 §1.2：默认 ≥2000
-  var WORLDW_SOFT_MAX = 2800;       // 主迷宫上限
+  // 与 B_world_content/verify_content_v3.js 的 MAIN_MAZE 同口径。
+  // 分类按地图 id，不能按区域、是否有 main 路线或当前宽度推断。
+  var MAIN_MAZE = ['corridor_front', 'corridor_mid', 'corridor_deep', 'binder_shop', 'binder_attic', 'clock_back',
+    'bridge_upper', 'bridge_under', 'highland_path', 'highland_gate', 'highland_ridge', 'highland_shrine',
+    'lighthouse_stair', 'wharf_yard', 'corridor_of_light', 'algae_canal'];
+  var SIDE_MIN = 1800, MAZE_MIN = 2200, MAZE_MAX = 2800;
   var POS_Y_WARN_TOL = 12;          // exit.pos.y 与插值地面 y 容差（告警）
   var POS_Y_ERR_TOL = 60;           // exit.pos.y 与插值地面 y 容差（错误）
   var DEADEND_TOL = 140;            // 死路判定：端点附近特征搜索半径（px）
@@ -79,7 +82,7 @@
     { code: 'M001', severity: 'error',   desc: 'map 必填字段齐全（契约 §1.2 全字段）' },
     { code: 'M002', severity: 'error',   desc: 'map id 全局唯一' },
     { code: 'M003', severity: 'error',   desc: 'map.zoneId 必须引用已注册 zone' },
-    { code: 'M004', severity: 'error',   desc: 'worldW/viewH/music 域检查（worldW≥1800、viewH===720、music 枚举）' },
+    { code: 'M004', severity: 'error',   desc: '主迷宫 worldW 2200–2800，非主迷宫 ≥1800，viewH===720，music 枚举' },
     { code: 'M005', severity: 'error',   desc: 'bgLayers/parallax 结构（far/mid/near，parallax 数值 0..1）' },
     { code: 'M006', severity: 'error',   desc: 'ambient 结构（lamps 为 [x,y] 数组、particles 枚举）' },
     // —— GroundRoute R ——
@@ -100,7 +103,7 @@
     { code: 'E006', severity: 'error',   desc: 'toMap 与 toRoute 互斥且必有其一，引用必须存在' },
     { code: 'E007', severity: 'error',   desc: '一切出口 auto === true（契约零点击红线）' },
     { code: 'E008', severity: 'error',   desc: 'toSpawn 必须在 spawn 注册表存在且其 map 与 toMap 一致' },
-    { code: 'E009', severity: 'error',   desc: 'triggerMargin 必须是数值' },
+    { code: 'E009', severity: 'error',   desc: 'triggerMargin 只能是数值 26、30、36' },
     { code: 'E010', severity: 'error',   desc: 'exit.anim 必须在契约枚举内' },
     { code: 'E011', severity: 'error',   desc: 'requiresFlag 存在的出口必须提供 lockedHint' },
     { code: 'E012', severity: 'error',   desc: '跨图边必须成对：toMap 目标图须有指回本图的出口' },
@@ -131,11 +134,11 @@
     { code: 'G002', severity: 'error',   desc: '每个可达图必须能返回起点图（无单向陷阱）' },
     { code: 'G003', severity: 'error',   desc: '非主链 route 与暗道终点附近必须有 landmark/chest/exit/hiddenPath 之一（无死路）' },
     // —— 告警 W ——
-    { code: 'W-M004', severity: 'warning', desc: 'worldW 越出建议带 [2000, 2800]（硬下限 1800 之外为错误）' },
+    { code: 'W-M004', severity: 'warning', desc: '非主迷宫 worldW 超过建议上限 2800' },
     { code: 'W-R004', severity: 'warning', desc: 'groundPoints 存在等 x 重复点（零长度段）' },
     { code: 'W-R006', severity: 'warning', desc: 'groundPoints y 越出建议带 [400, 1000]（viewH=720）' },
     { code: 'W-E005', severity: 'warning', desc: 'exit.pos.y 与插值地面 y 偏差 >12（≤60 内告警）' },
-    { code: 'W-E009', severity: 'warning', desc: 'triggerMargin 偏离契约建议（edge 36 / stairs 26 / 其他 30）' },
+    { code: 'W-E009', severity: 'warning', desc: '触发距离与出口用途不符（edge 36，其他 toRoute 26、toMap 30）' },
     { code: 'W-E010', severity: 'warning', desc: 'anim 与 kind 配对偏离契约建议' },
     { code: 'W-N002', severity: 'warning', desc: 'encounter.startX 不在 range 内' },
     { code: 'W-H001', severity: 'warning', desc: '单图 hiddenPaths 数量为 2（契约允许 B 在部分图放 2，提示复核）' },
@@ -330,7 +333,7 @@
       if (!isStrId(e.side)) eMiss.push('side');
       if (!isStrId(e.route)) eMiss.push('route');
       if (!isArr(e.pos) || e.pos.length !== 2 || !isNum(e.pos[0]) || !isNum(e.pos[1])) eMiss.push('pos([x,y])');
-      if (!isNum(e.triggerMargin)) eMiss.push('triggerMargin');
+      if (e.triggerMargin === undefined) eMiss.push('triggerMargin');
       if (!isStrId(e.anim)) eMiss.push('anim');
       if (eMiss.length) err('E001', epath, 'exit 缺少必填字段: ' + eMiss.join(', '));
 
@@ -347,10 +350,14 @@
       if (e.auto !== true) {
         err('E007', epath + '.auto', '一切出口必须 auto === true（契约零点击红线，收到 ' + JSON.stringify(e.auto) + '）');
       }
-      if (isNum(e.triggerMargin) && isStrId(e.kind)) {
-        var want = MARGIN_DEFAULTS[e.kind] || 30;
-        if (e.triggerMargin !== want) {
-          warn('W-E009', epath + '.triggerMargin', 'triggerMargin=' + e.triggerMargin + ' 偏离契约建议 ' + want + '（' + e.kind + '）');
+      var margin = e.triggerMargin;
+      if (margin !== EDGE_MARGIN && margin !== ROUTE_MARGIN && margin !== MAP_MARGIN) {
+        err('E009', epath + '.triggerMargin', 'triggerMargin 只允许数值 26、30、36（收到 ' + JSON.stringify(margin) + '）');
+      } else if (EXIT_KINDS.indexOf(e.kind) >= 0 && isStrId(e.toRoute) !== isStrId(e.toMap)) {
+        var want = e.kind === 'edge' ? EDGE_MARGIN : (isStrId(e.toRoute) ? ROUTE_MARGIN : MAP_MARGIN);
+        if (margin !== want) {
+          warn('W-E009', epath + '.triggerMargin', e.kind + (e.toRoute ? ' 图内换层' : ' 跨图') +
+            ' 的 triggerMargin 应为 ' + want + '，收到 ' + margin);
         }
       }
       if (isStrId(e.anim)) {
@@ -418,10 +425,12 @@
         if (ctx.mapId && !mapIndex[ctx.mapId]) mapIndex[ctx.mapId] = ctx;
 
         // ---- M004 worldW / viewH / music ----
-        if (!isNum(m.worldW) || m.worldW < WORLDW_HARD_MIN) {
-          err('M004', mpath + '.worldW', 'worldW 必须是数值且 ≥ ' + WORLDW_HARD_MIN + '（收到 ' + JSON.stringify(m.worldW) + '）');
-        } else if (m.worldW < WORLDW_SOFT_MIN || m.worldW > WORLDW_SOFT_MAX) {
-          warn('W-M004', mpath + '.worldW', 'worldW=' + m.worldW + ' 越出建议带 [' + WORLDW_SOFT_MIN + ', ' + WORLDW_SOFT_MAX + ']（支线图硬下限 ' + WORLDW_HARD_MIN + '）');
+        var inMaze = MAIN_MAZE.indexOf(m.id) >= 0;
+        if (!isNum(m.worldW) || m.worldW < (inMaze ? MAZE_MIN : SIDE_MIN) || (inMaze && m.worldW > MAZE_MAX)) {
+          err('M004', mpath + '.worldW', (inMaze ? '主迷宫 worldW 须在 [' + MAZE_MIN + ', ' + MAZE_MAX + ']' :
+            '非主迷宫 worldW 须 ≥ ' + SIDE_MIN) + '（收到 ' + JSON.stringify(m.worldW) + '）');
+        } else if (!inMaze && m.worldW > MAZE_MAX) {
+          warn('W-M004', mpath + '.worldW', '非主迷宫 worldW=' + m.worldW + ' 超过建议上限 ' + MAZE_MAX);
         }
         if (m.viewH !== 720) err('M004', mpath + '.viewH', 'viewH 固定为 720（收到 ' + JSON.stringify(m.viewH) + '）');
         if (!isStrId(m.music) || MUSIC_KINDS.indexOf(m.music) < 0) {

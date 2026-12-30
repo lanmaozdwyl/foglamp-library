@@ -19,9 +19,9 @@
 **53 条 error 规则 + 11 条 warning 规则 = 64 条**（注册表 `RULES`，code 无重复）。
 
 - 任务要求的全部断言均已覆盖并加码：schemaVersion、顶层/图级必填字段、全局 id 唯一、groundPoints 单调不减/覆盖 [0,worldW]/y 合理范围/坡度 ≤1.2、出口完整性（toMap 存在、跨图成对且 side 相对、toMap 与 toRoute 互斥、spawn 引用存在、**exit.auto !== true 即 error**）、图连通性（hall_entry BFS 全图可达 + 可返回起点）、无死路（非主链 route 与暗道终点需 landmark/chest/exit/hiddenPath 之一；hiddenPath 必有 reward；locked 出口必有 lockedHint）、encounter route 引用与 range 区间、FEAR sightRange ≤ range 长度一半。
-- warning 只做提示不阻断（worldW 建议带、triggerMargin/anim 配对偏离、startX 出界、2 条暗道提示、无 spawn 图、换层非强连通等）。
+- 纯函数按严重程度分别返回 `errors` 和 `warnings`。`ok` 只表示没有错误。发布命令会额外要求两份地图均无告警。
 
-## 3. 运行结果摘要（内置 fixture）
+## 3. 首次独立交付记录（历史内置样本）
 
 ```
 [PASS] G1 校验器契约（导出/注册表/退化输入/ES5 与确定性禁语扫描）
@@ -36,20 +36,33 @@ ALL CHECKS PASSED (245 assertions, 1 skipped).   // 退出码 0
 
 - fixture：3 图（hall_entry ⇄ gallery_mid ⇄ vault_end）、5 route（+1 暗道 embedded）、12 出口（全部 auto:true）、1 暗道（含 reward/flag/双向返回出口）、6 landmark、1 chest、2 encounter（含 1 FEAR，sightRange 240 ≤ range 600 的一半）、5 spawn 注册表项；stairs 上层（main⇄sky）、locked hatch（requiresFlag + lockedHint）、跨图边全部 side 相对。
 - 负样本矩阵：T002 / M002 / R004 / R007 / R005 / E007 / E006 / E008 / E012 / E013 / H002 / E011 / N004 / N002 / G001 / G003 / SP002 共 17 个变体全部被对应规则码拦截。
-- CLI 路径实测：非法 JSON 内容 → 逐条 `[ERR] code @ path :: msg` → exit 1；文件不存在 → `[SKIP]` 优雅跳过 → exit 0。
+- 早期脚本在传入路径缺失时也会跳过。现在发布命令缺少任一输入都会失败，见 §4。
 
-## 4. B 包内容校验状态
+## 4. B 包与主工程地图签收（2026-12-29）
 
-**跳过**：`work_packages/v1.1/B_world_content/` 当前为空目录，`map_topology_v3.json` 尚未产出。
-B 交付后无需改动任何脚本，直接复跑：
+总控在 `main@fb49917` 上复核 [地图契约](../../../设计文档/v1.1-接口契约-地图引擎v3.md) §1.2、§1.4、§3.1 和 [集成手册](integration_plan.md) §6。由仓库根目录运行以下命令。
 
 ```bash
-node work_packages/v1.1/D_verify/verify_map_v3.js
-# 或显式传参
-node work_packages/v1.1/D_verify/verify_map_v3.js work_packages/v1.1/B_world_content/map_topology_v3.json
+node work_packages/v1.1/B_world_content/verify_content_v3.js
+node work_packages/v1.1/D_verify/verify_map_v3.js data/map_topology_v3.json
+node tests/verify_map_navigation.cjs
 ```
 
-runner 会自动探测并全量校验，报告 stats + 错误/告警逐条明细。**门禁标准：errors=0；warnings 逐条裁定（integration_plan.md §6）。**
+两份数据各有 13 区、29 图和 100 个出口，原先各报相同的 44 条告警。修正 D 规则和内置测试样本后，各自均为 `errors=0 warnings=0`。D 发布命令通过 257 项断言，含 21 个破坏性变体。
+
+| 原告警 | 数量 | 受影响位置 | 裁定依据 |
+| --- | ---: | --- | --- |
+| W-E009 | 24 | 24 条暗道各一个返回坡道 | 从暗层回同图明层，`toRoute` 为 26 px |
+| W-E009 | 4 | `street_east`、`algae_canal` 各两处主道与低层间的坡道 | 两个方向都走 `toRoute`，为 26 px |
+| W-E009 | 8 | `clocktower_plaza ↔ corridor_front`、`street_east ↔ bridge_upper`、`binder_shop ↔ binder_attic`、`highland_shrine ↔ lighthouse_stair` | 四对楼梯均走 `toMap`，为 30 px |
+| W-M004 | 6 | `vault_gallery`、`workshop_indoor`、`river_culvert`、`lighthouse_top`、`wharf_loft`、`algae_grotto` | 均为非主迷宫，宽 1800，达到下限 |
+| W-M004 | 2 | `hall_entry`、`vault_pier` | 均为非主迷宫，宽 1900，超过下限 |
+
+主迷宫 16 图仍须满足 2200–2800，非主迷宫宽度小于 1800 报 `M004`、超过 2800 报 `W-M004`。边界出口 `edge` 保持 36 px。触发距离只取数值 26、30、36，其他值报 `E009`。三种值用错出口报 `W-E009`。发布时错误和告警均会阻断，未过滤历史告警码。
+
+[导航回归](../../../tests/verify_map_navigation.cjs) 对两份数据各跑一次。从每图枢纽规划到出口，再从出口前 60 px 逐帧走入，核对实际触发的出口、落点、朝向、换层及暗道离开事件。两份均通过 100/100。缺少旗标时，B 包的上山与矮柜两处均拦截，主工程还拦截灯塔试炼，共 3/3。反向替换全部出口的触发距离后检出 100 个不同位置。
+
+B 包压缩归档与其明文逐字节一致。主工程保留从馆藏回廊返回大厅时的 `x=1740` 和朝左方向，以及 `ex_lamptop_trial` 的 `night4_clear` 锁与提示。两份地图不能互相覆盖。此轮未修改正式或 B 包地图、导航和存档数据。
 
 ## 5. 裁定记录（实现取舍，供总控复核）
 
@@ -71,8 +84,7 @@ runner 会自动探测并全量校验，报告 stats + 错误/告警逐条明细
 - **B**：spawn 注册表必须含 `hall_entry` 且指向起点图；所有跨图边两端各写一个 Exit（side 相对）；hiddenPath.flag 全局唯一；exit.pos.y 与折线插值对齐（>12px 会收告警）。
 - **C**：fastTravel 节点键用 mapId；世界地图边线数据取 `resolveGraph().edgeList`；未发现区域蒙雾由 discovery 存档字段驱动。
 
-## 7. 已知边界与后续动作
+## 7. 原始工作包交付边界（历史）
 
-- B 全量数据（27 图 + ≤5 暗道内图）落地后：复跑本 runner，若出现 E012/E013（漏写回边）或 G001（孤图）属高发项，优先修 B 数据而非放宽校验。
-- 建议总控在 CI/合装脚本中固定执行顺序：A verify_engine_v3 → D verify_map_v3（B 全量）→ C verify_worldmap → app.js 接线 → 四套 v1.0 回归。
+- 后续若出现 E012/E013（漏写回边）或 G001（孤图），先排查出口与回边。当前地图数量和签收顺序以 §4 及 [Pages 工作流](../../../.github/workflows/pages.yml) 为准。
 - 本包未执行任何 git 写操作；未写入 D_verify 目录之外的任何文件；B/C/A 包文件均只读。

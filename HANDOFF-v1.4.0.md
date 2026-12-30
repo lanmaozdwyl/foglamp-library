@@ -4,6 +4,14 @@
 
 本次将 12 月 27 日的戏台制作版和修订 35 的修复合入主仓。已完成离线验证和本机导出。真实 Android 覆盖安装、实际玩家存档和下方八项主创试玩仍待确认。
 
+## 发布前回归与地图复核（2026-12-29）
+
+基于 `main@fb49917` 加固 [Pages 工作流](.github/workflows/pages.yml)。PR 和手动运行只读校验并构建。推送到 `main` 时，只有 `verify` 通过才会由 `deploy` 发布同一份网页。按提交核对[线上运行记录](https://github.com/lanmaozdwyl/foglamp-library/actions/workflows/pages.yml)，本机复跑见 [README](README.md#本地构建)。
+
+- **本机回归**　Node 22 依次通过五套核心回归、12 个工作包、[导航回归](tests/verify_map_navigation.cjs)、构建和[网页检查](tests/verify_pages_build.cjs)。核对了 WebView 87 静态规则、离线引用和 68 份素材。仓库相对资源版网页重建前后 SHA-256 均为 `462cfacc354d10b73d4839cfc3ea9ff57f4c889fcdde503fa582fc7681a5364e`。
+- **地图复核**　[逐类裁定](work_packages/v1.1/D_verify/HANDOFF.md) 覆盖 36 处触发距离和 8 张非主迷宫图。D 通过 257 项断言，主工程和 B 包各为 0 错误、0 告警。两份地图各 100/100 个出口按预期触发，未解锁时分别拦截 3/3 和 2/2。地图坐标、灯塔试炼锁和存档规则均保留。
+- **保护范围**　只调整发布流程、校验、测试与文档。正式 36 和修订 34、35 的导出清单各通过 4/4。下方 Android 与主创试玩项目仍须单独记录。
+
 ## 使用哪个版本
 
 - 正式网页与 APK 默认使用 `FogLamp/mature-template/v2`，书签一沿用根键，书签二、三分别使用 `/bookmark-1`、`/bookmark-2`。网页须使用同一浏览器和存储来源，切换本地文件路径可能看不到原档。

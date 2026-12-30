@@ -1,54 +1,93 @@
 name: Deploy Foglamp Library to GitHub Pages
 
 on:
+  pull_request:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: pages-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  build-and-deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  verify:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
 
-      - name: Build single-file game bundle
-        run: node build_template.cjs
-
-      - name: Stage Pages site
+      - name: Core offline regressions
         run: |
-          rm -rf _site
-          mkdir -p _site
+          node tests/verify_shadow_reading.cjs
+          node tests/verify_retest_storage.cjs
+          node tests/verify_spire_35.cjs
+          node tests/verify_save_migration.cjs
+          node tests/verify_spire_resume.cjs
+
+      - name: Verify map contracts and navigation
+        run: |
+          node work_packages/v1.1/A_engine_v2/verify_engine_v3.js
+          node work_packages/v1.1/B_world_content/verify_content_v3.js
+          node work_packages/v1.1/C_worldmap/verify_worldmap.js
+          node work_packages/v1.1/D_verify/verify_map_v3.js data/map_topology_v3.json
+          node tests/verify_map_navigation.cjs
+
+      - name: Verify visual, combat, vocabulary and spire packages
+        run: |
+          node work_packages/A_visual_vfx/verify_visual_vfx.js
+          node work_packages/B_natural_map/verify_map_v2.js
+          node work_packages/C_combat_v3/verify_combat_v3.js
+          node work_packages/D_word_enchant/verify_word_enchant.js
+          node work_packages_v110/A_cutin_polish/verify_cutin_polish.js
+          node work_packages_v110/B_events_map_polish/verify_spire_events.js
+          node work_packages_v110/C_spire_mode/verify_spire_mode.js
+          node work_packages_v110/D_haggle_sm2/verify_haggle_sm2.js
+
+      - name: Build and check WebView 87 compatibility and offline resources
+        run: |
+          node build_template.cjs
+          node tests/verify_pages_build.cjs
+
+      - name: Stage verified site
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir _site
+          mkdir _site/assets
           cp 打开游戏.html _site/index.html
           cp 打开游戏.html _site/打开游戏.html
-          cp -R assets _site/assets
+          cp assets/*.svg assets/*.webp _site/assets/
           touch _site/.nojekyll
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
       - name: Upload Pages artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+  deploy:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
 
       - name: Deploy to GitHub Pages
         id: deployment

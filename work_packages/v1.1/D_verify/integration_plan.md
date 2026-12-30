@@ -12,17 +12,20 @@
 # 1) 引擎自检（A 包交付后）
 node work_packages/v1.1/A_engine_v2/verify_engine_v3.js
 
-# 2) 拓扑门禁（B 包 map_topology_v3.json 交付后必跑；verify_map_v3 会自动探测该文件）
-node work_packages/v1.1/D_verify/verify_map_v3.js
-node work_packages/v1.1/D_verify/verify_map_v3.js work_packages/v1.1/B_world_content/map_topology_v3.json
+# 2) 检查 B、C 和 D 工作包，显式传入正式地图，并用正式导航逐口走入
+node work_packages/v1.1/B_world_content/verify_content_v3.js
+node work_packages/v1.1/C_worldmap/verify_worldmap.js
+node work_packages/v1.1/D_verify/verify_map_v3.js data/map_topology_v3.json
+node tests/verify_map_navigation.cjs
 
 # 3) 合装后回归（全部退出码必须为 0）
 node work_packages/A_visual_vfx/verify_visual_vfx.js
 node work_packages/B_natural_map/verify_map_v2.js
 node work_packages/C_combat_v3/verify_combat_v3.js
 node work_packages/D_word_enchant/verify_word_enchant.js
-node work_packages/v1.1/D_verify/verify_map_v3.js
 ```
+
+以上为地图集成检查及 v1.0 基线。完整发布顺序见 [Pages 工作流](../../../.github/workflows/pages.yml)。
 
 校验器签名（纯函数，可在浏览器控制台直接调用排查）：
 
@@ -143,15 +146,16 @@ v2 核心差异：`zone + subStage 布尔(indoorWorkshop/atClockBack/deepCorrido
 | `work_packages/v1.1/A_engine_v2/verify_engine_v3.js`（A 包） | createNavV3 事件流/walkSimulate |
 | `work_packages/v1.1/B_world_content/verify_content_v3.js`（B 包） | 内容自检 |
 | `work_packages/v1.1/C_worldmap/verify_worldmap.js`（C 包） | 世界地图渲染 |
-| `work_packages/v1.1/D_verify/verify_map_v3.js`（本包，门禁） | 拓扑 schema 64 条规则 + fixture 专项 + 17 负样本变体 |
+| `work_packages/v1.1/D_verify/verify_map_v3.js data/map_topology_v3.json` | 64 条规则、内置样本、21 个错误变体、主工程与 B 包全量数据 |
+| `tests/verify_map_navigation.cjs` | B 包归档、坐标与出生点、触发距离反例、两份地图各 100 个出口及上锁路径 |
 
 ### 4.3 D 门禁新增断言清单（verify_map_v3.js 六组）
 
 1. G1 校验器契约：导出签名、64 条规则注册表无重复、null/空对象退化输入不抛异常、ES5 与确定性禁语扫描（校验器代码骨架）。
 2. G2 内置 fixture 全量校验：零错误零告警；stats 断言（3 图/12 出口/1 暗道/5 spawn）；两次调用输出逐字节一致。
 3. G3 fixture 专项：**换层往返对称**（图内 route 有向图强连通 + stairs 上下行 60px 内成对）、**暗道 reward 存在**（type/ref/flag）、**双向边 side 相对** + toSpawn 注册表核对。
-4. G4 负样本检出：17 个破坏性变体逐一命中预期规则码（T002/M002/R004/R007/R005/E007/E006/E008/E012/E013/H002/E011/N004/N002/G001/G003/SP002）。
-5. G5 外部内容：CLI 文件存在→全量校验；不存在→[SKIP]；B 包 map_topology_v3.json 自动探测复跑。
+4. G4 逐一核对 21 个错误变体的规则码，覆盖地图宽度、触发距离、出口配对、路线、奖励、锁、遭遇和出生点。
+5. G5 发布时显式传入正式地图，同时核对 B 包。路径缺失、JSON 无效、错误或告警都返回非零。只有无参数且 B 包缺失的独立自检能跳过外部数据。
 6. G6 规则码闭环：任何产出的 code 必须登记在册（禁止孤儿码）。
 
 ### 4.4 合装后手工回归（真机 WebView 87）
@@ -171,28 +175,25 @@ v2 核心差异：`zone + subStage 布尔(indoorWorkshop/atClockBack/deepCorrido
 
 - 逻辑视口固定 `viewH: 720`（校验器 M004 强制）；宽屏横版 1280×720 与窄屏/平板 16:10 适配：世界渲染按 `worldW` 横向卷轴，摄像机 x 跟随、y 按当前层 0.2s 缓动（契约 §2）。
 - 世界地图 viewBox 固定 1000×520（契约 §3.3），缩放用容器宽度百分比 + `preserveAspectRatio`，禁止 `aspect-ratio`。
-- 触控热区：`triggerMargin`（edge 36 / stairs 26 / 其他 30）在 DPR 缩放下按逻辑坐标计算，不做物理像素换算；摇杆/点击双输入并行（沿用 v2 双输入层）。
+- 触控热区按逻辑像素计算。`edge` 固定 36，其他出口按目标区分，`toRoute` 为 26，`toMap` 为 30。暗道返回包含在图内换层中。
 - 小地图 dock（L1387）在窄屏折叠为按钮态，展开浮层不遮挡摇杆区。
 
-### 5.2 Android WebView 87（Chrome 87）禁用特性
+### 5.2 网页构建与工作包的静态检查范围
 
 | 类别 | 禁用 | 替代 |
 | --- | --- | --- |
-| CSS | `:has()`、`aspect-ratio`、独立 `transform` 属性写法（rotate/scale 单属性）、`inset` | 双 transform `-webkit-` 前缀合成、padding-top 占位比、top/left 定位 |
-| JS | `?.`、`??`、`replaceAll`、`.at()`、`Object.hasOwn`、`const/let`、箭头函数、模板串、解构 | 三元 + `||`、`split/join`、下标访问、`var`、字符串拼接 |
-| API | `structuredClone`、`Array.flat`、`globalThis`、`OffscreenCanvas`（87 不完整） | JSON 深拷贝、手写 flatten、`window/self` |
-| 确定性 | 断言/校验逻辑禁 `Date.now`、`Math.random`（构建期已由 D 包扫描把关） | 注入的种子参数 |
+| 网页 CSS | `:has()`、`aspect-ratio`、独立 `rotate/scale/translate`、缺少等价回退的 `inset` | 使用 `transform`，在 `inset` 前写等价的 top、right、bottom、left |
+| 网页 JS | `?.`、`??`、`replaceAll`、`.at()`、`Object.hasOwn`、`structuredClone` | 条件判断、`split/join`、下标访问和普通对象拷贝 |
+| D 校验器 | ES5 之外的语法及非确定性时间、随机调用 | `var`、函数、固定样本 |
 
-- 检查手段：`node --check` 全部 JS + D 包禁语扫描（verify_map_v3 G1 已内置对校验器自体扫描；C 包 CSS 由 verify_worldmap 扫描）。
-- 真机清单：WebView 87 实测拖动摇杆连穿 32 图、SVG 世界地图蒙雾过渡、Canvas 小地图 248×94 绘制、字体回退（中文文案「雾夜·守灯人·借书人」意象字形不缺字）。
+- 网页先执行 `node build_template.cjs`，再运行 `node tests/verify_pages_build.cjs` 检查实际输出和 SVG。D 校验器的 ES5 要求仅适用于工作包代码。Node 22 的测试脚本不打入游戏。
+- 真机待查项包括 WebView 87 摇杆穿行 29 图、SVG 世界地图蒙雾过渡、Canvas 小地图 248×94 绘制及中文字体回退。
 
 ---
 
 ## 6. 集成顺位对照（契约 §5）与签收
 
-1. A 引擎合入 src/ → **D 校验器跑 B 全量数据**（`node verify_map_v3.js`，errors 必须为 0，warnings 逐条裁定）→ 修正差异；
-2. C 渲染器接 `resolveGraph()` 与探索度存档字段（§3.2 visitedMaps）；
-3. app.js 接线（本文 §2 清单逐项替换 + §3 存档迁移）；
-4. build_template.cjs 数据装配更新 → 回归 §4.1 四套 v1.0 + §4.2 新验收 → 部署。
-
-**门禁签收标准**：`node verify_map_v3.js` 输出 `ALL CHECKS PASSED` 且退出码 0；B 包全量数据 errors=0；warnings 存留项必须在 HANDOFF 中逐条写明裁定理由（建议项除外：W-E009/W-E010/W-R006 等提示性告警可由总控签字豁免）。
+1. 依 §1 从仓库根目录验主工程和 B 包。D 输出的两个全量结果都须为 `errors=0 warnings=0`，并以 `ALL CHECKS PASSED` 和退出码 0 结束。单独运行内置样本不能用于签收。
+2. 依 [地图契约](../../../设计文档/v1.1-接口契约-地图引擎v3.md) 核对偏差。若是判定口径问题，在 [交接](HANDOFF.md) 记录受影响类别、数量和依据，更新规则及反例。不得靠移动地图坐标、扩大全局容差或过滤诊断消除告警。
+3. 用主工程导航检查规划和实际走入，每份地图各 100/100 个出口。主工程三处、B 包两处锁均须拦截。同步复核旧档迁移、探索度和出生点。
+4. 五套核心回归、12 个工作包及导航检查全部通过后，构建网页并验证兼容性和离线资源。只有 `main` 推送可发布已验证的文件。真实 Android 体验另按 §4.4 核查。

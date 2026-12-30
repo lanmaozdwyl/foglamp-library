@@ -57,7 +57,12 @@ out="$(mktemp -d ../foglamp-1.4.0-36.XXXXXX)"
 
 - [在 GitHub Pages 打开游戏](https://lanmaozdwyl.github.io/foglamp-library/)
 
-> 推送到 `main` 分支后，GitHub Actions（[pages.yml](.github/workflows/pages.yml)）会自动重新构建 `打开游戏.html` 并发布到 GitHub Pages。
+[Pages 工作流](.github/workflows/pages.yml) 在 Node 22 上依次运行五套核心回归、12 个工作包的校验和正式导航检查，再构建并检查网页。任一步失败都会阻止发布。
+
+| 触发方式 | 执行动作 |
+| --- | --- |
+| Pull request 或手动运行 | 校验和构建，只有仓库读取权限，不上传发布包 |
+| 推送到 `main` | 全部检查通过后上传本次构建，独立的部署任务发布同一份文件 |
 
 ## 目录结构
 
@@ -69,14 +74,14 @@ out="$(mktemp -d ../foglamp-1.4.0-36.XXXXXX)"
 | `设计文档/` | 成熟模版总体设计与进化计划文档 |
 | `work_packages/` | 模块分工工作包与校验脚本（v1.0 及 v1.1 地图引擎 v3） |
 | `work_packages_v110/` | v1.1 尖塔试炼与全手绘演出工作包 |
-| `tests/` | 五套离线回归和共用的数据装配、规则读取工具 |
+| `tests/` | 五套核心回归、地图导航与网页产物检查、共用规则读取工具 |
 | `build_template.cjs` | 单文件网页构建与 Android WebView 87 兼容性静态校验脚本 |
 | `build_template_apk.sh` | 本机 Android APK 打包脚本（需本机 Android SDK 与外部横屏壳工程） |
 | `打开游戏.html` | 由 `build_template.cjs` 生成的网页入口文件 |
 
 ## 本地构建
 
-网页构建和离线回归只用 Node.js 内置模块。建议使用 Node.js 22。
+在仓库根目录用 Node.js 22 复跑核心回归、地图和网页检查，无需安装 npm 依赖。全部工作包的命令见 [pages.yml](.github/workflows/pages.yml)。
 
 ```bash
 node tests/verify_shadow_reading.cjs
@@ -84,12 +89,27 @@ node tests/verify_retest_storage.cjs
 node tests/verify_spire_35.cjs
 node tests/verify_save_migration.cjs
 node tests/verify_spire_resume.cjs
+node work_packages/v1.1/B_world_content/verify_content_v3.js
+node work_packages/v1.1/D_verify/verify_map_v3.js data/map_topology_v3.json
+node tests/verify_map_navigation.cjs
 node build_template.cjs
+node tests/verify_pages_build.cjs
 ```
 
-脚本会校验 Android WebView 87 CSS/JS 兼容性与外部网络引用，并重新生成 `打开游戏.html`（引用同级 `assets/` 目录下的资源）。
+构建脚本执行 WebView 87 的 CSS/JS 静态检查，重新生成 `打开游戏.html`。[网页检查](tests/verify_pages_build.cjs) 继续核对正式存档键、内嵌地图、样式回退、同级 `assets/` 的 68 份素材和 HTML/SVG 中的外部资源引用。
 
 在 Mac 上，APK 构建默认与 `--story` 相同，使用正式夜班包名。需要 Android SDK 36、Build Tools 36.1.0、JDK 17、原调试签名密钥及同级横屏壳工程。可用 `FOG_WRAP_SRC` 指定壳工程，`FOG_KEYSTORE` 指定兼容的本机密钥。Android 构建从源码在临时目录重建网页，不使用已有 HTML。
+
+### 地图契约与历史告警
+
+2026-12-29 对齐 [B 包数据规则](work_packages/v1.1/B_world_content/verify_content_v3.js) 与 [D 校验器](work_packages/v1.1/D_verify/schema_validator.js)。两份地图各自从 44 条告警降至 **0 错误、0 告警**，未改动坐标、图宽或触发距离。指定主工程地图后，D 会同时校验主工程和 B 包。缺少文件、JSON 无效、校验报错或出现告警都会阻止发布。
+
+| 原告警 | 涉及位置 | 现行规则 |
+| --- | --- | --- |
+| `W-E009` 36 条 | 24 个暗道返回口、4 个图内坡道、8 个跨图楼梯 | `edge` 固定 36 px，其余出口按目标区分，`toRoute` 26 px、`toMap` 30 px |
+| `W-M004` 8 条 | 非主迷宫 6 张宽 1800、2 张宽 1900 | 主迷宫 16 张宽 2200–2800，其他地图下限 1800，超过 2800 仍告警 |
+
+[导航测试](tests/verify_map_navigation.cjs) 先从各图枢纽规划路线，再从出口前 60 px 逐帧走入，主工程与 B 包各通过 100/100。未解锁时主工程拦截 3/3，B 包拦截 2/2。B 包压缩归档与其明文一致。正式版保留大厅返回点的坐标和朝向，以及灯塔试炼的解锁条件和提示。详见 [D 包裁定记录](work_packages/v1.1/D_verify/HANDOFF.md)。
 
 ## 同步说明
 
@@ -138,19 +158,7 @@ node build_template.cjs
 - **版本差异**　暂存网页缺少解锁横幅、巡逻蛾和图鉴计数的修复。送验前核对网页与源码版本，并确认 4 份尖塔交接及蓝图是否随包交付。
 - **专职验收**　本机 `验收报告/` 中的 v1.0.0 终审通过，采用桌面 Chrome 无头测试。v1.1.0 Phase 3 终审已形成 本机记录 `验收报告/v1.1.0-实机终审报告.md`，结论为 REJECT，列出 3 项 P1 和 5 项 P2。截图目录与报告分开保留，不能用截图替代终审报告。首次并行返修只改源码与样式，当时未重建网页或 APK。后续进展见[候选 29 复验](#候选-29-复验)。若 APK 或截图在验收任务中轮换，以任务最终回执为准。
 
-<details>
-<summary>地图 B / D 复核方法与 44 条告警</summary>
-
-在仓库根目录运行 `node work_packages/v1.1/D_verify/verify_map_v3.js data/map_topology_v3.json`。确认输出同时列出命令行文件和 B 包内容，且各有 29 图。缺文件时脚本可能跳过检查并返回 0。
-
-本次共通过 249 项断言。B 包压缩数据解码后与包内、主工程两份明文一致。两份各报 0 错误、相同的 44 条告警。
-
-- `W-E009` 共 36 条。24 个暗道返回口和 4 个图内坡道的触发距离为 26 像素，8 个跨图楼梯为 30 像素。B 对普通非边界出口按是否换层校验，D 按出口类型给建议值。需统一判定依据。
-- `W-M004` 共 8 条。6 张地图宽 1800、2 张宽 1900，均达到 B 的非主迷宫下限，低于 D 的建议值 2000。需逐图确认是否保留。
-
-本次用主工程导航模块从各出口前 60 像素模拟走入，满足解锁条件时 100/100 到达预期地图或路线，未解锁时 2/2 受限出口拦截成功。告警仍待裁定。
-
-</details>
+当时 D 包通过 249 项断言，留下 44 条告警。2026-12-29 的逐类裁定见[地图契约与历史告警](#地图契约与历史告警)。
 
 ### Phase 3 返修并行轮（2026-12-25）
 
@@ -165,7 +173,7 @@ node build_template.cjs
 
 - **接入**　`src/app.js`、`src/style.css`、`src/spire_run_engine.js`、`src/spire_map_renderer.js`、`src/merchant_haggle_and_sm2.js`。封面续塔保留主档，待选牌会拦住下一层。游商、营地及石碑可续答，奇遇在发奖时完成节点。
 - **复验**　运行 `node tests/verify_spire_resume.cjs` 可复查 54 局、540 个节点及 3 座石碑。12 个离线验收脚本通过。桌面 Chrome 在 1280×720 与 1600×720 复查 3 项 P1、5 项 P2 及两条 A1 登顶路线。详见本机同目录的 `复验记录.md`。
-- **后续**　29 号留作对照，Android WebView 触控及退后台复验转至 30 号。27 号原签名包仍缺失，原终审结论保留。对外发布前由总控确认版本与未跟踪依赖，复核地图的 44 条既有告警。
+- **后续**　29 号留作对照，Android WebView 触控及退后台复验转至 30 号。27 号原签名包仍缺失，原终审结论保留。该轮遗留的地图告警已在 [1.4.0 收口交接](HANDOFF-v1.4.0.md) 中更新。
 
 ### 候选 30
 

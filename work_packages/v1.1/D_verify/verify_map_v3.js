@@ -1,8 +1,8 @@
 // 《雾灯图书馆》v1.1 · D 包（验收与发布）交付：地图拓扑 v3 验收 runner
 // 用法：node verify_map_v3.js [topology.json 路径]
 //   · 无参数：使用内置迷你 3 图 fixture（严格符合 foglamp.natural_map.v3 契约）
-//   · 传参：  对指定 JSON 全量校验并报告；文件不存在则优雅跳过并提示
-//   · 附加：  每次运行都会探测 B 包 map_topology_v3.json，存在即复跑全量校验
+//   · 传参：  发布检查，指定文件和 B 包必须都可读，且均为 0 错误、0 告警
+//   · 无参数独立自检仍允许在缺少 B 包时只验 fixture
 // 输出：[PASS]/[FAIL]/[SKIP] 行 + ALL CHECKS PASSED / FAILED 汇总 + 退出码 0/1
 // 特性：纯 ES5 · 零第三方依赖 · 确定性（断言逻辑禁用时间函数与随机函数）
 'use strict';
@@ -193,7 +193,7 @@ function buildFixtureV3() {
               },
               {
                 id: 'sky_east_slope', kind: 'slope', side: 'down', route: 'sky',
-                pos: [1960, 560.64], triggerMargin: 30, anim: 'descend',
+                pos: [1960, 560.64], triggerMargin: 26, anim: 'descend',
                 requiresFlag: null, lockedHint: null, auto: true,
                 toRoute: 'main'
               }
@@ -212,13 +212,13 @@ function buildFixtureV3() {
                 exits: [
                   {
                     id: 'crack_ret', kind: 'slope', side: 'left', route: 'shelf_back',
-                    pos: [1205, 789.89], triggerMargin: 30, anim: 'descend',
+                    pos: [1205, 789.89], triggerMargin: 26, anim: 'descend',
                     requiresFlag: null, lockedHint: null, auto: true,
                     toRoute: 'main'
                   },
                   {
                     id: 'crack_fwd', kind: 'slope', side: 'right', route: 'shelf_back',
-                    pos: [1555, 782.11], triggerMargin: 30, anim: 'descend',
+                    pos: [1555, 782.11], triggerMargin: 26, anim: 'descend',
                     requiresFlag: null, lockedHint: null, auto: true,
                     toRoute: 'main'
                   }
@@ -266,14 +266,14 @@ function buildFixtureV3() {
               },
               {
                 id: 'vault_hatch', kind: 'hatch', side: 'down', route: 'main',
-                pos: [1500, 762.5], triggerMargin: 30, anim: 'enter',
+                pos: [1500, 762.5], triggerMargin: 26, anim: 'enter',
                 requiresFlag: 'flag_vault_key', lockedHint: '舱口黄铜锁扣着，锁面刻着一行没写完的借书证号……',
                 auto: true,
                 toRoute: 'cellar'
               },
               {
                 id: 'cellar_ladder', kind: 'ladder', side: 'up', route: 'cellar',
-                pos: [1900, 872.4], triggerMargin: 30, anim: 'climb',
+                pos: [1900, 872.4], triggerMargin: 26, anim: 'climb',
                 requiresFlag: null, lockedHint: null, auto: true,
                 toRoute: 'main'
               }
@@ -483,10 +483,14 @@ function checkNegativeDetection() {
   var MUTANTS = [
     { name: 'schemaVersion 错误', expect: 'T002', mutate: function (t) { t.schemaVersion = 'foglamp.natural_map.v2'; } },
     { name: 'map id 全局重复', expect: 'M002', mutate: function (t) { t.zones[0].maps[0].id = 'gallery_mid'; } },
+    { name: '非主迷宫小于 1800', expect: 'M004', mutate: function (t) { t.zones[0].maps[0].worldW = 1799; } },
     { name: 'groundPoints x 递减', expect: 'R004', mutate: function (t) { t.zones[1].maps[0].groundRoutes[0].groundPoints[2][0] = 500; } },
     { name: '相邻点坡度过陡', expect: 'R007', mutate: function (t) { t.zones[1].maps[0].groundRoutes[0].groundPoints[2][1] = 1528; } },
     { name: 'route 未覆盖 [0,worldW]', expect: 'R005', mutate: function (t) { t.zones[0].maps[0].groundRoutes[0].groundPoints[0][0] = 200; } },
     { name: 'exit.auto 非 true（零点击红线）', expect: 'E007', mutate: function (t) { t.zones[0].maps[0].exits[0].auto = false; } },
+    { name: '边界热区为零', expect: 'E009', mutate: function (t) { t.zones[0].maps[0].exits[0].triggerMargin = 0; } },
+    { name: '楼梯热区非数值', expect: 'E009', mutate: function (t) { t.zones[1].maps[0].exits[2].triggerMargin = '26'; } },
+    { name: '暗道出口热区过大', expect: 'E009', mutate: function (t) { t.zones[1].maps[0].hiddenPaths[0].exits[0].triggerMargin = 99; } },
     { name: 'toMap 与 toRoute 并存', expect: 'E006', mutate: function (t) { t.zones[0].maps[0].exits[0].toRoute = 'main'; } },
     { name: 'toSpawn 未注册', expect: 'E008', mutate: function (t) { t.zones[0].maps[0].exits[0].toSpawn = 'ghost_spawn'; } },
     { name: '跨图边缺配对回边', expect: 'E012', mutate: function (t) { t.zones[1].maps[0].exits.shift(); } },
@@ -545,36 +549,24 @@ function validateExternalFile(filePath, label) {
     }
     if (res.warnings.length > wShown) console.log('  [WARN] ……另有 ' + (res.warnings.length - wShown) + ' 条告警');
   }
-  assert(res.ok === true, label + ' 全量校验未通过：errors=' + res.errors.length + ' warnings=' + res.warnings.length);
+  assert(res.ok === true && res.warnings.length === 0,
+    label + ' 全量校验未通过：errors=' + res.errors.length + ' warnings=' + res.warnings.length);
   console.log('  [INFO] ' + label + ' 全量校验通过：errors=0 warnings=' + res.warnings.length);
   return res;
 }
 
 function checkExternalContent() {
   var cliArg = process.argv[2];
-  var validatedPaths = {};
-
-  if (cliArg) {
+  if (process.argv.length > 2) {
+    if (!cliArg || process.argv.length !== 3) throw new Error('用法：node verify_map_v3.js [topology.json]');
     var cliPath = path.resolve(cliArg);
-    if (fs.existsSync(cliPath)) {
-      validateExternalFile(cliPath, '命令行文件 ' + path.basename(cliPath));
-      validatedPaths[cliPath] = true;
-    } else {
-      skipNote('命令行传入的文件不存在，已优雅跳过: ' + cliArg);
-    }
+    validateExternalFile(cliPath, '命令行文件 ' + path.basename(cliPath));
+    if (cliPath === B_CONTENT_PATH) return;
+  } else if (!fs.existsSync(B_CONTENT_PATH)) {
+    skipNote('无参数独立自检未找到 B 包，仅校验内置 fixture。发布检查须传入主工程拓扑路径。');
+    return;
   }
-
-  // B 包内容探测（硬约束：存在即复跑全量校验，不存在则跳过）
-  if (fs.existsSync(B_CONTENT_PATH)) {
-    if (!validatedPaths[B_CONTENT_PATH]) {
-      validateExternalFile(B_CONTENT_PATH, 'B 包内容 map_topology_v3.json');
-      validatedPaths[B_CONTENT_PATH] = true;
-    } else {
-      console.log('  [INFO] B 包内容与命令行文件相同，已合并校验一次');
-    }
-  } else if (!cliArg) {
-    skipNote('B 包内容 map_topology_v3.json 尚未产出（work_packages/v1.1/B_world_content/ 目录为空），本次仅运行内置 fixture 验收，B 产出后复跑 node verify_map_v3.js 即自动全量校验');
-  }
+  validateExternalFile(B_CONTENT_PATH, 'B 包内容 map_topology_v3.json');
 }
 
 // 孤儿码检查：全程实际产出的 code 必须都登记在册
@@ -601,7 +593,7 @@ function main() {
   runGroup('G1 校验器契约（导出/注册表/退化输入/ES5 与确定性禁语扫描）', checkValidatorContract);
   runGroup('G2 内置 fixture 全量校验（零错误零告警 + 确定性）', checkFixtureValid);
   runGroup('G3 fixture 专项（换层往返对称/暗道 reward/双向边 side 相对/spawn 注册表）', checkFixtureSemantics);
-  runGroup('G4 负样本检出（17 个破坏性变体逐一命中预期规则码）', checkNegativeDetection);
+  runGroup('G4 负样本检出（破坏性变体逐一命中预期规则码）', checkNegativeDetection);
   runGroup('G5 外部内容校验（CLI 参数 + B 包 map_topology_v3.json 探测）', checkExternalContent);
   runGroup('G6 规则码闭环（无孤儿码）', checkNoOrphanCodes);
 
